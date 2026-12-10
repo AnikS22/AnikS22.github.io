@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anik Sahai: builds robots, AI and lab tools</title>
+<meta name="description" content="Maker portfolio of Anik Sahai: mobile robots, a self-driving golf cart, robot failure prediction, AI products and lab software. Code, videos and write-ups for every project.">
+<meta property="og:title" content="Anik Sahai: maker portfolio">
+<meta property="og:description" content="Robots, AI systems and lab tools, with code and video for each.">
+<meta property="og:image" content="https://aniks22.github.io/media/gain-real.jpg">
+<link rel="icon" href="media/icon.png">
+<!-- ponytail: one hand-written file; facts mirror aniksahai.com/llms.txt + LinkedIn (Dec 2026), update both if a number changes -->
+<style>
+:root{--ink:#121417;--soft:#5b6168;--line:#d9dcdf;--paper:#f6f5f1;--acc:#ff5a1f;--acc2:#1f6fff;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  background-image:linear-gradient(#0000000a 1px,transparent 1px),linear-gradient(90deg,#0000000a 1px,transparent 1px);background-size:24px 24px}
+a{color:var(--acc2)}
+::selection{background:var(--acc);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav.top{position:sticky;top:0;z-index:9;background:#f6f5f1ee;backdrop-filter:blur(6px);border-bottom:1.5px solid var(--ink)}
+nav.top .wrap{display:flex;gap:18px;align-items:center;height:54px;overflow-x:auto;white-space:nowrap}
+nav.top b{font-family:var(--mono);font-size:14px;margin-right:auto}
+nav.top a{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);text-decoration:none}
+nav.top a:hover{color:var(--acc)}
+.tag{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+header.hero{padding:72px 0 40px}
+.hero h1{font-size:clamp(40px,7vw,80px);line-height:1;margin:14px 0 18px;letter-spacing:-.03em}
+.hero h1 span{color:var(--acc)}
+.hero p.lede{font-size:clamp(18px,2.2vw,22px);max-width:760px;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:13px var(--mono);text-transform:uppercase;letter-spacing:.04em;border:1.5px solid var(--ink);border-radius:4px;padding:9px 14px;color:var(--ink);background:#fff;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1.5px solid var(--ink);background:#fff;margin-top:40px}
+.stats div{padding:16px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats strong{display:block;font:600 28px var(--mono);letter-spacing:-.02em}
+.stats span{font-size:14px;color:var(--soft)}
+section.group{padding:64px 0 8px;scroll-margin-top:60px}
+.group>h2{font-size:clamp(28px,4vw,40px);margin:6px 0 4px;letter-spacing:-.02em}
+.group>p{color:var(--soft);margin:0 0 20px;max-width:700px}
+.feature,.build,.card{background:#fff;border:1.5px solid var(--ink);border-radius:6px}
+.feature{padding:22px;box-shadow:5px 5px 0 var(--ink);margin-bottom:24px}
+.yt{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000;margin:12px 0}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;padding:20px;margin-bottom:20px;align-items:start}
+.feature .build{border:0;padding:6px 0 0;margin:0}
+.media{display:grid;gap:10px}
+.media img,.media video,.card img,.card video{width:100%;display:block;border:1px solid var(--line);border-radius:4px;aspect-ratio:16/10;object-fit:cover;background:#0b0f14}
+img.fit{object-fit:contain!important;background:#fff!important}
+h3{margin:6px 0 8px;font-size:22px;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.chip{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--ink);border-radius:99px;padding:2px 8px}
+.chip.r{background:#ffe5da}.chip.a{background:#dfe9ff}.chip.b{background:#dff5e3}.chip.v{background:#f3e5ff}
+ul{padding-left:18px;margin:10px 0}li{margin:4px 0}
+.stack{font:12px var(--mono);color:var(--soft);margin:8px 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-weight:600;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{padding:16px;display:flex;flex-direction:column}
+.card img,.card video{margin-bottom:10px}
+.card p{margin:0 0 8px}
+.card .links{margin-top:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--ink)}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font:12px var(--mono);color:var(--soft);white-space:nowrap;width:150px;text-transform:uppercase}
+td b{display:block}
+td span{color:var(--soft);font-size:15px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.list{background:#fff;border:1.5px solid var(--ink);padding:8px 18px}
+.list li{margin:8px 0}
+footer{margin-top:80px;border-top:1.5px solid var(--ink);background:var(--ink);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 22px;padding:26px 22px;font:13px var(--mono)}
+footer a{color:#fff}
+@media (max-width:800px){.build,.twocol{grid-template-columns:1fr}td:first-child{width:auto;white-space:normal}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <b>anik_sahai/</b>
+  <a href="#robots">Robots</a><a href="#research">Research</a><a href="#products">Products</a><a href="#lab">Lab tools</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="tag">Maker portfolio · Boca Raton, FL · Junior, FAU High (dual-enrolled at FAU)</div>
+  <h1>I build robots,<br>AI systems <span>&amp;</span> lab tools.</h1>
+  <p class="lede">Anik Sahai. Research assistant at FAU's Center for Connected Autonomy and AI and AI research lead at MPCR Labs. Mobile manipulators, a self-driving golf cart, failure prediction for robot policies, and software people actually use. Every project below links its code, video or write-up.</p>
+  <div class="btns">
+    <a class="btn primary" href="#robots">See the builds</a>
+    <a class="btn" href="https://github.com/AnikS22" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn" href="https://www.linkedin.com/in/aniksahai" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="resume.pdf">Resume (PDF)</a>
+    <a class="btn" href="https://aniksahai.com" target="_blank" rel="noopener">aniksahai.com ↗</a>
+  </div>
+  <div class="stats">
+    <div><strong>90.8%</strong><span>GAIN door success in sim, vs 41.7% for a plain VLM</span></div>
+    <div><strong>&lt;1 ms</strong><span>FLARE failure flag per control step</span></div>
+    <div><strong>0.943</strong><span>MidasMap F1 on immunogold detection</span></div>
+    <div><strong>800+</strong><span>students reached by The Ethics Lab</span></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section class="group" id="robots">
+  <div class="tag">01 / hardware</div>
+  <h2>Robots &amp; hardware</h2>
+  <p>Built, wired and tested on real machines.</p>
+
+  <div class="feature">
+    <div class="meta"><span class="chip r">Robotics</span><span class="tag">Jun 2026 – present · first author · submitted to IEEE ICRA 2027</span></div>
+    <h3>GAIN (Unlocking the Path): a robot that opens its own doors and rides the elevator</h3>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/X6qEZlikzX4" title="GAIN robot video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="build">
+      <div class="media"><video src="media/gain-real.mp4" poster="media/gain-real.jpg" controls muted loop playsinline preload="metadata"></video></div>
+      <div>
+        <p>A training-free navigation system, built with Dr. Minghan Wei at FAU's SIMA Lab. When a closed door, an elevator or a multi-floor goal blocks the route, the robot works out what has to change, checks it can physically do it, presses the button, verifies it worked and keeps going.</p>
+        <ul>
+          <li>Brought up the real platform: Ranger Mini 3 base, xArm6 arm, RealSense D435 camera, Ouster OS0-128 lidar.</li>
+          <li>Isaac Sim: 90.8% door and 86.7% elevator success (vs 41.7% for a plain VLM), 85% on long missions.</li>
+          <li>Clip: the real robot calling the elevator and pressing door plates (sped up, faces blurred).</li>
+        </ul>
+        <div class="stack">ROS 2 Jazzy · Nav2 · Isaac Sim · VLMs · open-vocabulary detection · fail-closed safety mux</div>
+        <div class="links"><a href="https://youtu.be/X6qEZlikzX4" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/AnikS22/utp_robot" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/gain-replay" target="_blank" rel="noopener">Replay a real run ↗</a><a href="https://aniksahai.com/projects/gain" target="_blank" rel="noopener">Write-up ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="build">
+    <div class="media"><img src="media/golf-cart.jpg" alt="Anik beside the FAU autonomous golf cart" loading="lazy"><img class="fit" src="media/golf-cart-arch.png" alt="Golf cart control architecture diagram" loading="lazy"></div>
+    <div>
+      <div class="meta"><span class="chip r">Robotics</span><span class="tag">Apr 2026 – present · MPCR Labs, with Dr. William Hahn</span></div>
+      <h3>Self-driving golf cart</h3>
+      <p>Rebuilding a street-legal 2018 GEM e4 into a low-speed autonomous research vehicle for FAU's Boca campus, redesigning its control and autonomy systems from the ground up.</p>
+      <ul>
+        <li>Wired and interfaced steering, throttle and braking for full drive-by-wire control, first from a game controller.</li>
+        <li>Mapping the whole control architecture into ROS 2, with onboard cameras as the base for vision-based driving.</li>
+        <li>Built a Gazebo digital twin of the campus breezeway for testing. It has not driven itself yet.</li>
+      </ul>
+      <div class="stack">Teensy firmware · ROS 2 · Jetson · Gazebo</div>
+      <div class="links"><a href="https://github.com/AnikS22/golf-cart-code" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/golf-cart" target="_blank" rel="noopener">Write-up ↗</a></div>
+    </div>
+  </div>
+
+  <div class="build">
+    <div class="media"><img src="media/flare.jpg" alt="The SO-101 robot arm and the blocks on its table" loading="lazy"></div>
+    <div>
+      <div class="meta"><span class="chip r">Robotics · AI safety</span><span class="tag">Feb 2025 – Jul 2026 · first author</span></div>
+      <h3>FLARE: a robot arm that predicts its own failures</h3>
+      <p>A small MLP probe (108K–1.1M parameters) reads a frozen robot policy's hidden state and flags a coming failure in under a millisecond, so it can run inside the control loop.</p>
+      <ul>
+        <li>Simulation (LIBERO, 10,000 episodes): AUC 0.832 on OpenVLA-7B and 0.889 on ACT. One probe query per step matched 16-sample search at 6.1× lower latency.</li>
+        <li>Real SO-101 arm running SmolVLA: AUC 0.73 from 50 episodes, where a non-learned OOD baseline fell to chance (0.54).</li>
+      </ul>
+      <div class="stack">PyTorch · OpenVLA · ACT · SmolVLA · LeRobot SO-101</div>
+      <div class="links"><a href="https://github.com/AnikS22/flare-vla" target="_blank" rel="noopener">Code ↗</a><a href="https://aniks22.github.io/flare-vla" target="_blank" rel="noopener">Demo page ↗</a><a href="https://aniksahai.com/paper/flare" target="_blank" rel="noopener">Paper ↗</a></div>
+    </div>
+  </div>
+
+  <div class="build">
+    <div class="media"><img src="media/eye.jpg" alt="The app running on an iPhone held by a robotic arm, next to a fundus image on a tablet" loading="lazy"></div>
+    <div>
+      <div class="meta"><span class="chip a">AI · hardware</span><span class="tag">2024 · 1st in state, Florida middle school science fair · covered by AP</span></div>
+      <h3>Eye Don't Lie</h3>
+      <p>Real-time diabetic retinopathy screening on an iPhone camera feed, with a robotic arm holding the phone at a fixed distance. Built in 8th grade.</p>
+      <ul>
+        <li>MobileNetV2 trained on 500+ smartphone fundus images, running on-device with Core ML on every frame.</li>
+        <li>60% validation accuracy (18 of 30): a proof of concept for a low-cost screener.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/AnikS22/DR_Project" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/eye-dont-lie" target="_blank" rel="noopener">Write-up ↗</a></div>
+    </div>
+  </div>
+
+  <div class="build">
+    <div class="media"><img src="media/nose.jpg" alt="The 3D-printed nose enclosure sitting on a mug of coffee" style="object-position:50% 45%" loading="lazy"></div>
+    <div>
+      <div class="meta"><span class="chip a">AI · hardware</span><span class="tag">2023</span></div>
+      <h3>The Nose Knows</h3>
+      <p>A low-cost electronic nose that tells coffee from air: a Wio Terminal and a four-channel gas sensor in a 3D-printed nose, as a first step toward smelling cancer-linked VOCs.</p>
+      <ul><li>Four gas channels (NO2, CO, ethanol, VOCs), more than 120,000 data points per class.</li></ul>
+      <div class="links"><a href="https://github.com/AnikS22/nose-knows" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/nose-knows" target="_blank" rel="noopener">Write-up ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="research">
+  <div class="tag">02 / research</div>
+  <h2>Research &amp; hackathons</h2>
+  <p>Quantum, physics benchmarks, human-AI studies and wet-lab biology.</p>
+
+  <div class="feature">
+    <div class="meta"><span class="chip v">Quantum</span><span class="tag">Oct 2026 · 3rd place, IBM Quantum hackathon (Qiskit Fall Fest, FAU)</span></div>
+    <h3>Aperion: quantum wave simulation for portable brain ultrasound</h3>
+    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/VAjVTusDkTc" title="Aperion video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="build">
+      <div class="media"><video src="media/aperion.mp4" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div>
+        <p>Ultrasound brain reconstruction is bottlenecked by wave simulations that take hours on clusters. Our team built a hybrid quantum-classical framework to attack that step.</p>
+        <ul>
+          <li>Extended 1D quantum wave-simulation algorithms to 2D and 3D with varying tissue properties; ran circuits on real IBM Heron hardware.</li>
+          <li>Gate twirling cut mean pressure error 78%; individual circuits ran 110× faster than a single-core classical solver on a small benchmark.</li>
+          <li>No end-to-end quantum advantage yet on today's hardware, and we say so.</li>
+        </ul>
+        <div class="links"><a href="https://youtu.be/VAjVTusDkTc" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/AnikS22/IBM_Qiskit_Fallfest" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <img src="media/physment.jpg" alt="First page of the PhysMent paper" loading="lazy" class="fit">
+      <div class="meta"><span class="chip a">AI</span><span class="tag">ICML 2026 workshop · co-author</span></div>
+      <h3>PhysMent</h3>
+      <p>A benchmark of 105 MuJoCo environments where language models must run experiments in a live physics simulator. Seven frontier models struggle on quantitative, multi-concept problems.</p>
+      <div class="links"><a href="https://aniksahai.com/paper/physment" target="_blank" rel="noopener">Paper ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="meta"><span class="chip a">Human–AI</span><span class="tag">Jun–Sep 2026 · second author</span></div>
+      <h3>Who Do You Think You're Talking To?</h3>
+      <p>IRB-approved study with Vito Borio: 60 college students, three chats with the same LLM over two weeks. Told it was human, people rated it warmer and more equal (η² = .39). Under review.</p>
+      <div class="links"><a href="https://aniksahai.com/projects/who-do-you-think" target="_blank" rel="noopener">Write-up ↗</a></div>
+    </div>
+    <div class="card">
+      <img src="media/fly.jpg" alt="Diagram of TDP-43 moving from the nucleus to cytoplasmic clumps" loading="lazy" class="fit">
+      <div class="meta"><span class="chip b">Biology</span><span class="tag">Nov–Dec 2026</span></div>
+      <h3>TDP-43 flies, oxidative stress &amp; curcumin</h3>
+      <p>Tested whether ALS-linked TDP-43 M337V flies are more vulnerable to oxidative stress and whether curcumin protects them. 3% peroxide killed nearly all flies in both groups, so the question stayed open; curcumin showed no clear benefit. Mutant flies climbed worse even without peroxide.</p>
+      <div class="links"><a href="https://aniksahai.com/projects/bmaa-flies" target="_blank" rel="noopener">Follow-up proposal: BMAA × TDP-43 ↗</a></div>
+    </div>
+    <div class="card">
+      <img src="media/healthlens.jpg" alt="Health Lens team holding the 2nd place check at the FAU CMBB Biotech Bridge Hackathon" loading="lazy">
+      <div class="meta"><span class="chip b">Biotech</span><span class="tag">Feb 2026 · 2nd place + Unicorn Award</span></div>
+      <h3>Health Lens AI</h3>
+      <p>Team project at FAU's CMBB Biotech Bridge Hackathon, College of Science.</p>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="products">
+  <div class="tag">03 / software</div>
+  <h2>Products</h2>
+  <p>Software built for real users.</p>
+
+  <div class="build">
+    <div class="media"><img src="media/inky.jpg" alt="The INKY tutor demo" loading="lazy"></div>
+    <div>
+      <div class="meta"><span class="chip v">The Ethics Lab</span><span class="tag">Private beta</span></div>
+      <h3>INKY: an AI tutor that won't hand over the answer</h3>
+      <p>An AI study tutor for high schoolers that makes them do the thinking. I'm the only human author of its code.</p>
+      <ul>
+        <li>A second model pass checks every draft for answer leaks and unsafe content, and catches jailbreaks that build up over several messages.</li>
+        <li>Bayesian knowledge tracing for mastery, SM-2 spaced repetition, teacher safeguarding alerts.</li>
+        <li>774 commits, about 130,000 lines of TypeScript, TSX and SQL, around 46 serverless functions.</li>
+      </ul>
+      <div class="links"><a href="https://ethicslabs.ai/inky" target="_blank" rel="noopener">Try the demo ↗</a><a href="https://aniksahai.com/inky" target="_blank" rel="noopener">How it's built ↗</a></div>
+    </div>
+  </div>
+
+  <div class="build">
+    <div class="media"><img src="media/authai.jpg" alt="Anik and judges holding a Diamond Challenge check made out to AuthAI" loading="lazy"></div>
+    <div>
+      <div class="meta"><span class="chip v">Venture</span><span class="tag">Oct 2025 – present · founder &amp; CEO</span></div>
+      <h3>AuthAI: spellcheck for prior authorization</h3>
+      <p>A Chrome extension that checks a clinician's note against the insurer's published prior-auth criteria as they write, and underlines what's missing.</p>
+      <ul>
+        <li>A four-rung verification ladder cut false "criterion met" verdicts from up to 9.7% to 0% on six of seven models (synthetic notes).</li>
+        <li>1st, Diamond Challenge New York regional, and international finalist · DECA state 1st · FAU Business Pitch runner-up.</li>
+      </ul>
+      <div class="links"><a href="https://authai.health" target="_blank" rel="noopener">authai.health ↗</a><a href="https://aniksahai.com/projects/authai" target="_blank" rel="noopener">Write-up ↗</a></div>
+    </div>
+  </div>
+
+  <div class="build">
+    <div class="media"><img class="fit" src="media/sunguard.jpg" alt="SunGuard.AI logo" loading="lazy"></div>
+    <div>
+      <div class="meta"><span class="chip a">AI</span><span class="tag">2025 · Congressional App Challenge winner, FL-23</span></div>
+      <h3>SunGuard</h3>
+      <p>An app that checks photos of irritated skin against skin-cancer markers in seconds. Named district winner by Rep. Jared Moskowitz in December 2025.</p>
+      <div class="links"><a href="https://www.congressionalappchallenge.us/25-FL23/" target="_blank" rel="noopener">Challenge page ↗</a><a href="https://aniksahai.com/projects/sunguard" target="_blank" rel="noopener">Write-up ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="lab">
+  <div class="tag">04 / science tools</div>
+  <h2>Lab &amp; science tools</h2>
+  <p>Software I wrote so scientists don't have to count by hand.</p>
+  <div class="cards">
+    <div class="card">
+      <video src="media/flybench.mp4" poster="media/flybench.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <h3>FlyBench</h3>
+      <p>Turns fruit-fly videos into counts and stats for six behavior assays (larval foraging, sleep, CAFE feeding, climbing, flight, cold shock), all in the browser so lab data stays local. Built for PCB 4054C at FAU.</p>
+      <div class="links"><a href="https://aniks22.github.io/larvatrack/" target="_blank" rel="noopener">Try it ↗</a><a href="https://github.com/AnikS22/larvatrack" target="_blank" rel="noopener">Code ↗</a></div>
+    </div>
+    <div class="card">
+      <img class="fit" src="media/midasmap.png" alt="MidasMap detecting gold particles on an electron-microscope image" loading="lazy">
+      <h3>MidasMap</h3>
+      <p>Finds immunogold particles in electron-microscope images of synapses: 0.943 F1. CenterNet on a CEM500K ResNet-50 with BiFPN, shipped with weights, an app, a CLI and Docker.</p>
+      <div class="links"><a href="https://huggingface.co/spaces/AnikS22/MidasMap" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/AnikS22/MidasMap" target="_blank" rel="noopener">Code ↗</a></div>
+    </div>
+    <div class="card">
+      <img class="fit" src="media/eeg.png" alt="Raw EEG and motion signals for one subject" loading="lazy">
+      <h3>Feeling the Frequency</h3>
+      <p>Per-subject ML on a one-electrode EEG headset plus smartwatch motion: 85.5% mean accuracy classifying four activities across 31 people, where chance is 25%.</p>
+      <div class="links"><a href="https://github.com/AnikS22/EEG-Signal-CoLabs" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/feeling-the-frequency" target="_blank" rel="noopener">Write-up ↗</a></div>
+    </div>
+    <div class="card">
+      <h3>Live sites</h3>
+      <p>Websites I designed and built.</p>
+      <ul>
+        <li><a href="https://ethicslabs.ai" target="_blank" rel="noopener">ethicslabs.ai</a>: free AI curriculum and INKY</li>
+        <li><a href="https://authai.health" target="_blank" rel="noopener">authai.health</a>: AuthAI's product site</li>
+        <li><a href="https://flood-nav-nine.vercel.app" target="_blank" rel="noopener">FloodNav</a>: live flooded-street map (paused)</li>
+        <li><a href="https://aniksahai.com" target="_blank" rel="noopener">aniksahai.com</a>: my main site</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="group" id="experience">
+  <div class="tag">05 / experience</div>
+  <h2>Experience</h2>
+  <table>
+    <tr><td>May 2026 –</td><td><b>AI Research Assistant, CA-AI, Florida Atlantic University</b><span>Robotics, VLA systems and embodied AI with Dr. Minghan Wei. Built GAIN.</span></td></tr>
+    <tr><td>Feb 2025 –</td><td><b>AI Research Lead &amp; MPCR Fellow, MPCR Labs</b><span>AI safety and embodied intelligence with Dr. William Hahn. FLARE, the self-driving golf cart, mentoring student researchers.</span></td></tr>
+    <tr><td>Oct 2025 –</td><td><b>Founder &amp; CEO, AuthAI</b><span>Prior-auth assistant for orthopedic practices. FAU Tech Runway.</span></td></tr>
+    <tr><td>Nov 2025 –</td><td><b>Co-founder, The Ethics Lab</b><span>Student-led 501(c)(3). Built INKY and a free ten-lesson AI literacy curriculum, 800+ students.</span></td></tr>
+    <tr><td>Jun–Aug 2026</td><td><b>Research Fellow, Non-Trivial</b><span>AI safety in health care: a 228-prompt dataset testing whether models abandon correct evidence under user pressure.</span></td></tr>
+    <tr><td>Aug 2025 – Jan 2026</td><td><b>AI Engineer, LVNG.AI</b><span>ML pipelines in Python, PyTorch, TensorFlow and scikit-learn: forecasting, NLP chatbots, automated QC.</span></td></tr>
+    <tr><td>Apr–Sep 2025</td><td><b>Digital Health Investment Research Intern, Canvas Prime</b><span>Formerly Canvas Ventures.</span></td></tr>
+    <tr><td>Jun–Aug 2024</td><td><b>Clinical Operations Intern, Spine &amp; Orthopedic Center</b><span>Patient coordination and physician research support.</span></td></tr>
+  </table>
+</section>
+
+<section class="group" id="awards">
+  <div class="tag">06 / awards</div>
+  <h2>Awards</h2>
+  <div class="twocol">
+    <ul class="list">
+      <li><b>IBM Quantum Hackathon</b>, 3rd place (Oct 2026)</li>
+      <li><b>FAU CMBB Biotech Hackathon</b>, 2nd prize + Unicorn Award, Health Lens AI (Feb 2026)</li>
+      <li><b>Congressional App Challenge</b> winner, FL-23, SunGuard (Dec 2025)</li>
+      <li><b>Diamond Challenge</b>, 1st, New York regional (Mar 2026); international finalist (Apr 2026)</li>
+      <li><b>DECA</b> state 1st, Independent Business Plan; ICDC competitor (2026)</li>
+      <li><b>FAU Business Pitch Competition</b>, runner-up (Apr 2026)</li>
+    </ul>
+    <ul class="list">
+      <li><b>Palm Beach Regional Science &amp; Engineering Fair</b>, Best in Show, Junior (2023)</li>
+      <li><b>Florida middle school science fair</b>, 1st in state, Eye Don't Lie (2024, covered by AP)</li>
+      <li><b>Congressional Debate</b>: NSDA Nationals (Jun 2026), 5 TOC bids, Harvard quarterfinalist, Florida Blue Key finalist</li>
+      <li><b>Eagle Scout</b>, Troop 323 (Jul 2026)</li>
+      <li>Philanthropy Tank semifinalist · Hats Off Nonprofit Awards nominee (The Ethics Lab)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="group" id="contact">
+  <div class="tag">07 / beyond the bench</div>
+  <h2>Also: AI policy, from someone who builds it</h2>
+  <p>I advocate for sensible AI rules in schools and for AI that is honest about what it is. I spoke at the Palm Beach County School Board on AI in schools (Nov 2026) and drafted a model AI policy for Florida districts. That side of my work lives on <a href="https://aniksahai.com/speaking" target="_blank" rel="noopener">aniksahai.com</a>.</p>
+  <div class="btns">
+    <a class="btn primary" href="mailto:aksahai07@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/AnikS22" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn" href="https://www.linkedin.com/in/aniksahai" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="https://huggingface.co/AnikS22" target="_blank" rel="noopener">Hugging Face ↗</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Anik Sahai · maker portfolio</span><a href="https://aniksahai.com">aniksahai.com</a><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a><a href="https://x.com/n1kdev">X @n1kdev</a></div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});</script>
+</body>
+</html>
