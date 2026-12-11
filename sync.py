@@ -35,17 +35,8 @@ edit(H, [('AI Policy Advocate & Researcher', 'Robotics & AI Maker'), ('I work on
 
 # 2b. home below the hero = maker-home.js (builds, links, video) instead of the CV + press strip
 edit(F, [('<script src="/anik-folio/press-strip.js?v=2"></script>', '', 1),
-         ('<script src="/anik-folio/home-cv.js?v=28"></script>', '<script src="/maker-home.js?v=1"></script>', 1)])
-
-# 3. nav: Speaking tab -> Maker tab (/speaking stays reachable from the page body)
-for f in glob.glob(os.path.join(HERE, 'anik-folio/**/*.html'), recursive=True) + [os.path.join(HERE, 'anik-folio/topbar.js')]:
-    s = open(f, encoding='utf-8').read()
-    s = s.replace('"SPEAKING":"/speaking"', '"SPEAKING":"/maker","MAKER":"/maker"')
-    s = re.sub(r'(anik-speak-nav"><!--\$--><a [^>]*?href=")/speaking"', r'\1/maker"', s)
-    s = s.replace('href="/speaking" style="background-color', 'href="/maker" style="background-color')
-    s = re.sub(r'>Speaking</(p|span)>', r'>Maker</\1>', s)
-    open(f, 'w', encoding='utf-8').write(s)
-edit('framerusercontent.com/sites/5m1IdKzbH9qlRGKoqc19kU/main.mjs', [('m5wLQuVvP:`Speaking`', 'm5wLQuVvP:`Maker`')])
+         ('<script src="/anik-folio/home-cv.js?v=28"></script>', '<script src="/maker-home.js?v=2"></script>', 1),
+         ('</head>', '<style>[data-framer-name="Header + Line"]{display:none!important}</style></head>', 1)])  # no menu
 
 # 4. maker page: the LinkedIn projects the main site leaves out
 CARD = '''      <div class="card">

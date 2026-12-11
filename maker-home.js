@@ -62,7 +62,7 @@
     '#mk .out{margin-top:64px;display:flex;flex-wrap:wrap;gap:10px}' +
     '#mk .out a{font:500 13px "DM Mono",monospace;text-transform:uppercase;color:#111212;text-decoration:none;border:1.5px solid #111212;padding:9px 14px;background:#fff}#mk .out a:hover{background:#111212;color:#fff}' +
     '@media(max-width:760px){#mk .small li{grid-template-columns:1fr}}' +
-    'section[data-framer-name="About"],footer[data-framer-name="CTA"]{display:none!important}';
+    'section[data-framer-name="About"],footer[data-framer-name="CTA"],[data-framer-name="Header + Line"]{display:none!important}';
 
   function build() {
     var h = '<div id="mk"><div class="lab"><span>Things I\'ve built</span><span>code · video · links</span></div>' +
