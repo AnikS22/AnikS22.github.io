@@ -47,6 +47,33 @@ edit(F, [('<title>Anik Sahai — AI policy advocate &amp; researcher</title>', f
          ('content="https://aniksahai.com/framerusercontent.com/images/headshot.png"', 'content="https://aniks22.github.io/media/og-lab.jpg"', 2),
          ('<meta property="og:url" content="https://aniksahai.com/"', '<meta property="og:url" content="https://aniks22.github.io/"', 1)])
 
+# 2d. no policy wording anywhere, even in the hidden About line or the agent-readable llms.txt
+for f, n in [(F, 3), (H, 1)]:
+    edit(f, [('works on AI policy', 'builds robots', n), ('for how it gets used in schools', 'and the AI that runs them', n)])
+edit(F, [('/* "I work on AI policy." wrapped', '/* The tagline wrapped', 1)])
+open(os.path.join(HERE, 'llms.txt'), 'w', encoding='utf-8').write("""# Anik Sahai
+
+> Robotics and AI researcher and maker in Boca Raton, FL. Junior at FAU High School, dual-enrolled at Florida Atlantic University. AI Research Assistant at FAU's Center for Connected Autonomy and AI (CA-AI) and AI Research Lead & MPCR Fellow at MPCR Labs. Builds robots, AI systems, quantum simulations and lab software.
+
+## Builds
+- GAIN: Ranger Mini 3 + xArm6 robot that opens doors and calls elevators to keep navigating. First author, submitted to IEEE ICRA 2027. Isaac Sim: 90.8% door, 86.7% elevator success vs 41.7% for a plain VLM. Video: https://youtu.be/H4M-m93uZ-c Code: https://github.com/AnikS22/utp_robot
+- Self-driving golf cart: 2018 GEM e4 converted to drive-by-wire with ROS 2 and a Gazebo twin of FAU's campus. Code: https://github.com/AnikS22/golf-cart-code
+- FLARE: sub-millisecond failure prediction for robot policies; AUC 0.73 on a real SO-101 arm. Code: https://github.com/AnikS22/flare-vla
+- Aperion: quantum circuits for the wave-simulation step of full-wave inversion, for portable brain-bleed ultrasound. 3rd place, IBM Quantum hackathon. Video: https://youtu.be/VAjVTusDkTc Code: https://github.com/AnikS22/IBM_Qiskit_Fallfest
+- INKY: AI tutor for high schoolers that won't hand over the answer; ~130k lines, sole human author. https://ethicslabs.ai/inky
+- AuthAI: Chrome extension that checks clinical notes against insurers' prior-auth criteria. Diamond Challenge NY 1st. https://authai.health
+- FlyBench: browser tools for six fruit-fly behavior assays. https://aniks22.github.io/larvatrack/
+- MidasMap: immunogold particle detection in electron-microscope images, 0.943 F1. https://huggingface.co/spaces/AnikS22/MidasMap
+- PhysMent: LLMs running experiments in live MuJoCo physics, ICML 2026 workshop, co-author.
+- SunGuard: skin-cancer photo screening, Congressional App Challenge winner FL-23.
+- Feeling the Frequency: EEG + smartwatch activity classification, 85.5% across 31 people. https://github.com/AnikS22/EEG-Signal-CoLabs
+
+## Links
+- GitHub: https://github.com/AnikS22
+- Hugging Face: https://huggingface.co/AnikS22
+- LinkedIn: https://www.linkedin.com/in/aniksahai
+""")
+
 # 4. maker page: the LinkedIn projects the main site leaves out
 CARD = '''      <div class="card">
         <img src="/framerusercontent.com/images/projects/{img}" alt="{alt}" loading="lazy"{fit}>

@@ -1,101 +1,21 @@
 # Anik Sahai
 
-> Student AI policy advocate and speaker in Boca Raton, FL, focused on AI rules for schools, AI safety, and AI disclosure and trust. He also builds AI: robotics research, an AI tutor for schools, and research on AI and trust. Spoke during public comment at the Palm Beach County School Board on AI in schools (Nov 2026); NSDA National Tournament competitor in Congressional Debate (Jun 2026). Junior at A.D. Henderson University School and Florida Atlantic University High School, dual-enrolled at Florida Atlantic University (FAU). Works on robot navigation and policies (VLA models), embodied AI safety, and AI in healthcare. Founder & CEO of AuthAI; co-founder of The Ethics Lab.
+> Robotics and AI researcher and maker in Boca Raton, FL. Junior at FAU High School, dual-enrolled at Florida Atlantic University. AI Research Assistant at FAU's Center for Connected Autonomy and AI (CA-AI) and AI Research Lead & MPCR Fellow at MPCR Labs. Builds robots, AI systems, quantum simulations and lab software.
 
-The site is a JavaScript-heavy animated portfolio; this file is the plain-text version for agents and crawlers.
+## Builds
+- GAIN: Ranger Mini 3 + xArm6 robot that opens doors and calls elevators to keep navigating. First author, submitted to IEEE ICRA 2027. Isaac Sim: 90.8% door, 86.7% elevator success vs 41.7% for a plain VLM. Video: https://youtu.be/H4M-m93uZ-c Code: https://github.com/AnikS22/utp_robot
+- Self-driving golf cart: 2018 GEM e4 converted to drive-by-wire with ROS 2 and a Gazebo twin of FAU's campus. Code: https://github.com/AnikS22/golf-cart-code
+- FLARE: sub-millisecond failure prediction for robot policies; AUC 0.73 on a real SO-101 arm. Code: https://github.com/AnikS22/flare-vla
+- Aperion: quantum circuits for the wave-simulation step of full-wave inversion, for portable brain-bleed ultrasound. 3rd place, IBM Quantum hackathon. Video: https://youtu.be/VAjVTusDkTc Code: https://github.com/AnikS22/IBM_Qiskit_Fallfest
+- INKY: AI tutor for high schoolers that won't hand over the answer; ~130k lines, sole human author. https://ethicslabs.ai/inky
+- AuthAI: Chrome extension that checks clinical notes against insurers' prior-auth criteria. Diamond Challenge NY 1st. https://authai.health
+- FlyBench: browser tools for six fruit-fly behavior assays. https://aniks22.github.io/larvatrack/
+- MidasMap: immunogold particle detection in electron-microscope images, 0.943 F1. https://huggingface.co/spaces/AnikS22/MidasMap
+- PhysMent: LLMs running experiments in live MuJoCo physics, ICML 2026 workshop, co-author.
+- SunGuard: skin-cancer photo screening, Congressional App Challenge winner FL-23.
+- Feeling the Frequency: EEG + smartwatch activity classification, 85.5% across 31 people. https://github.com/AnikS22/EEG-Signal-CoLabs
 
-## Pages
-
-- [Home](https://aniksahai.com/): intro, current research, experience
-- [About](https://aniksahai.com/about): bio and story
-- [Speaking](https://aniksahai.com/speaking): advocacy, signature talks, debate record, speaker bios, booking
-- [Projects](https://aniksahai.com/projects): every project with status
-- [INKY](https://aniksahai.com/inky): how the AI tutor is engineered
-- [Awards & Press](https://aniksahai.com/awards): awards, press, experience, education
-- [Contact](https://aniksahai.com/contact)
-- [Resume (PDF)](https://aniksahai.com/resume.pdf)
-- Project pages: [GAIN](https://aniksahai.com/projects/gain), [GAIN real robot replay](https://aniksahai.com/projects/gain-replay), [PhysMent](https://aniksahai.com/projects/physment), [AuthAI](https://aniksahai.com/projects/authai), [Self-driving golf cart](https://aniksahai.com/projects/golf-cart), [The Ethics Lab](https://aniksahai.com/projects/the-ethics-lab), [SunGuard](https://aniksahai.com/projects/sunguard), [Eye Don't Lie](https://aniksahai.com/projects/eye-dont-lie), [BMAA × TDP-43 flies](https://aniksahai.com/projects/bmaa-flies), [Who Do You Think You're Talking To?](https://aniksahai.com/projects/who-do-you-think), [FlyBench](https://aniksahai.com/projects/flybench), [MidasMap](https://aniksahai.com/projects/midasmap), [FLARE](https://aniksahai.com/projects/flare), [Feeling the Frequency](https://aniksahai.com/projects/feeling-the-frequency), [The Nose Knows](https://aniksahai.com/projects/nose-knows)
-- Hands-on portfolio (robots, hardware, video): https://aniksahai.com/maker
-- Case studies: [GAIN](https://aniksahai.com/case-study/meridian-health), [Who Do You Think You're Talking To?](https://aniksahai.com/case-study/stylebook), [Self-driving golf cart](https://aniksahai.com/case-study/homestead), [The Ethics Lab](https://aniksahai.com/case-study/north-light)
-
-## Speaking and advocacy
-
-- Palm Beach County School Board: spoke during public comment on AI in schools (Nov 17, 2026).
-- The Step One Podcast: 58-minute interview on AI, healthcare and ethics (Sep 2026).
-- The Ethics Lab: classroom workshops and filmed AI lessons, 800+ students reached.
-- Signature talks: "Nobody asked the students" (AI policy in schools); "Same chatbot, different label" (AI disclosure and trust); "It worked in sim" (testing AI that acts in the real world).
-- Congressional Debate: NSDA National Tournament competitor (Jun 2026); Harvard quarterfinalist (Feb 2026); 5 Tournament of Champions bids, competed Apr 2026; Florida Blue Key finalist (Oct 2026); team captain since 2024, built the team's partnership with FAU's speaking center.
-
-## Experience
-
-- AI Research Assistant, Center for Connected Autonomy and AI (CA-AI), FAU (May 2026–present). Robotics, VLA systems and embodied AI with Dr. Minghan Wei.
-- AI Research Lead & MPCR Fellow, MPCR Labs (Nov 2025–present). AI alignment, safety and embodied intelligence with Dr. Hahn. Leads the self-driving golf cart project; mentors student researchers; second author of the chatbot study (n=60, η² = .39).
-- Research Fellow, Non-Trivial (Jun–Aug 2026). AI safety in health care: built a 228-prompt dataset testing whether AI models abandon correct evidence when users pressure them toward false answers.
-- AI Engineer, LVNG.AI (Aug 2025–Jan 2026).
-- Digital Health Investment Research Analyst Intern, Canvas Prime (formerly Canvas Ventures) (Apr–Sep 2025).
-- Clinical Operations Intern, Spine & Orthopedic Center (Jun–Aug 2024).
-- Founder & CEO, AuthAI: an AI assistant for orthopedic practices that drafts clinical notes and checks them against insurers' prior-auth rules. Diamond Challenge 1st, New York regional, and international finalist; DECA state 1st, Independent Business Plan; Student Track runner-up, FAU Business Pitch Competition 2026.
-- Co-founder, The Ethics Lab (ethicslabs.ai), Nov 2025–present, with Michael Gomez: student-led 501(c)(3) making AI education free and classroom-ready. Built and teaches a free ten-lesson AI literacy curriculum to 800+ students at three local schools; drafted a model AI policy for Florida districts; writes the newsletter and AI in Schools blog.
-
-## Leadership
-
-- VP of Entrepreneurship, DECA, FAU High (2026–27).
-- Debate Team Captain, FAU High (since 2024); Congressional Debate.
-- Eagle Scout, Troop 323; Patrol Leader to Senior Patrol Leader. Led Restoration & Rest on FAU's Tortuga Trail (38 volunteers, 325 hours); helped grow the troop by 20–30.
-- Volunteer Peer Tutor, FAU High.
-- Interests: boxing; AI policy and governance; robotics.
-- Student Government Association and National Honor Society member.
-
-## Projects
-
-- GAIN: Grounded Active Interactive Navigation (Jul 2026–present; submitted to IEEE ICRA 2027, under review). First author, with Dr. Minghan Wei at FAU's SIMA Lab. A robot that works out it has to open a door or call an elevator, then does it. Isaac Sim: 90.8% door and 86.7% elevator success (vs 41.7% for a plain VLM), 85% on long missions. Runs on a Ranger Mini 3 with an xArm6. https://github.com/AnikS22/utp_robot
-- INKY (private beta). AI study tutor for high schoolers, built for The Ethics Lab. A second model pass checks drafts for answer leaks; multi-turn jailbreak detection, teacher alerts, BKT-style mastery and SM-2 spaced repetition. https://aniksahai.com/inky
-- AuthAI (https://authai.health). Chrome extension that checks a clinician's note against the insurer's published prior-auth criteria as they write, like spellcheck. A four-rung verification ladder cut false "criterion met" verdicts from up to 9.7% to 0% on six of seven models, on synthetic notes.
-- Self-driving golf cart: see below.
-- The Ethics Lab: see Experience.
-- SunGuard (2025). AI skin-cancer photo screening; Congressional App Challenge winner, FL-23.
-- Diabetic retinopathy screening app, "Eye Don't Lie" (2024). 1st in state, Florida middle school science fair; covered by AP. https://github.com/AnikS22/DR_Project
-- PhysMent (published). Benchmark where language models run physics experiments in a live MuJoCo simulator. Third AI for MATH Workshop at ICML 2026. Co-author. Paper: https://aniksahai.com/paper/physment
-- Who Do You Think You're Talking To? IRB-approved study (60 college students, three sessions over two weeks). Second author; first author Vito Borio. Under review: people rated the same chatbot warmer and more trustworthy when told it was human.
-- Self-driving golf cart (active, from Apr 2026). Converting a 2018 GEM e4 into an autonomous vehicle with Dr. Hahn at FAU.
-- BMAA × TDP-43 flies (planned). Whether a Florida cyanobacteria toxin pushes ALS-model fruit flies into motor decline, and whether L-serine blocks it. Proposal: https://aniksahai.com/paper/bmaa-flies
-- FlyBench (built; formerly LarvaTrack). Consolidates Anik's biology data-annotation tools: a browser toolkit for six Drosophila behavior assays (larval foraging, sleep/activity, CAFE feeding, climbing, flight, cold shock), made for PCB 4054C at FAU. https://aniks22.github.io/larvatrack/
-- MidasMap (archived). Detects immunogold particles in electron-microscope images of synapses. https://github.com/AnikS22/MidasMap
-- FLARE (2025, rejected). Probe on frozen VLA policies (OpenVLA, ACT) that flags failures in under 1 ms per step. First first-author paper. Paper: https://aniksahai.com/paper/flare
-- Feeling the Frequency (2024). Activity classification from EEG and smartwatch motion, ~85% mean validation accuracy across 31 subjects. https://github.com/AnikS22/EEG-Signal-CoLabs
-- The Nose Knows (2023). Low-cost electronic nose that tells coffee from air. https://github.com/AnikS22/nose-knows
-
-## Awards
-
-- IBM Quantum Hackathon, 3rd place (Oct 2026)
-- Diamond Challenge, 1st place, New York regional (Mar 2026); International Finalist (Apr 2026)
-- DECA, state 1st place, Independent Business Plan (2026)
-- FAU Biotech Hackathon, 2nd prize, Health Lens AI (2026)
-- Congressional App Challenge winner, FL-23 (Dec 2025), for SunGuard, a skin-cancer screening app
-- FAU Business Pitch Competition, runner-up (2026)
-- DECA ICDC qualifier
-- Florida Blue Key Speech & Debate Tournament, finalist, Congressional Debate (Oct 2026)
-- NSDA National Tournament qualifier (Jun 2026); Tournament of Champions, 5 bids; Harvard National Speech & Debate Tournament quarter-finalist
-- Best in Show, Junior Division, Palm Beach Regional Science & Engineering Fair (2023); 1st in state, Florida middle school science fair, for a diabetic-retinopathy screening app (covered by the Associated Press)
-- Eagle Scout
-- Philanthropy Tank semifinalist (The Ethics Lab)
-- Hats Off Nonprofit Awards nominee (The Ethics Lab)
-
-## Press
-
-- Inc., "America's Startup Boom Just Hit a Record High" (2026)
-- The Step One Podcast, "Can AI Be Trusted? Healthcare, Ethics, and Entrepreneurship" (Sep 2026)
-- GoDaddy Small Business Research Lab (2026)
-- Florida Weekly, "Spotlight on Success" (Aug 2026)
-- Venture Tech Chronicle, FAU 2026 Business Pitch Competition (Apr 2026)
-- Associated Press via CS Monitor (May 2024)
-
-## Contact
-
-- Email: aksahai07@gmail.com
-- Book a call: https://aniksahai.com/meet
+## Links
 - GitHub: https://github.com/AnikS22
-- LinkedIn: https://www.linkedin.com/in/aniksahai/
-- Instagram: https://www.instagram.com/anik.so7/
-- X: https://x.com/n1kdev
-- The Ethics Lab on YouTube: https://www.youtube.com/@ethics-lab
+- Hugging Face: https://huggingface.co/AnikS22
+- LinkedIn: https://www.linkedin.com/in/aniksahai
