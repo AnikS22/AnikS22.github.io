@@ -6,7 +6,7 @@ import glob, os, re, shutil, subprocess, tarfile, io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.expanduser('~/Desktop/anik-portfolio-site')
-KEEP = {'.git', 'sync.py', 'README.md', '.nojekyll'}
+KEEP = {'.git', 'sync.py', 'README.md', '.nojekyll', 'maker-home.js'}
 SKIP = ('brand/', 'tools/', 'resume/', '.githooks/', '.github/', 'serve.py', 'vercel.json', 'README.md', '.gitignore')
 
 # 1. wipe, then export the committed site (not uncommitted WIP)
@@ -32,6 +32,10 @@ edit(F, [('AI Policy Advocate &amp; Researcher', 'Robotics &amp; AI Maker') if '
          else ('AI Policy Advocate & Researcher', 'Robotics & AI Maker'),
          ('> AI policy <', '> robots <'), ('>I work on <', '>I build <')])
 edit(H, [('AI Policy Advocate & Researcher', 'Robotics & AI Maker'), ('I work on [] AI policy [].', 'I build [] robots [].')])
+
+# 2b. home below the hero = maker-home.js (builds, links, video) instead of the CV + press strip
+edit(F, [('<script src="/anik-folio/press-strip.js?v=2"></script>', '', 1),
+         ('<script src="/anik-folio/home-cv.js?v=28"></script>', '<script src="/maker-home.js?v=1"></script>', 1)])
 
 # 3. nav: Speaking tab -> Maker tab (/speaking stays reachable from the page body)
 for f in glob.glob(os.path.join(HERE, 'anik-folio/**/*.html'), recursive=True) + [os.path.join(HERE, 'anik-folio/topbar.js')]:
