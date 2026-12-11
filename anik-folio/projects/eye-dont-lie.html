@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/anik-folio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eye Don&#x27;t Lie — Anik Sahai</title>
+<meta name="description" content="Real-time diabetic retinopathy screening on an iPhone, from a live camera feed, with a robotic arm holding the phone. I built it in 8th grade.">
+<link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="project.css?v=1">
+<style id="anik-topbar-offset">body{padding-top:92px}</style></head>
+<body>
+<div class="wrap">
+  <a class="back" href="/projects">← All projects</a>
+  <div class="meta"><span class="field" style="--c:var(--ai)"><i></i>AI</span><span class="st st-award">1st in state</span><span>2024</span></div>
+  <h1>Eye Don&#x27;t Lie</h1>
+  <p class="sub">Diabetic retinopathy screening app</p>
+  <p class="lede">Real-time diabetic retinopathy screening on an iPhone, from a live camera feed, with a robotic arm holding the phone. I built it in 8th grade.</p>
+  <div class="hero fit"><img src="/framerusercontent.com/images/projects/eye-dont-lie/hero.jpg" alt="The app running on an iPhone held by a robotic arm, next to a fundus image on a tablet"></div>
+  <div class="stats"><div><b>1st</b><span>Florida State Middle School Science Fair, 2024</span></div><div><b>On-device</b><span>Core ML on every camera frame, no server</span></div><div><b>60%</b><span>validation accuracy (18 of 30), so a proof of concept</span></div></div>
+  <div class="body">
+    <main><section><h2>Why</h2><p>Diabetic retinopathy is a leading cause of blindness in working-age adults, and it's treatable when caught early. But screening takes a retinal camera and a specialist, and many diabetic patients don't get regular eye exams. I wanted to see how far a phone could get on its own.</p><blockquote>He is demonstrating an app he created that uses the camera to diagnose an eye disease. It took first place in the state's middle school science fair.<br><small>Associated Press, May 2024</small></blockquote></section><section><h2>How it works</h2><ul><li><b>Capture.</b> The flash lights the retina through a condenser lens, and the arm holds the phone at a repeatable distance.</li><li><b>Classify.</b> Each frame goes into a Core ML model on the phone: healthy, or stage 1 to 4.</li><li><b>Guide.</b> A dedicated class spots badly framed images and asks the user to move closer.</li></ul><div class="figs"><figure><a href="/framerusercontent.com/images/projects/eye-dont-lie/capture_optics.jpg"><img src="/framerusercontent.com/images/projects/eye-dont-lie/capture_optics.jpg" alt="Capture optics, from the poster." loading="lazy"></a><figcaption>Capture optics, from the poster.</figcaption></figure><figure><a href="/framerusercontent.com/images/projects/eye-dont-lie/rig.jpg"><img src="/framerusercontent.com/images/projects/eye-dont-lie/rig.jpg" alt="The phone on the Dobot arm." loading="lazy"></a><figcaption>The phone on the Dobot arm.</figcaption></figure></div></section><section><h2>Limitations</h2><ul><li>A proof of concept, not a medical device. No clinical testing; tested on public fundus images, mostly photographed off a screen.</li><li>The app's model was validated on 30 images (5 per class). It's reliable at spotting bad framing (5 of 5), but DR-stage recall ranges from 2 of 5 to 3 of 5.</li><li>Not rebuilt since 2024.</li></ul></section></main>
+    <aside class="side"><div><h2>Read</h2><ul><li><a class="read" href="/paper/eye-dont-lie-poster">Read the poster →</a></li></ul></div><div><h2>Details</h2><dl><div><dt>School</dt><dd>A.D. Henderson University School</dd></div><div><dt>Stack</dt><dd>Swift, Core ML, Create ML, Dobot Magician, Raspberry Pi</dd></div><div><dt>Press</dt><dd>Associated Press</dd></div></dl></div><div><h2>Elsewhere</h2><ul><li><a href="https://www.csmonitor.com/USA/Education/2024/0507/Florida-school-creative-curriculum-inspires" target="_blank" rel="noopener">AP story ↗</a></li><li><a href="https://github.com/AnikS22/DR_Project" target="_blank" rel="noopener">Code on GitHub ↗</a></li></ul></div></aside>
+  </div>
+  <nav class="pn" aria-label="More projects"><a href="/projects/sunguard">← SunGuard</a><a href="/projects/bmaa-flies">BMAA × TDP-43 flies →</a></nav>
+</div>
+<footer><div class="wrap"><span>Anik Sahai</span><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a></div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});</script>
+<script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
+</html>

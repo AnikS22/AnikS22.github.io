@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Clone aniksahai.com (../anik-portfolio-site, committed HEAD) into this GitHub Pages repo,
+then apply the maker/STEM edits. Re-run after the main site changes:  python3 sync.py && git add -A && git commit
+Every edit asserts it matched, so a main-site rewrite fails loudly instead of silently skipping."""
+import glob, os, re, shutil, subprocess, tarfile, io
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.expanduser('~/Desktop/anik-portfolio-site')
+KEEP = {'.git', 'sync.py', 'README.md', '.nojekyll'}
+SKIP = ('brand/', 'tools/', 'resume/', '.githooks/', '.github/', 'serve.py', 'vercel.json', 'README.md', '.gitignore')
+
+# 1. wipe, then export the committed site (not uncommitted WIP)
+for n in os.listdir(HERE):
+    if n not in KEEP:
+        p = os.path.join(HERE, n); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+tar = subprocess.run(['git', '-C', SRC, 'archive', 'HEAD'], check=True, capture_output=True).stdout
+with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+    t.extractall(HERE, filter='data', members=[m for m in t.getmembers() if not m.name.startswith(SKIP)])
+open(os.path.join(HERE, '.nojekyll'), 'w').close()
+
+def edit(path, pairs):
+    p = os.path.join(HERE, path); s = open(p, encoding='utf-8').read()
+    for a, b, *n in pairs:
+        c = s.count(a)
+        assert c and (not n or c == n[0]), f'{path}: {a[:60]!r} found {c}x'
+        s = s.replace(a, b)
+    open(p, 'w', encoding='utf-8').write(s)
+
+# 2. STEM-first wording on the home page (SSR html + hydration chunk must match)
+F = 'anik-folio/index.html'; H = 'framerusercontent.com/sites/5m1IdKzbH9qlRGKoqc19kU/home.mjs'
+edit(F, [('AI Policy Advocate &amp; Researcher', 'Robotics &amp; AI Maker') if 'AI Policy Advocate &amp; Researcher' in open(os.path.join(HERE, F)).read()
+         else ('AI Policy Advocate & Researcher', 'Robotics & AI Maker'),
+         ('> AI policy <', '> robots <'), ('>I work on <', '>I build <')])
+edit(H, [('AI Policy Advocate & Researcher', 'Robotics & AI Maker'), ('I work on [] AI policy [].', 'I build [] robots [].')])
+
+# 3. nav: Speaking tab -> Maker tab (/speaking stays reachable from the page body)
+for f in glob.glob(os.path.join(HERE, 'anik-folio/**/*.html'), recursive=True) + [os.path.join(HERE, 'anik-folio/topbar.js')]:
+    s = open(f, encoding='utf-8').read()
+    s = s.replace('"SPEAKING":"/speaking"', '"SPEAKING":"/maker","MAKER":"/maker"')
+    s = re.sub(r'(anik-speak-nav"><!--\$--><a [^>]*?href=")/speaking"', r'\1/maker"', s)
+    s = s.replace('href="/speaking" style="background-color', 'href="/maker" style="background-color')
+    s = re.sub(r'>Speaking</(p|span)>', r'>Maker</\1>', s)
+    open(f, 'w', encoding='utf-8').write(s)
+edit('framerusercontent.com/sites/5m1IdKzbH9qlRGKoqc19kU/main.mjs', [('m5wLQuVvP:`Speaking`', 'm5wLQuVvP:`Maker`')])
+
+# 4. maker page: the LinkedIn projects the main site leaves out
+CARD = '''      <div class="card">
+        <img src="/framerusercontent.com/images/projects/{img}" alt="{alt}" loading="lazy"{fit}>
+        <div class="meta"><span>{when}</span></div>
+        <h3>{t}</h3>
+        <p>{p}</p>
+        <div class="links">{links}</div>
+      </div>
+'''
+cards = [
+ dict(img='aperion-team.jpg', alt='The Aperion team at Qiskit Fall Fest', fit='', when='Oct 2026 · 3rd place, IBM Quantum hackathon',
+      t='Aperion: quantum wave simulation for brain ultrasound',
+      p='Hybrid quantum-classical wave simulation in 2D and 3D, run on real IBM Heron hardware. Gate twirling cut mean pressure error 78%; single circuits ran 110× faster than a one-core classical solver on a small benchmark.',
+      links='<a href="https://youtu.be/VAjVTusDkTc" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/AnikS22/IBM_Qiskit_Fallfest" target="_blank" rel="noopener">Code ↗</a>'),
+ dict(img='fly-tdp43.jpg', alt='Diagram of TDP-43 leaving the nucleus in disease', fit=' style="object-fit:contain;background:#fff"', when='Nov – Dec 2026',
+      t='TDP-43 flies, oxidative stress &amp; curcumin',
+      p='Tested whether ALS-linked TDP-43 M337V flies are more vulnerable to oxidative stress and whether curcumin protects them. 3% peroxide killed nearly all flies in both groups, and curcumin showed no clear benefit. Mutant flies climbed worse even without peroxide.',
+      links='<a href="/projects/bmaa-flies">Follow-up proposal →</a>'),
+ dict(img='healthlens.jpg', alt='The Health Lens team holding the 2nd place check', fit='', when='Feb 2026 · 2nd place + Unicorn Award',
+      t='Health Lens AI', p="Team build at FAU's CMBB Biotech Bridge Hackathon, College of Science.", links=''),
+ dict(img='physment-page.jpg', alt='First page of the PhysMent paper', fit=' style="object-fit:contain;background:#fff"', when='ICML 2026 workshop · co-author',
+      t='PhysMent', p='A benchmark of 105 MuJoCo environments where language models must run experiments in a live physics simulator.',
+      links='<a href="/paper/physment">Paper →</a><a href="/projects/physment">Write-up →</a>'),
+]
+section = ('  <section class="group" id="research">\n    <h2>Research &amp; hackathons</h2>\n    <p>Quantum, physics benchmarks and fly genetics.</p>\n    <div class="cards">\n'
+           + ''.join(CARD.format(**c) for c in cards) + '    </div>\n  </section>\n  <section class="group" id="products">')
+edit('anik-folio/maker.html', [('  <section class="group" id="products">', section, 1),
+     ('<a href="#products">Products</a>', '<a href="#research">Research</a><a href="#products">Products</a>', 1)])
+
+# 5. GitHub Pages has no rewrites: put a copy of each page where vercel.json routed it
+def cp(a, b):
+    os.makedirs(os.path.dirname(os.path.join(HERE, b)) or HERE, exist_ok=True); shutil.copy(os.path.join(HERE, a), os.path.join(HERE, b))
+for n in ['about', 'speaking', 'awards', 'inky', 'contact', 'projects', 'maker', 'case-study', 'paper']:
+    cp(f'anik-folio/{n}.html', f'{n}.html')
+cp('anik-folio/index.html', 'index.html'); cp('anik-folio/robots.txt', 'robots.txt')
+cp('anik-folio/projects.html', 'projects/index.html'); cp('anik-folio/case-study.html', 'case-study/index.html')
+for d in ['projects', 'case-study']:
+    for f in glob.glob(os.path.join(HERE, f'anik-folio/{d}/*.html')):
+        cp(os.path.relpath(f, HERE), f'{d}/{os.path.basename(f)}')
+for d in glob.glob(os.path.join(HERE, 'papers/*/')):
+    cp('anik-folio/paper.html', f'paper/{os.path.basename(d.rstrip("/"))}.html')
+open(os.path.join(HERE, 'meet.html'), 'w').write('<!doctype html><meta http-equiv="refresh" content="0;url=https://cal.com/anik-sahai"><a href="https://cal.com/anik-sahai">cal.com/anik-sahai</a>')
+print('synced')

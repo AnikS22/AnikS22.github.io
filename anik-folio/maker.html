@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/anik-folio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hands-on portfolio — Anik Sahai</title>
+<meta name="description" content="Everything Anik Sahai has built: robots, a self-driving golf cart, an AI tutor, a prior-authorization tool, lab software and live websites, with videos and code.">
+<link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="project.css?v=1">
+<style id="anik-topbar-offset">body{padding-top:92px}</style>
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.jump a{font:13px "DM Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;border:1.5px solid var(--ink);border-radius:99px;padding:6px 12px;color:var(--ink);text-decoration:none;background:#fff}
+.jump a:hover{background:var(--ink);color:#fff}
+.group{margin-top:56px;scroll-margin-top:100px}
+.group>h2{font-size:clamp(26px,4vw,36px);margin:0 0 4px}
+.group>p{color:var(--soft);margin:0 0 8px}
+.feature{border:1.5px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);background:#fff;padding:22px;margin:20px 0 8px}
+.yt{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.build{border-top:1px solid var(--line);padding:36px 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}
+.feature .build{border:0;padding:20px 0 0}
+.media{display:grid;gap:10px}
+.media video,.media img{width:100%;border:1px solid var(--line);border-radius:6px;display:block;background:#0b0f14;aspect-ratio:16/10;object-fit:cover}
+.media img.fit{object-fit:contain;background:#fff}
+.build h3,.card h3{margin:6px 0 8px;font-size:22px}
+.build ul{padding-left:18px;margin:10px 0}
+.build li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-weight:600}
+.url{font:12px ui-monospace,monospace;color:var(--soft);word-break:break-all}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+.card{border:1.5px solid var(--ink);border-radius:10px;background:#fff;padding:16px;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid var(--line);margin-bottom:10px}
+.card p{margin:0 0 8px}
+.card .links{margin-top:auto}
+@media (max-width:800px){.build{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← Home</a>
+  <h1>Hands-on portfolio</h1>
+  <p class="lede">Everything I've built: robots and hardware I wired and tested myself, software people use, and live websites. Videos are on YouTube, code is on GitHub, and every project links to a full write-up.</p>
+  <nav class="jump" aria-label="Sections"><a href="#robots">Robots &amp; hardware</a><a href="#research">Research</a><a href="#products">Products</a><a href="#lab">Lab &amp; science tools</a><a href="#sites">Live sites</a></nav>
+
+  <!-- ponytail: hand-written; facts copied from the /projects pages and /inky, so update both if a number changes -->
+
+  <section class="group" id="robots">
+    <h2>Robots &amp; hardware</h2>
+    <p>Built, wired and tested on real machines.</p>
+
+    <div class="feature">
+      <div class="meta"><span class="field" style="--c:var(--robotics)"><i></i>Robotics</span><span>2026 · first author, submitted to IEEE ICRA 2027</span></div>
+      <h3>GAIN: a robot that opens its own doors and rides the elevator</h3>
+      <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/X6qEZlikzX4" title="GAIN robot video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <p class="url">Video: <a href="https://youtu.be/X6qEZlikzX4" target="_blank" rel="noopener">https://youtu.be/X6qEZlikzX4</a></p>
+      <div class="build">
+        <div class="media"><video src="/framerusercontent.com/images/projects/gain/hero_real_interactions.mp4" poster="/framerusercontent.com/images/projects/gain/hero_real_interactions-poster.jpg" controls muted loop playsinline preload="metadata"></video></div>
+        <div>
+          <p>A mobile robot with an arm that notices when a closed door or an elevator blocks its route, works out which button to press, presses it and checks that it worked.</p>
+          <ul>
+            <li>Brought up the real platform: Ranger Mini 3 base, xArm6 arm, RealSense D435 camera and Ouster OS0-128 lidar.</li>
+            <li>Clip: the real robot calling the elevator, pressing door plates and choosing a floor (sped up, faces blurred).</li>
+            <li>In simulation: 90.8% of door trials and 86.7% of elevator trials, against 41.7% for a plain vision-language model.</li>
+          </ul>
+          <div class="links"><a href="https://youtu.be/X6qEZlikzX4" target="_blank" rel="noopener">YouTube ↗</a><a href="/projects/gain-replay">Replay a real run →</a><a href="/projects/gain">Write-up →</a><a href="https://github.com/AnikS22/utp_robot" target="_blank" rel="noopener">Code ↗</a></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="build">
+      <div class="media"><img src="/framerusercontent.com/images/lRamgmULf2QHd5nO7cNT2LpLR5M.jpg" alt="Anik beside the FAU autonomous golf cart" loading="lazy"></div>
+      <div>
+        <div class="meta"><span class="field" style="--c:var(--robotics)"><i></i>Robotics</span><span>2026, ongoing</span></div>
+        <h3>Self-driving golf cart</h3>
+        <p>Turning a street-legal 2018 Polaris GEM e4 into a low-speed autonomous research vehicle for FAU's Boca campus, with Dr. Hahn.</p>
+        <ul>
+          <li>Steering and braking are under direct computer control on the bench.</li>
+          <li>Built a digital twin of the campus breezeway for testing.</li>
+          <li>It has not driven itself yet.</li>
+        </ul>
+        <div class="links"><a href="/projects/golf-cart">Write-up →</a><a href="https://github.com/AnikS22/golf-cart-code" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+    </section>
+
+    <section class="build">
+      <div class="media"><img src="/framerusercontent.com/images/projects/flare-arm-blocks.jpg" alt="The SO-101 robot arm and the blocks on its table" loading="lazy"></div>
+      <div>
+        <div class="meta"><span class="field" style="--c:var(--robotics)"><i></i>Robotics</span><span>2025</span></div>
+        <h3>FLARE: a robot arm that predicts its own failures</h3>
+        <p>A small probe that reads a robot policy's hidden state and flags a coming failure in under a millisecond.</p>
+        <ul>
+          <li>On a real SO-101 arm: 0.73 AUC from 50 episodes, where a non-learned baseline fell to chance.</li>
+          <li>In simulation: 0.889 AUC on ACT and 0.832 on OpenVLA, across 10,000 episodes.</li>
+        </ul>
+        <div class="links"><a href="/projects/flare">Write-up →</a></div>
+      </div>
+    </section>
+
+    <section class="build">
+      <div class="media"><img src="/framerusercontent.com/images/projects/eye-dont-lie/hero.jpg" alt="The app running on an iPhone held by a robotic arm, next to a fundus image on a tablet" loading="lazy"></div>
+      <div>
+        <div class="meta"><span class="field" style="--c:var(--ai)"><i></i>AI</span><span>2024 · 1st, Florida State Middle School Science Fair</span></div>
+        <h3>Eye Don't Lie</h3>
+        <p>Real-time diabetic retinopathy screening on an iPhone camera feed, with a robotic arm holding the phone. Built in 8th grade.</p>
+        <ul>
+          <li>Runs on the phone with Core ML on every camera frame, no server.</li>
+          <li>60% validation accuracy (18 of 30), so a proof of concept.</li>
+        </ul>
+        <div class="links"><a href="/projects/eye-dont-lie">Write-up →</a><a href="https://github.com/AnikS22/DR_Project" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+    </section>
+
+    <section class="build">
+      <div class="media"><img src="/framerusercontent.com/images/projects/nose/nose-on-coffee.jpg" alt="The 3D-printed nose enclosure sitting on a mug of coffee" style="object-position:50% 45%" loading="lazy"></div>
+      <div>
+        <div class="meta"><span class="field" style="--c:var(--ai)"><i></i>AI</span><span>2023</span></div>
+        <h3>The Nose Knows</h3>
+        <p>A low-cost electronic nose that tells coffee from air: a Wio Terminal and a four-channel gas sensor in a 3D-printed nose.</p>
+        <ul>
+          <li>Four gas channels: NO2, CO, ethanol and VOCs.</li>
+          <li>More than 120,000 data points per class.</li>
+        </ul>
+        <div class="links"><a href="/projects/nose-knows">Write-up →</a><a href="https://github.com/AnikS22/nose-knows" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="group" id="research">
+    <h2>Research &amp; hackathons</h2>
+    <p>Quantum, physics benchmarks and fly genetics.</p>
+    <div class="cards">
+      <div class="card">
+        <img src="/framerusercontent.com/images/projects/aperion-team.jpg" alt="The Aperion team at Qiskit Fall Fest" loading="lazy">
+        <div class="meta"><span>Oct 2026 · 3rd place, IBM Quantum hackathon</span></div>
+        <h3>Aperion: quantum wave simulation for brain ultrasound</h3>
+        <p>Hybrid quantum-classical wave simulation in 2D and 3D, run on real IBM Heron hardware. Gate twirling cut mean pressure error 78%; single circuits ran 110× faster than a one-core classical solver on a small benchmark.</p>
+        <div class="links"><a href="https://youtu.be/VAjVTusDkTc" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/AnikS22/IBM_Qiskit_Fallfest" target="_blank" rel="noopener">Code ↗</a></div>
+      </div>
+      <div class="card">
+        <img src="/framerusercontent.com/images/projects/fly-tdp43.jpg" alt="Diagram of TDP-43 leaving the nucleus in disease" loading="lazy" style="object-fit:contain;background:#fff">
+        <div class="meta"><span>Nov – Dec 2026</span></div>
+        <h3>TDP-43 flies, oxidative stress &amp; curcumin</h3>
+        <p>Tested whether ALS-linked TDP-43 M337V flies are more vulnerable to oxidative stress and whether curcumin protects them. 3% peroxide killed nearly all flies in both groups, and curcumin showed no clear benefit. Mutant flies climbed worse even without peroxide.</p>
+        <div class="links"><a href="/projects/bmaa-flies">Follow-up proposal →</a></div>
+      </div>
+      <div class="card">
+        <img src="/framerusercontent.com/images/projects/healthlens.jpg" alt="The Health Lens team holding the 2nd place check" loading="lazy">
+        <div class="meta"><span>Feb 2026 · 2nd place + Unicorn Award</span></div>
+        <h3>Health Lens AI</h3>
+        <p>Team build at FAU's CMBB Biotech Bridge Hackathon, College of Science.</p>
+        <div class="links"></div>
+      </div>
+      <div class="card">
+        <img src="/framerusercontent.com/images/projects/physment-page.jpg" alt="First page of the PhysMent paper" loading="lazy" style="object-fit:contain;background:#fff">
+        <div class="meta"><span>ICML 2026 workshop · co-author</span></div>
+        <h3>PhysMent</h3>
+        <p>A benchmark of 105 MuJoCo environments where language models must run experiments in a live physics simulator.</p>
+        <div class="links"><a href="/paper/physment">Paper →</a><a href="/projects/physment">Write-up →</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="group" id="products">
+    <h2>Products</h2>
+    <p>Software built for real users.</p>
+
+    <section class="build">
+      <div class="media"><img src="/framerusercontent.com/images/projects/inky-demo.jpg" alt="The INKY tutor demo" loading="lazy"></div>
+      <div>
+        <div class="meta"><span class="field" style="--c:var(--venture)"><i></i>The Ethics Lab</span><span>Private beta</span></div>
+        <h3>INKY: an AI tutor that won't hand over the answer</h3>
+        <p>An AI study tutor for high schoolers that makes them do the thinking. I'm the only human author of its code.</p>
+        <ul>
+          <li>A second model pass checks every draft for answer leaks and unsafe content, and catches jailbreaks that build up over several messages.</li>
+          <li>Tracks mastery with Bayesian knowledge tracing and spaced repetition, and alerts teachers to safeguarding issues.</li>
+          <li>774 commits, about 130,000 lines of TypeScript, TSX and SQL, and around 46 serverless functions.</li>
+        </ul>
+        <div class="links"><a href="https://ethicslabs.ai/inky" target="_blank" rel="noopener">Try the demo ↗</a><a href="/inky">How it's built →</a></div>
+      </div>
+    </section>
+
+    <section class="build">
+      <div class="media"><img src="/framerusercontent.com/images/projects/diamond.jpg" alt="Anik and judges holding a Diamond Challenge check made out to AuthAI" loading="lazy"></div>
+      <div>
+        <div class="meta"><span class="field" style="--c:var(--venture)"><i></i>Venture</span><span>2025– · founder &amp; CEO</span></div>
+        <h3>AuthAI: spellcheck for prior authorization</h3>
+        <p>A Chrome extension that reads the note a clinician is writing, checks it against that insurer's published criteria for the exact procedure, and underlines what's missing.</p>
+        <ul>
+          <li>Cut false "met" verdicts from 9.7% to 0% on six of seven models.</li>
+          <li>1st, Diamond Challenge New York regional, and international finalist. State 1st, DECA Independent Business Plan.</li>
+        </ul>
+        <div class="links"><a href="https://authai.health" target="_blank" rel="noopener">authai.health ↗</a><a href="/projects/authai">Write-up →</a></div>
+      </div>
+    </section>
+
+    <section class="build">
+      <div class="media"><img class="fit" src="/framerusercontent.com/images/projects/sunguard-logo.jpg" alt="SunGuard.AI logo" loading="lazy"></div>
+      <div>
+        <div class="meta"><span class="field" style="--c:var(--ai)"><i></i>AI</span><span>2025 · Congressional App Challenge winner, FL-23</span></div>
+        <h3>SunGuard</h3>
+        <p>An app that checks photos of irritated skin against skin-cancer markers in seconds. Named the district winner by Rep. Jared Moskowitz in December 2025.</p>
+        <div class="links"><a href="/projects/sunguard">Write-up →</a><a href="https://www.congressionalappchallenge.us/25-FL23/" target="_blank" rel="noopener">Challenge page ↗</a></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="group" id="lab">
+    <h2>Lab &amp; science tools</h2>
+    <p>Software I wrote so scientists don't have to count by hand.</p>
+    <div class="cards">
+      <div class="card">
+        <video src="/framerusercontent.com/images/projects/flybench/climbing.mp4" poster="/framerusercontent.com/images/projects/flybench/climbing-poster.jpg" muted loop playsinline autoplay preload="metadata" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:10px"></video>
+        <h3>FlyBench</h3>
+        <p>Turns fruit-fly videos and photos into counts and statistics for six behavior assays, all in the browser so lab data stays on the computer.</p>
+        <div class="links"><a href="https://aniks22.github.io/larvatrack/" target="_blank" rel="noopener">Try LarvaTrack ↗</a><a href="/projects/flybench">Write-up →</a></div>
+      </div>
+      <div class="card">
+        <img src="/framerusercontent.com/images/projects/midasmap/pipeline.png" alt="MidasMap detecting gold particles on an electron-microscope image" loading="lazy" style="object-fit:contain;background:#fff">
+        <h3>MidasMap</h3>
+        <p>Finds gold particles in electron-microscope images of synapses: 0.943 F1. Shipped with weights, an app, a CLI and Docker.</p>
+        <div class="links"><a href="https://huggingface.co/AnikS22/MidasMap" target="_blank" rel="noopener">Model ↗</a><a href="https://github.com/AnikS22/MidasMap" target="_blank" rel="noopener">Code ↗</a><a href="/projects/midasmap">Write-up →</a></div>
+      </div>
+      <div class="card">
+        <img src="/framerusercontent.com/images/projects/eeg/raw_signals_subject01.png" alt="Raw EEG and motion signals for one subject" loading="lazy" style="object-fit:contain;background:#fff">
+        <h3>Feeling the Frequency</h3>
+        <p>Reads what someone is doing from a one-electrode EEG headset and a smartwatch: 85.5% mean accuracy across 31 people, where chance is 25%.</p>
+        <div class="links"><a href="https://github.com/AnikS22/EEG-Signal-CoLabs" target="_blank" rel="noopener">Code ↗</a><a href="/projects/feeling-the-frequency">Write-up →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group" id="sites">
+    <h2>Live sites</h2>
+    <p>Websites I designed and built, all online now.</p>
+    <div class="cards">
+      <div class="card">
+        <img src="/framerusercontent.com/images/77vnsoqQ0X6oMVSzYgh7nMkdh0.jpg" alt="The Ethics Lab banner with INKY" loading="lazy">
+        <h3>ethicslabs.ai</h3>
+        <p>The Ethics Lab's site: free AI curriculum, workshops and INKY.</p>
+        <div class="links"><a href="https://ethicslabs.ai" target="_blank" rel="noopener">Visit ↗</a><a href="https://www.youtube.com/@ethics-lab" target="_blank" rel="noopener">YouTube ↗</a></div>
+      </div>
+      <div class="card">
+        <h3>authai.health</h3>
+        <p>AuthAI's product site.</p>
+        <div class="links"><a href="https://authai.health" target="_blank" rel="noopener">Visit ↗</a></div>
+      </div>
+      <div class="card">
+        <h3>FloodNav</h3>
+        <p>A live map of flooded streets, built from tide and rain data. Paused for now.</p>
+        <div class="links"><a href="https://flood-nav-nine.vercel.app" target="_blank" rel="noopener">Visit ↗</a></div>
+      </div>
+      <div class="card">
+        <h3>aniksahai.com</h3>
+        <p>This site, rebuilt by hand as a static site, with a write-up page for each project.</p>
+        <div class="links"><a href="/projects">All projects →</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+<footer><div class="wrap"><span>Anik Sahai</span><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a></div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});</script>
+<script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
+</html>

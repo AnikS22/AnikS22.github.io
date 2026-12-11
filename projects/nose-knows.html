@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/anik-folio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Nose Knows — Anik Sahai</title>
+<meta name="description" content="A low-cost electronic nose that tells coffee from air. Coffee was a stand-in: the real question was whether a cheap sensor and a trained model could pick out a mixture of compounds by smell.">
+<link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="project.css?v=1">
+<style id="anik-topbar-offset">body{padding-top:92px}</style></head>
+<body>
+<div class="wrap">
+  <a class="back" href="/projects">← All projects</a>
+  <div class="meta"><span class="field" style="--c:var(--ai)"><i></i>AI</span><span class="st st-done">Archived</span><span>2023</span></div>
+  <h1>The Nose Knows</h1>
+  <p class="sub">A middle-school science-fair project</p>
+  <p class="lede">A low-cost electronic nose that tells coffee from air. Coffee was a stand-in: the real question was whether a cheap sensor and a trained model could pick out a mixture of compounds by smell.</p>
+  <div class="hero"><img src="/framerusercontent.com/images/projects/nose/nose-on-coffee.jpg" alt="The 3D-printed nose enclosure sitting on a mug of coffee" style="object-position:50% 45%"></div>
+  <div class="stats"><div><b>4</b><span>gas channels: NO2, CO, ethanol, VOCs</span></div><div><b>120,000+</b><span>data points per class, per the poster</span></div><div><b>100/100</b><span>per class on the poster's test set</span></div></div>
+  <div class="body">
+    <main><section><h2>Why</h2><p>It started from articles about dogs that can sniff out cancer, and Benjamin Cabé's open-source artificial nose. The long-term idea is training the same kind of nose on the compounds linked to lung cancer. That work hasn't been done.</p></section><section><h2>How it works</h2><p>The sensor reads four channels, the Wio Terminal records them, and the saved dataset trains a classifier. A fan clears the chamber between samples. With air, all four channels stay flat. With coffee, every channel reads higher and climbs slowly.</p><div class="figs"><figure><a href="/framerusercontent.com/images/projects/nose/chart-air.jpg"><img src="/framerusercontent.com/images/projects/nose/chart-air.jpg" alt="Air: flat." loading="lazy"></a><figcaption>Air: flat.</figcaption></figure><figure><a href="/framerusercontent.com/images/projects/nose/chart-coffee.jpg"><img src="/framerusercontent.com/images/projects/nose/chart-coffee.jpg" alt="Coffee: higher and rising." loading="lazy"></a><figcaption>Coffee: higher and rising.</figcaption></figure><figure><a href="/framerusercontent.com/images/projects/nose/pipeline.jpg"><img src="/framerusercontent.com/images/projects/nose/pipeline.jpg" alt="From sensor to prediction." loading="lazy"></a><figcaption>From sensor to prediction.</figcaption></figure><figure><a href="/framerusercontent.com/images/projects/nose/components.jpg"><img src="/framerusercontent.com/images/projects/nose/components.jpg" alt="The parts." loading="lazy"></a><figcaption>The parts.</figcaption></figure></div></section><section><h2>How far to trust it</h2><p>The model got every test sample right, but the poster isn't consistent about how many times the test ran, and the original data and training code no longer exist, so the train/test split can't be checked. It's one coffee-vs-air setup working, not a general accuracy figure.</p></section></main>
+    <aside class="side"><div><h2>Read</h2><ul><li><a class="read" href="/paper/nose-poster">Read the poster →</a></li></ul></div><div><h2>Details</h2><dl><div><dt>Hardware</dt><dd>Wio Terminal, Grove Multichannel Gas Sensor v2, 3D-printed nose</dd></div><div><dt>Model</dt><dd>Random Forest, on AI Club's platform</dd></div></dl></div><div><h2>Elsewhere</h2><ul><li><a href="https://github.com/AnikS22/nose-knows" target="_blank" rel="noopener">Write-up on GitHub ↗</a></li></ul></div></aside>
+  </div>
+  <nav class="pn" aria-label="More projects"><a href="/projects/feeling-the-frequency">← Feeling the Frequency</a><a href="/projects/gain">GAIN →</a></nav>
+</div>
+<footer><div class="wrap"><span>Anik Sahai</span><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a></div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});</script>
+<script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
+</html>

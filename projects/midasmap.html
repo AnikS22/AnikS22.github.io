@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/anik-folio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MidasMap — Anik Sahai</title>
+<meta name="description" content="Finds gold particles in electron-microscope images of synapses, so nobody has to count them by hand.">
+<link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="project.css?v=1">
+<style id="anik-topbar-offset">body{padding-top:92px}</style></head>
+<body>
+<div class="wrap">
+  <a class="back" href="/projects">← All projects</a>
+  <div class="meta"><span class="field" style="--c:var(--neuro)"><i></i>Neuroscience</span><span class="st st-done">Archived</span><span>2026</span></div>
+  <h1>MidasMap</h1>
+  <p class="sub">Immunogold particle detection in electron microscopy</p>
+  <p class="lede">Finds gold particles in electron-microscope images of synapses, so nobody has to count them by hand.</p>
+  <div class="hero fit"><img src="/framerusercontent.com/images/projects/midasmap/pipeline.png" alt="Input patch, 6 nm heatmap, 12 nm heatmap and detections, on a synthetic image"></div>
+  <div class="stats"><div><b>0.943</b><span>overall F1, leave-one-image-out</span></div><div><b>0.944</b><span>F1 for 6 nm beads (AMPA)</span></div><div><b>0.909</b><span>F1 for 12 nm beads (NMDA)</span></div></div>
+  <div class="body">
+    <main><section><h2>The problem</h2><p>To see where receptors sit at a synapse, neuroscientists tag them with tiny gold beads and image the tissue with a transmission electron microscope. Then someone counts every bead by hand. They're a few pixels wide in a 2048×2048 image, on noisy tissue, and make up well under 0.1% of the pixels.</p></section><section><h2>How it works</h2><p>The backbone starts from CEM500K, self-supervised on about 500,000 electron microscopy images, instead of ImageNet photos. A stride-2 output and a BiFPN keep a 6 nm bead big enough for clean peak extraction, and focal loss with particle-centered patches handles the imbalance, where plain BCE collapses to all background.</p><div class="figs"><figure class="wide"><a href="/framerusercontent.com/images/projects/midasmap/architecture.png"><img src="/framerusercontent.com/images/projects/midasmap/architecture.png" alt="Architecture and inference flow." loading="lazy"></a><figcaption>Architecture and inference flow.</figcaption></figure></div></section><section><h2>Limitations</h2><p>Ten annotated images, 453 hand-labeled particles, each fold testing on one held-out image.</p><ul><li>Those ten images come from one lab; it hasn't been tested on other microscopes.</li><li>The F1 values are from the original evaluation, whose metrics file isn't in the repo. An earlier summary figure shows 0.928 on 429 particles.</li><li>The real images belong to the lab that provided them, so the figures here use a synthetic image.</li></ul></section></main>
+    <aside class="side"><div><h2>Details</h2><dl><div><dt>With</dt><dd>A.D. Henderson / FAU High</dd></div><div><dt>Model</dt><dd>CenterNet, CEM500K-pretrained ResNet-50, BiFPN</dd></div><div><dt>Shipped</dt><dd>Weights, Gradio app, CLI, Docker, SLURM</dd></div></dl></div><div><h2>Elsewhere</h2><ul><li><a href="https://github.com/AnikS22/MidasMap" target="_blank" rel="noopener">Code on GitHub ↗</a></li><li><a href="https://huggingface.co/AnikS22/MidasMap" target="_blank" rel="noopener">Model on Hugging Face ↗</a></li></ul></div></aside>
+  </div>
+  <nav class="pn" aria-label="More projects"><a href="/projects/flybench">← FlyBench</a><a href="/projects/flare">FLARE →</a></nav>
+</div>
+<footer><div class="wrap"><span>Anik Sahai</span><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a></div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});</script>
+<script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
+</html>

@@ -1,0 +1,5 @@
+# Build scripts and the LinkedIn banner workspace stay out of the deployed site.
+tools/
+
+# Brand agents: private, never deployed.
+brand/

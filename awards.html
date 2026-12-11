@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/anik-folio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/framerusercontent.com/images/icon-anik-2.png">
+<title>Awards &amp; Press — Anik Sahai</title>
+<style>
+@font-face{font-family:"Display";src:url("awards-assets/fonts/flux.woff2") format("woff2");font-weight:400 1000;font-display:swap}
+@font-face{font-family:"Hand";src:url("awards-assets/fonts/handwritten.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Mono";src:url("awards-assets/fonts/dm-mono.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Body";src:url("awards-assets/fonts/inter.woff2") format("woff2");font-display:swap}
+:root{
+  --ink:#111212; --paper:#fff; --grid:#eef0f1;
+  --mint:#A1DFC5; --cream:#F5DDA1; --pink:#E01E5A; --blue:#A4E5F8; --amber:#ECB22E; --grey:#C6C6C7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Body",system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:96px 96px;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin-inline:auto;padding:0 clamp(18px,5vw,56px)}
+
+/* nav — matches the site */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);
+  border-bottom:1px solid #e7e9ea}
+nav.top .wrap{display:flex;align-items:center;gap:8px;height:58px;font-family:"Mono",monospace;font-size:13px;letter-spacing:.02em}
+nav.top .logo{width:26px;height:26px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--blue),var(--mint),var(--amber),var(--pink),var(--blue));margin-right:12px}
+nav.top a{padding:8px 14px;border-radius:9px;color:#4a4d4f}
+nav.top a:hover,nav.top a:focus-visible{color:var(--ink)}
+nav.top a[aria-current]{background:var(--blue);color:var(--ink)}
+nav.top .spacer{flex:1}
+
+/* header */
+header.pg{padding:clamp(48px,9vw,96px) 0 12px}
+header.pg .eyebrow{font-family:"Mono",monospace;font-size:12.5px;letter-spacing:.18em;color:#7a7d7f}
+header.pg h1{font-family:"Display",sans-serif;font-weight:900;font-size:clamp(56px,14vw,150px);line-height:.9;letter-spacing:-.01em;margin:4px 0}
+header.pg .sub{max-width:560px;font-size:18px;color:#3d4042;margin-top:8px}
+header.pg .note{font-family:"Hand",cursive;font-size:30px;color:var(--pink);display:inline-block;transform:rotate(-4deg);margin-top:18px}
+
+/* the sticker grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 26px;padding:44px 0 90px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.award{position:relative;min-width:0;border:2px solid var(--ink);border-radius:16px;padding:24px 22px 26px;background:var(--paper);
+  box-shadow:6px 7px 0 rgba(17,18,18,.9);transition:transform .18s ease, box-shadow .18s ease;min-height:190px;display:flex;flex-direction:column}
+.award h3{overflow-wrap:anywhere}
+.award:nth-child(3n+1){transform:rotate(-1.4deg)}
+.award:nth-child(3n+2){transform:rotate(1deg)}
+.award:nth-child(3n+3){transform:rotate(-.4deg)}
+.award:hover{transform:translateY(-4px) rotate(0);box-shadow:9px 11px 0 rgba(17,18,18,.95)}
+.award .chip{position:absolute;top:-14px;left:18px;font-family:"Mono",monospace;font-size:11px;letter-spacing:.06em;
+  padding:5px 12px;border:2px solid var(--ink);border-radius:20px;background:var(--mint);text-transform:uppercase}
+.award.c-pink .chip{background:var(--pink);color:#fff}
+.award.c-cream .chip{background:var(--cream)}
+.award.c-blue .chip{background:var(--blue)}
+.award.c-amber .chip{background:var(--amber)}
+.award.c-mint .chip{background:var(--mint)}
+.award h3{font-family:"Body",system-ui,sans-serif;font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.005em;margin:14px 0 auto;padding-top:6px}
+.award .org{font-family:"Mono",monospace;font-size:12px;color:#5b5e60;letter-spacing:.03em;margin-top:16px;text-transform:uppercase}
+.award .date{font-family:"Mono",monospace;font-size:12px;color:var(--ink);margin-top:3px}
+.award .hand{position:absolute;bottom:10px;right:16px;font-family:"Hand",cursive;font-size:24px;color:var(--pink);transform:rotate(-6deg)}
+
+/* as-seen-on marquee */
+.seen{padding:10px 0 2px}
+.seen .eyebrow{font-family:"Mono",monospace;font-size:12.5px;letter-spacing:.18em;color:#7a7d7f;margin-bottom:12px}
+.marquee{position:relative;overflow:hidden;border-block:2px solid var(--ink);padding:16px 0;background:var(--paper);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;gap:14px;padding-left:14px;animation:slide 46s linear infinite}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+.track a{flex:none;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:2px solid var(--ink);border-radius:999px;
+  font-family:"Mono",monospace;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;background:#fff;white-space:nowrap;
+  transition:background .16s ease}
+.track a:hover,.track a:focus-visible{background:var(--blue)}
+.track img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#fff;display:block}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto}}
+
+/* experience + education */
+.cv{padding:0 0 90px}
+.cv .eyebrow{font-family:"Mono",monospace;font-size:12.5px;letter-spacing:.18em;color:#7a7d7f}
+.cv h2{font-family:"Display",sans-serif;font-weight:900;font-size:clamp(38px,8vw,84px);line-height:.92;letter-spacing:-.01em;margin:4px 0 10px}
+.cv .sub{max-width:560px;font-size:18px;color:#3d4042}
+.rows{margin-top:30px;display:grid;gap:22px}
+.row{display:flex;gap:18px;min-width:0;border:2px solid var(--ink);border-radius:16px;padding:22px;background:var(--paper);
+  box-shadow:6px 7px 0 rgba(17,18,18,.9)}
+.row > img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;border:2px solid var(--ink);background:#fff}
+.row .who{font-family:"Body",system-ui,sans-serif;font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.005em;overflow-wrap:anywhere}
+.row .role{font-family:"Mono",monospace;font-size:12.5px;color:var(--ink);letter-spacing:.03em;text-transform:uppercase;margin-top:7px}
+.row .when{font-family:"Mono",monospace;font-size:12px;color:#5b5e60;letter-spacing:.03em;margin-top:3px}
+.row ul{margin:12px 0 0 18px;font-size:15.5px;color:#3d4042;line-height:1.5}
+.row li{margin-top:5px}
+@media(max-width:560px){.row{flex-direction:column;gap:12px}}
+
+/* press */
+.press{padding:0 0 90px}
+.press .eyebrow{font-family:"Mono",monospace;font-size:12.5px;letter-spacing:.18em;color:#7a7d7f}
+.press h2{font-family:"Display",sans-serif;font-weight:900;font-size:clamp(38px,8vw,84px);line-height:.92;letter-spacing:-.01em;margin:4px 0 10px}
+.press .sub{max-width:560px;font-size:18px;color:#3d4042}
+.stories{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:34px}
+@media(max-width:820px){.stories{grid-template-columns:1fr}}
+.story{position:relative;display:flex;gap:16px;min-width:0;border:2px solid var(--ink);border-radius:16px;padding:22px;background:var(--paper);
+  box-shadow:6px 7px 0 rgba(17,18,18,.9);transition:transform .18s ease,box-shadow .18s ease}
+.story:hover,.story:focus-visible{transform:translateY(-4px);box-shadow:9px 11px 0 rgba(17,18,18,.95)}
+.story img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:2px solid var(--ink);background:#fff}
+.story h3{font-family:"Body",system-ui,sans-serif;font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.005em;overflow-wrap:anywhere}
+.story .meta{font-family:"Mono",monospace;font-size:12px;color:#5b5e60;letter-spacing:.03em;text-transform:uppercase;margin-top:9px}
+.story .quote{font-size:15px;color:#3d4042;margin-top:10px}
+.story .go{font-family:"Mono",monospace;font-size:12px;color:var(--pink);margin-top:12px;display:inline-block}
+
+footer{border-top:1px solid #e7e9ea;padding:26px 0;font-family:"Mono",monospace;font-size:12px;color:#7a7d7f}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.award{transform:none!important}}
+nav.top a{display:inline-flex;align-items:center;gap:7px}nav.top a svg{display:block}nav.top .logo{background:none!important;width:auto;height:18px;display:inline-flex;align-items:center}.award{border-radius:0}
+</style>
+<style>@media all{}</style><style id="anik-topbar-offset">body{padding-top:92px}</style></head>
+<body>
+<header class="pg"><div class="wrap">
+  <div class="eyebrow">/ AWARDS &amp; PRESS</div>
+  <h1>Awards &amp; Press</h1>
+  <p class="sub">Where the work got put in front of judges, and where it held up. Research, ventures, debate and service.</p>
+  <div class="note">a few things that stuck ↓</div>
+</div></header>
+
+<main class="wrap">
+
+  <section class="seen" aria-label="Press coverage">
+    <div class="eyebrow">/ AS SEEN ON</div>
+    <div class="marquee">
+      <div class="track">
+        <a href="https://www.inc.com/georgia-fearn/america-startup-boom-just-hit-record-high-criticis-say-not-what-it-seems/91381351" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/inc.png" alt="">Inc.</a>
+        <a href="https://podcasts.apple.com/us/podcast/can-ai-be-trusted-healthcare-ethics-and/id1895502241?i=1000788073320" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/steponepod.png" alt="">The Step One Podcast</a>
+        <a href="https://www.godaddy.com/research/discover-the-most-entrepreneurial-cities-of-2026/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/godaddy.png" alt="">GoDaddy</a>
+        <a href="https://www.floridaweekly.com/articles/fort-myers-arts-and-entertainment-news/fort-myers/bonita-springs/spotlight-on-success/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/floridaweekly.png" alt="">Florida Weekly</a>
+        <a href="https://www.csmonitor.com/USA/Education/2024/0507/Florida-school-creative-curriculum-inspires" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/apnews.png" alt="">Associated Press</a>
+        <a href="https://www.csmonitor.com/USA/Education/2024/0507/Florida-school-creative-curriculum-inspires" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/csmonitor.png" alt="">CS Monitor</a>
+        <a href="https://www.vtchronicle.com/blog/the-next-generation-of-founders-takes-flight-at-faus-2026-business-pitch-competition" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/vtchronicle.png" alt="">Venture Tech Chronicle</a>
+        <a href="https://adhus.fau.edu/news/science-fair-regionals-awards-23/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/fau.png" alt="">FAU</a>
+        <a href="https://www.congressionalappchallenge.us/25-FL23/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/cac.png" alt="">Congressional App Challenge</a>
+        <a href="https://www.inc.com/georgia-fearn/america-startup-boom-just-hit-record-high-criticis-say-not-what-it-seems/91381351" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/inc.png" alt="">Inc.</a>
+        <a href="https://podcasts.apple.com/us/podcast/can-ai-be-trusted-healthcare-ethics-and/id1895502241?i=1000788073320" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/steponepod.png" alt="">The Step One Podcast</a>
+        <a href="https://www.godaddy.com/research/discover-the-most-entrepreneurial-cities-of-2026/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/godaddy.png" alt="">GoDaddy</a>
+        <a href="https://www.floridaweekly.com/articles/fort-myers-arts-and-entertainment-news/fort-myers/bonita-springs/spotlight-on-success/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/floridaweekly.png" alt="">Florida Weekly</a>
+        <a href="https://www.csmonitor.com/USA/Education/2024/0507/Florida-school-creative-curriculum-inspires" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/apnews.png" alt="">Associated Press</a>
+        <a href="https://www.csmonitor.com/USA/Education/2024/0507/Florida-school-creative-curriculum-inspires" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/csmonitor.png" alt="">CS Monitor</a>
+        <a href="https://www.vtchronicle.com/blog/the-next-generation-of-founders-takes-flight-at-faus-2026-business-pitch-competition" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/vtchronicle.png" alt="">Venture Tech Chronicle</a>
+        <a href="https://adhus.fau.edu/news/science-fair-regionals-awards-23/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/fau.png" alt="">FAU</a>
+        <a href="https://www.congressionalappchallenge.us/25-FL23/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/cac.png" alt="">Congressional App Challenge</a>
+        <a href="https://www.inc.com/georgia-fearn/america-startup-boom-just-hit-record-high-criticis-say-not-what-it-seems/91381351" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/inc.png" alt="">Inc.</a>
+        <a href="https://podcasts.apple.com/us/podcast/can-ai-be-trusted-healthcare-ethics-and/id1895502241?i=1000788073320" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/steponepod.png" alt="">The Step One Podcast</a>
+        <a href="https://www.godaddy.com/research/discover-the-most-entrepreneurial-cities-of-2026/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/godaddy.png" alt="">GoDaddy</a>
+        <a href="https://www.floridaweekly.com/articles/fort-myers-arts-and-entertainment-news/fort-myers/bonita-springs/spotlight-on-success/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/floridaweekly.png" alt="">Florida Weekly</a>
+        <a href="https://www.csmonitor.com/USA/Education/2024/0507/Florida-school-creative-curriculum-inspires" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/apnews.png" alt="">Associated Press</a>
+        <a href="https://www.csmonitor.com/USA/Education/2024/0507/Florida-school-creative-curriculum-inspires" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/csmonitor.png" alt="">CS Monitor</a>
+        <a href="https://www.vtchronicle.com/blog/the-next-generation-of-founders-takes-flight-at-faus-2026-business-pitch-competition" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/vtchronicle.png" alt="">Venture Tech Chronicle</a>
+        <a href="https://adhus.fau.edu/news/science-fair-regionals-awards-23/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/fau.png" alt="">FAU</a>
+        <a href="https://www.congressionalappchallenge.us/25-FL23/" target="_blank" rel="noopener"><img src="/framerusercontent.com/images/press/cac.png" alt="">Congressional App Challenge</a>
+      </div>
+    </div>
+  </section>
+  <section class="grid" aria-label="Awards">
+
+    <article class="award c-pink">
+      <span class="chip">Finalist</span>
+      <h3>Florida Blue Key: Congressional Debate</h3>
+      <div class="org">Florida Blue Key Speech &amp; Debate Tournament</div>
+      <div class="date">Nov 2026</div>
+      <span class="hand" aria-hidden="true">finals!</span>
+    </article>
+    <article class="award c-mint">
+      <span class="chip">3rd place</span>
+      <h3>IBM Quantum Hackathon: 3rd Place</h3>
+      <div class="org">Florida Qiskit Fall Fest · IBM Quantum × IEEE</div>
+      <div class="date">Oct 2026</div>
+      <span class="hand" aria-hidden="true">quantum!</span>
+    </article>
+
+    <article class="award c-amber">
+      <span class="chip">1st place</span>
+      <h3>Diamond Challenge — New York Regional</h3>
+      <div class="org">The Diamond Challenge</div>
+      <div class="date">Mar 2026</div>
+      <span class="hand" aria-hidden="true">won it.</span>
+    </article>
+
+    <article class="award c-pink">
+      <span class="chip">International finalist</span>
+      <h3>Diamond Challenge International Finalist</h3>
+      <div class="org">The Diamond Challenge</div>
+      <div class="date">Apr 2026</div>
+    </article>
+
+    <article class="award c-blue">
+      <span class="chip">Qualified</span>
+      <h3>ICDC Competitor</h3>
+      <div class="org">DECA · International Career Dev. Conf.</div>
+      <div class="date">Apr 2026</div>
+    </article>
+
+    <article class="award c-cream">
+      <span class="chip">Runner-up</span>
+      <h3>FAU Business Pitch Competition</h3>
+      <div class="org">FAU Entrepreneurship Program</div>
+      <div class="date">Apr 2026</div>
+    </article>
+
+    <article class="award c-amber">
+      <span class="chip">Qualifier &middot; Competitor</span>
+      <h3>NSDA National Tournament</h3>
+      <div class="org">National Speech &amp; Debate Assoc.</div>
+      <div class="date">Jun 2026</div>
+      <span class="hand" aria-hidden="true">nationals.</span>
+    </article>
+
+    <article class="award c-mint">
+      <span class="chip">5 bids</span>
+      <h3>Tournament of Champions</h3>
+      <div class="org">National Speech &amp; Debate Assoc.</div>
+      <div class="date">Apr 2026</div>
+      <span class="hand" aria-hidden="true">TOC!</span>
+    </article>
+
+    <article class="award c-blue">
+      <span class="chip">Quarter-finalist</span>
+      <h3>Harvard National Speech &amp; Debate Tournament</h3>
+      <div class="org">Harvard Debate</div>
+      <div class="date">Feb 2026</div>
+    </article>
+
+    <article class="award c-cream">
+      <span class="chip">Winner</span>
+      <h3>Congressional App Challenge: SunGuard</h3>
+      <div class="org">Rep. Jared Moskowitz (FL-23)</div>
+      <div class="date">Dec 2025</div>
+    </article>
+
+      <article class="award c-amber">
+      <span class="chip">State 1st</span>
+      <h3>DECA: Independent Business Plan</h3>
+      <div class="org">AuthAI · Florida DECA</div>
+      <div class="date">2026</div>
+      <span class="hand" aria-hidden="true">state champs!</span>
+    </article>
+    <article class="award c-blue">
+      <span class="chip">Published</span>
+      <h3>PhysMent, AI for MATH Workshop at ICML</h3>
+      <div class="org">PMLR 306 · co-author</div>
+      <div class="date">Jul 2026</div>
+    </article>
+    <article class="award c-mint">
+      <span class="chip">2nd prize</span>
+      <h3>FAU Biotech Hackathon: Health Lens AI</h3>
+      <div class="org">With Ryan Calixte and Abhinav Sajeev</div>
+      <div class="date">Early 2026</div>
+    </article>
+    <article class="award c-cream">
+      <span class="chip">Fellow</span>
+      <h3>Non-Trivial Fellowship</h3>
+      <div class="org">AI safety in health care · 228-prompt pressure dataset</div>
+      <div class="date">Jun–Aug 2026</div>
+    </article>
+    <article class="award c-pink">
+      <span class="chip">1st in state</span>
+      <h3>Florida Middle School Science Fair</h3>
+      <div class="org">Diabetic retinopathy app · covered by AP</div>
+      <div class="date">2024</div>
+    </article>
+    <article class="award c-blue">
+      <span class="chip">Eagle Scout</span>
+      <h3>Eagle Scout</h3>
+      <div class="org">Troop 323 · restored FAU's Tortuga Trail with 38 volunteers, 325 hours</div>
+      <div class="date">Earned</div>
+    </article>
+    <article class="award c-mint">
+      <span class="chip">Semifinalist</span>
+      <h3>Philanthropy Tank</h3>
+      <div class="org">The Ethics Lab</div>
+    </article>
+    <article class="award c-cream">
+      <span class="chip">Nominee</span>
+      <h3>Hats Off Nonprofit Awards</h3>
+      <div class="org">The Ethics Lab</div>
+    </article>
+  </section>
+
+  <section class="press" id="press" aria-labelledby="press-h">
+    <div class="eyebrow">/ PRESS</div>
+    <h2 id="press-h">The stories</h2>
+    <p class="sub">Full pieces, in case you want the long version.</p>
+
+    <div class="stories">
+
+      <a class="story" href="https://www.inc.com/georgia-fearn/america-startup-boom-just-hit-record-high-criticis-say-not-what-it-seems/91381351" target="_blank" rel="noopener">
+        <img src="/framerusercontent.com/images/press/inc.png" alt="Inc.">
+        <div>
+          <h3>America&rsquo;s Startup Boom Just Hit a Record High. Critics Say It&rsquo;s Not What It Seems</h3>
+          <div class="meta">Inc. &middot; Georgia Fearn &middot; 2026</div>
+          <p class="quote">On the record wave of new business applications &mdash; and whether a boom measured in filings is really a boom.</p>
+          <span class="go">Read the story &rarr;</span>
+        </div>
+      </a>
+
+      <a class="story" href="https://podcasts.apple.com/us/podcast/can-ai-be-trusted-healthcare-ethics-and/id1895502241?i=1000788073320" target="_blank" rel="noopener">
+        <img src="/framerusercontent.com/images/press/steponepod.png" alt="The Step One Podcast">
+        <div>
+          <h3>Can AI Be Trusted? Healthcare, Ethics, and Entrepreneurship</h3>
+          <div class="meta">The Step One Podcast &middot; Sep 2026</div>
+          <p class="quote">A long-form interview: why insurers already use AI to deny claims, what AuthAI does about it, and why The Ethics Lab exists.</p>
+          <span class="go">Listen &rarr;</span>
+        </div>
+      </a>
+
+      <a class="story" href="https://www.godaddy.com/research/discover-the-most-entrepreneurial-cities-of-2026/" target="_blank" rel="noopener">
+        <img src="/framerusercontent.com/images/press/godaddy.png" alt="GoDaddy">
+        <div>
+          <h3>Discover the Most Entrepreneurial Cities of 2026</h3>
+          <div class="meta">GoDaddy &middot; Small Business Research Lab &middot; 2026</div>
+          <p class="quote">Featured in GoDaddy&rsquo;s national research on where new founders are building &mdash; and why South Florida keeps showing up.</p>
+          <span class="go">Read the story &rarr;</span>
+        </div>
+      </a>
+
+      <a class="story" href="https://www.floridaweekly.com/articles/fort-myers-arts-and-entertainment-news/fort-myers/bonita-springs/spotlight-on-success/" target="_blank" rel="noopener">
+        <img src="/framerusercontent.com/images/press/floridaweekly.png" alt="Florida Weekly">
+        <div>
+          <h3>Spotlight on Success</h3>
+          <div class="meta">Florida Weekly &middot; Aug 2026</div>
+          <p class="quote">A profile: 16, dual-enrolled at FAU High, building AuthAI after watching prior authorization eat his father&rsquo;s nights.</p>
+          <span class="go">Read the story &rarr;</span>
+        </div>
+      </a>
+
+      <a class="story" href="https://www.vtchronicle.com/blog/the-next-generation-of-founders-takes-flight-at-faus-2026-business-pitch-competition" target="_blank" rel="noopener">
+        <img src="/framerusercontent.com/images/press/vtchronicle.png" alt="Venture Tech Chronicle">
+        <div>
+          <h3>The Next Generation of Founders Takes Flight at FAU&rsquo;s 2026 Business Pitch Competition</h3>
+          <div class="meta">Venture Tech Chronicle &middot; Apr 2026</div>
+          <p class="quote">AuthAI named Student Track runner-up &mdash; automating prior authorizations inside existing EHR systems.</p>
+          <span class="go">Read the story &rarr;</span>
+        </div>
+      </a>
+
+      <a class="story" href="https://www.csmonitor.com/USA/Education/2024/0507/Florida-school-creative-curriculum-inspires" target="_blank" rel="noopener">
+        <img src="/framerusercontent.com/images/press/apnews.png" alt="Associated Press">
+        <div>
+          <h3>A top Florida school gives teachers more freedom</h3>
+          <div class="meta">Associated Press &middot; via CS Monitor, VOA &middot; May 2024</div>
+          <p class="quote">&ldquo;He is demonstrating an app he created that uses the camera to diagnose an eye disease. It took first place in the state&rsquo;s middle school science fair.&rdquo;</p>
+          <span class="go">Read the story &rarr;</span>
+        </div>
+      </a>
+
+      <a class="story" href="https://www.congressionalappchallenge.us/25-FL23/" target="_blank" rel="noopener">
+        <img src="/framerusercontent.com/images/press/cac.png" alt="Congressional App Challenge">
+        <div>
+          <h3>SunGuard &mdash; 2025 Congressional App Challenge winner, FL-23</h3>
+          <div class="meta">U.S. House of Representatives &middot; Dec 2025</div>
+          <p class="quote">A skin-cancer screening app, named district winner by Rep. Jared Moskowitz and published on the national winners list.</p>
+          <span class="go">See the entry &rarr;</span>
+        </div>
+      </a>
+
+      <a class="story" href="https://adhus.fau.edu/news/science-fair-regionals-awards-23/" target="_blank" rel="noopener">
+        <img src="/framerusercontent.com/images/press/fau.png" alt="Florida Atlantic University">
+        <div>
+          <h3>Best in Show, Junior Division &mdash; Palm Beach Regional Science &amp; Engineering Fair</h3>
+          <div class="meta">FAU Lab Schools &middot; 2023</div>
+          <p class="quote">Top junior-division honor at the regional fair, written up by the school.</p>
+          <span class="go">Read the story &rarr;</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>Anik Sahai — a working file</span>
+  <span>aksahai07@gmail.com</span>
+</div></footer>
+<script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
+</html>

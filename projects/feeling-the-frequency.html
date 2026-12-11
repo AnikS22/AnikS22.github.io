@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/anik-folio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feeling the Frequency — Anik Sahai</title>
+<meta name="description" content="Classifying what someone is doing from a single-electrode EEG headset and a smartwatch, with one model per person.">
+<link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="project.css?v=1">
+<style id="anik-topbar-offset">body{padding-top:92px}</style></head>
+<body>
+<div class="wrap">
+  <a class="back" href="/projects">← All projects</a>
+  <div class="meta"><span class="field" style="--c:var(--neuro)"><i></i>Neuroscience</span><span class="st st-done">Archived</span><span>2024</span></div>
+  <h1>Feeling the Frequency</h1>
+  <p class="sub">What a cheap EEG headset and a smartwatch can decode</p>
+  <p class="lede">Classifying what someone is doing from a single-electrode EEG headset and a smartwatch, with one model per person.</p>
+  <div class="hero fit"><img src="/framerusercontent.com/images/projects/eeg/raw_signals_subject01.png" alt="Raw EEG and motion signals for subject 01 during four activities"></div>
+  <div class="stats"><div><b>85.5%</b><span>mean validation accuracy, chance is 25%</span></div><div><b>31</b><span>subjects, one model each</span></div><div><b>94.2%</b><span>best subject</span></div></div>
+  <div class="body">
+    <main><section><h2>What it does</h2><p>The subjects watched a happy video, typed answers about it, watched a sad video, and typed answers about that. I trained a separate classifier per person to tell those four apart, with 70 Random Forest configurations swept per subject. Saved models scored about 85% to 94% on a held-out test split for 9 subjects.</p><div class="figs"><figure class="wide"><a href="/framerusercontent.com/images/projects/eeg/validation_accuracy_31_subjects.png"><img src="/framerusercontent.com/images/projects/eeg/validation_accuracy_31_subjects.png" alt="Validation accuracy across 31 subjects." loading="lazy"></a><figcaption>Validation accuracy across 31 subjects.</figcaption></figure><figure><a href="/framerusercontent.com/images/projects/eeg/subject01_confusion_matrix.png"><img src="/framerusercontent.com/images/projects/eeg/subject01_confusion_matrix.png" alt="Subject 01: most errors are between the two typing activities." loading="lazy"></a><figcaption>Subject 01: most errors are between the two typing activities.</figcaption></figure><figure><a href="/framerusercontent.com/images/projects/eeg/subject01_rf_depth_sweep.png"><img src="/framerusercontent.com/images/projects/eeg/subject01_rf_depth_sweep.png" alt="Depth drives accuracy; tree count barely matters." loading="lazy"></a><figcaption>Depth drives accuracy; tree count barely matters.</figcaption></figure></div></section><section><h2>What I'd fix before trusting it</h2><ul><li><b>Shuffled split.</b> Train and test rows come from the same minutes of recording, which inflates accuracy.</li><li><b>Motion vs EEG.</b> Six of the seven features are wrist motion, and typing vs watching is easy to read from a smartwatch. There's no EEG-only run, so I can't say how much the brain signal contributes.</li><li><b>Per-subject only.</b> Nothing tests transfer to a new person.</li><li><b>The poster's number.</b> The poster reports 89% and frames this as decoding emotion. I can't reproduce that figure from the saved outputs, and the framing goes further than the data does. The numbers on this page are the ones I can back up.</li></ul></section></main>
+    <aside class="side"><div><h2>Read</h2><ul><li><a class="read" href="/paper/eeg-poster">Read the poster →</a></li></ul></div><div><h2>Details</h2><dl><div><dt>Data</dt><dd>BS-HMS, public dataset (Shukla et al.)</dd></div><div><dt>Model</dt><dd>Random Forest, beat KNN and MLP</dd></div><div><dt>Features</dt><dd>1 EEG channel, 6 wrist-motion</dd></div></dl></div><div><h2>Elsewhere</h2><ul><li><a href="https://github.com/AnikS22/EEG-Signal-CoLabs" target="_blank" rel="noopener">Code on GitHub ↗</a></li></ul></div></aside>
+  </div>
+  <nav class="pn" aria-label="More projects"><a href="/projects/flare">← FLARE</a><a href="/projects/nose-knows">The Nose Knows →</a></nav>
+</div>
+<footer><div class="wrap"><span>Anik Sahai</span><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a></div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});</script>
+<script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
+</html>

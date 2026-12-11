@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/anik-folio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-driving golf cart — Anik Sahai</title>
+<meta name="description" content="Turning a street-legal electric cart into a low-speed autonomous research vehicle for FAU&#x27;s Boca campus, built from the control stack up. Steering and braking are under computer control on the bench. It hasn&#x27;t driven itself yet.">
+<link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="project.css?v=1">
+<style id="anik-topbar-offset">body{padding-top:92px}</style></head>
+<body>
+<div class="wrap">
+  <a class="back" href="/projects">← All projects</a>
+  <div class="meta"><span class="field" style="--c:var(--robotics)"><i></i>Robotics</span><span class="st st-active">Active</span><span>2026</span></div>
+  <h1>Self-driving golf cart</h1>
+  <p class="sub">2018 Polaris GEM e4, with Dr. Hahn at FAU</p>
+  <p class="lede">Turning a street-legal electric cart into a low-speed autonomous research vehicle for FAU's Boca campus, built from the control stack up. Steering and braking are under computer control on the bench. It hasn't driven itself yet.</p>
+  <div class="hero"><img src="/framerusercontent.com/images/lRamgmULf2QHd5nO7cNT2LpLR5M.jpg" alt="Anik beside the FAU autonomous golf cart"></div>
+  <div class="stats"><div><b>Bench</b><span>steering and braking under direct computer control</span></div><div><b>15 mph</b><span>or less, the speed it's being built for</span></div><div><b>T1</b><span>campus digital twin built, the breezeway</span></div></div>
+  <div class="body">
+    <main><section><h2>What it is</h2><p>The plan is phased: remote drive-by-wire first, then autonomy with a safety driver in the seat, and only much later unmanned operation. Three rules shape the design:</p><ul><li><b>Software is never in the kill path.</b> A hardware E-stop loop opens a contactor that cuts 12 V from every actuator at once.</li><li><b>One source of truth.</b> The same CAN protocol header serves both firmwares and the Python bridges, and one parameter file defines the real cart and the simulated one.</li><li><b>Sim first.</b> Autonomy code is written against the twin, whose bridge runs the same DISENGAGED, ARMED, ACTIVE, FAULT state machine as the firmware, so one topic drives either.</li></ul><div class="figs"><figure class="wide"><a href="/framerusercontent.com/images/projects/golf-cart/architecture.png"><img src="/framerusercontent.com/images/projects/golf-cart/architecture.png" alt="System architecture. Solid blue is verified on the bench; dashed grey is designed, not yet integrated." loading="lazy"></a><figcaption>System architecture. Solid blue is verified on the bench; dashed grey is designed, not yet integrated.</figcaption></figure></div></section><section><h2>Where it stands</h2><div class="tbl"><table><thead><tr><th>Track</th><th>State</th></tr></thead><tbody><tr><td>Steering under computer control</td><td>Done on the bench, over CAN</td></tr><tr><td>Braking under computer control</td><td>Done on the bench; pedal linkage still to do</td></tr><tr><td>Gamepad drive</td><td>Working on the bench</td></tr><tr><td>ROS to firmware integration over CAN</td><td>Planned</td></tr><tr><td>Throttle by wire</td><td>Designed, not built</td></tr><tr><td>Sensors on the cart</td><td>Not mounted; modelled in sim only</td></tr><tr><td>Perception, localization, planning</td><td>Sim only</td></tr><tr><td>Driving metrics</td><td>None yet: the cart hasn't driven itself</td></tr></tbody></table></div><p>As of the repo's last status check, July 2026.</p><div class="figs"><figure><a href="/framerusercontent.com/images/projects/golf-cart/hydraulic_brake_diagram_2019.png"><img src="/framerusercontent.com/images/projects/golf-cart/hydraulic_brake_diagram_2019.png" alt="Brake design from the project&#x27;s first phase (Louis-Christophe Fortier, MPCR, 2019)." loading="lazy"></a><figcaption>Brake design from the project's first phase (Louis-Christophe Fortier, MPCR, 2019).</figcaption></figure><figure><a href="/framerusercontent.com/images/projects/golf-cart/openpilot_sim_frame.png"><img src="/framerusercontent.com/images/projects/golf-cart/openpilot_sim_frame.png" alt="A side experiment: a GEM e4 configuration driving in MetaDrive." loading="lazy"></a><figcaption>A side experiment: a GEM e4 configuration driving in MetaDrive.</figcaption></figure></div></section></main>
+    <aside class="side"><div><h2>Details</h2><dl><div><dt>Role</dt><dd>Project lead; I mentor the student researchers</dd></div><div><dt>With</dt><dd>Dr. William Hahn, MPCR Lab, FAU; Angel Mercedes; Wen-Chung (Andy) Cheng</dd></div><div><dt>Timeline</dt><dd>Started at MPCR around 2019, revived in 2026</dd></div><div><dt>Stack</dt><dd>Teensy 4.1, CAN, ROS 2 Humble, Jetson Orin NX, Gazebo Harmonic</dd></div></dl></div><div><h2>Elsewhere</h2><ul><li><a href="https://github.com/AnikS22/golf-cart-code" target="_blank" rel="noopener">Code on GitHub ↗</a></li></ul></div></aside>
+  </div>
+  <nav class="pn" aria-label="More projects"><a href="/projects/authai">← AuthAI</a><a href="/projects/the-ethics-lab">The Ethics Lab →</a></nav>
+</div>
+<footer><div class="wrap"><span>Anik Sahai</span><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a></div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});</script>
+<script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
+</html>

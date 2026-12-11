@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/anik-folio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysMent — Anik Sahai</title>
+<meta name="description" content="Static benchmarks only test what a model has read. PhysMent makes language models run experiments in a live physics simulator to find the answer.">
+<link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="project.css?v=1">
+<style id="anik-topbar-offset">body{padding-top:92px}</style></head>
+<body>
+<div class="wrap">
+  <a class="back" href="/projects">← All projects</a>
+  <div class="meta"><span class="field" style="--c:var(--ai)"><i></i>AI</span><span class="st st-pub">Published</span><span>Jul 2026</span></div>
+  <h1>PhysMent</h1>
+  <p class="sub">AI for MATH Workshop, ICML 2026 · PMLR 306</p>
+  <p class="lede">Static benchmarks only test what a model has read. PhysMent makes language models run experiments in a live physics simulator to find the answer.</p>
+  <div class="hero fit"><img src="/framerusercontent.com/images/projects/physment-page.jpg" alt="First page of the PhysMent paper"></div>
+  <div class="stats"><div><b>105</b><span>classical mechanics scenes</span></div><div><b>26</b><span>simulation tools the models call</span></div><div><b>25–67%</b><span>accuracy across seven models</span></div></div>
+  <div class="body">
+    <main><section><h2>The idea</h2><p>Models apply forces, query object states, advance time and change the scene in MuJoCo before answering, and the physics engine checks the result. Much of what a task needs isn't visible up front. It can only be found by experimenting, watching what happens and adapting.</p></section><section><h2>The finding</h2><p>Models reached up to 80% on qualitative single-concept tasks, but most fell below 30% on the hardest. The failures were mostly about procedure: answering too early, exploring inefficiently, and not grounding in what the simulator actually showed.</p></section></main>
+    <aside class="side"><div><h2>Read</h2><ul><li><a class="read" href="/paper/physment">Read the paper →</a></li></ul></div><div><h2>Details</h2><dl><div><dt>Role</dt><dd>Co-author, 5th of 9</dd></div><div><dt>Authors</dt><dd>J. Chan, U. Jha, X. Yang, A. Jarajapu, A. Sahai, E. Hu, R. J. Deepak, S. Saravalle, A. Shah</dd></div><div><dt>Through</dt><dd>Algoverse AI Research</dd></div><div><dt>Stack</dt><dd>MuJoCo</dd></div></dl></div><div><h2>Elsewhere</h2><ul><li><a href="https://icml.cc/virtual/2026/82580" target="_blank" rel="noopener">ICML page ↗</a></li></ul></div></aside>
+  </div>
+  <nav class="pn" aria-label="More projects"><a href="/projects/gain">← GAIN</a><a href="/projects/authai">AuthAI →</a></nav>
+</div>
+<footer><div class="wrap"><span>Anik Sahai</span><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a></div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});</script>
+<script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/anik-folio/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLARE — Anik Sahai</title>
+<meta name="description" content="When a frozen robot policy is about to fail, does its hidden state already know? FLARE is a small probe that reads it and flags the failure in under a millisecond.">
+<link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="project.css?v=1">
+<style id="anik-topbar-offset">body{padding-top:92px}</style></head>
+<body>
+<div class="wrap">
+  <a class="back" href="/projects">← All projects</a>
+  <div class="meta"><span class="field" style="--c:var(--robotics)"><i></i>Robotics</span><span class="st st-done">Rejected</span><span>2025</span></div>
+  <h1>FLARE</h1>
+  <p class="sub">Failure-Latent Activation Risk Estimation in Robot Policies</p>
+  <p class="lede">When a frozen robot policy is about to fail, does its hidden state already know? FLARE is a small probe that reads it and flags the failure in under a millisecond.</p>
+  <div class="hero fit"><img src="/framerusercontent.com/images/projects/flare-overview.jpg" alt="FLARE architecture: a probe reads the frozen policy&#x27;s hidden state and gates a correction"></div>
+  <div class="stats"><div><b>&lt;1 ms</b><span>per step for the probe</span></div><div><b>0.889</b><span>AUC on ACT in simulation, up 0.10 on a linear probe</span></div><div><b>0.73</b><span>AUC on a real SO-101 arm, from 50 episodes</span></div></div>
+  <div class="body">
+    <main><section><h2>What it found</h2><p>On LIBERO-Spatial, across 10,000 episodes, FLARE reaches AUC 0.832 on OpenVLA and 0.889 on ACT. One probe query per step was success-equivalent to searching 16 samples, at 6.1× lower latency.</p><p>Ported to a real SO-101 arm, reusing the recipe but no weights, it anticipated failure at AUC 0.73 where a non-learned baseline fell to chance. The simulation-tuned threshold over-fired on hardware though, so deployment needs its own calibration.</p><div class="figs"><figure><a href="/framerusercontent.com/images/projects/flare-arm-blocks.jpg"><img src="/framerusercontent.com/images/projects/flare-arm-blocks.jpg" alt="The real SO-101 arm and the blocks on its table." loading="lazy"></a><figcaption>The real SO-101 arm and the blocks on its table.</figcaption></figure><figure><a href="/framerusercontent.com/images/projects/flare-arm-table.jpg"><img src="/framerusercontent.com/images/projects/flare-arm-table.jpg" alt="The arm at its station." loading="lazy"></a><figcaption>The arm at its station.</figcaption></figure><figure class="wide"><a href="/framerusercontent.com/images/projects/flare-so101.jpg"><img src="/framerusercontent.com/images/projects/flare-so101.jpg" alt="Success vs failure on a real SO-101 arm." loading="lazy"></a><figcaption>Success vs failure on a real SO-101 arm.</figcaption></figure></div></section><section><h2>It was rejected</h2><p>It was my first first-author paper, and it didn't get in. The reviews shaped how I test GAIN.</p></section></main>
+    <aside class="side"><div><h2>Read</h2><ul><li><a class="read" href="/paper/flare">Read the paper →</a></li></ul></div><div><h2>Details</h2><dl><div><dt>Role</dt><dd>First author, my first</dd></div><div><dt>Policies</dt><dd>OpenVLA, ACT, SmolVLA</dd></div><div><dt>Status</dt><dd>Submitted to IEEE ICTAI 2026, not accepted</dd></div></dl></div></aside>
+  </div>
+  <nav class="pn" aria-label="More projects"><a href="/projects/midasmap">← MidasMap</a><a href="/projects/feeling-the-frequency">Feeling the Frequency →</a></nav>
+</div>
+<footer><div class="wrap"><span>Anik Sahai</span><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a></div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});</script>
+<script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
+</html>
