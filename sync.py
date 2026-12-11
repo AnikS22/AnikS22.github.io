@@ -38,6 +38,15 @@ edit(F, [('<script src="/anik-folio/press-strip.js?v=2"></script>', '', 1),
          ('<script src="/anik-folio/home-cv.js?v=28"></script>', '<script src="/maker-home.js?v=5"></script>', 1),
          ('</head>', '<style>[data-framer-name="Header + Line"]{display:none!important}</style></head>', 1)])  # no menu
 
+# 2c. link previews read as a maker/researcher, with the lab photo (media/og-lab.jpg)
+T = 'Anik Sahai — robotics &amp; AI researcher, maker'
+D = 'Robotics and AI researcher in Boca Raton, FL. I build robots, a self-driving golf cart, quantum and AI tools, and lab software. Code, videos and links for all of it.'
+edit(F, [('<title>Anik Sahai — AI policy advocate &amp; researcher</title>', f'<title>{T}</title>', 1),
+         ('content="Anik Sahai — AI policy advocate &amp; researcher"', f'content="{T}"', 2),
+         ('content="Student AI policy advocate in Boca Raton, FL: AI rules for schools, AI safety, and research on AI disclosure and trust, from someone who also builds AI. NSDA Nationals debater."', f'content="{D}"', 3),
+         ('content="https://aniksahai.com/framerusercontent.com/images/headshot.png"', 'content="https://aniks22.github.io/media/og-lab.jpg"', 2),
+         ('<meta property="og:url" content="https://aniksahai.com/"', '<meta property="og:url" content="https://aniks22.github.io/"', 1)])
+
 # 4. maker page: the LinkedIn projects the main site leaves out
 CARD = '''      <div class="card">
         <img src="/framerusercontent.com/images/projects/{img}" alt="{alt}" loading="lazy"{fit}>
