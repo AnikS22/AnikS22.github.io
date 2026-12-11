@@ -8,32 +8,42 @@
 
   // [title, tag, color, media, one line, links, fit?]
   var B = [
-    ["Self-driving golf cart", "Robotics", "amber", I + "lRamgmULf2QHd5nO7cNT2LpLR5M.jpg#img", "Turning a 2018 GEM e4 into an autonomous campus vehicle: drive-by-wire steering, throttle and brakes, ROS 2, and a Gazebo twin of FAU.", [["Code", GH + "golf-cart-code"], ["Write-up", "/projects/golf-cart"]]],
+    ["Self-driving golf cart", "Robotics", "amber", I + "lRamgmULf2QHd5nO7cNT2LpLR5M.jpg|/media/golf-cart-steering.mp4#pair", "Turning a 2018 GEM e4 into an autonomous campus vehicle: drive-by-wire steering, throttle and brakes, ROS 2, and a Gazebo twin of FAU. Clip: the wheel turning on a command from the laptop.", [["Code", GH + "golf-cart-code"], ["Write-up", "/projects/golf-cart"]]],
     ["FLARE", "Robotics", "amber", P + "flare-arm-blocks.jpg#img", "A probe that warns a robot arm it's about to fail, in under 1 ms. AUC 0.73 on a real SO-101 arm.", [["Code", GH + "flare-vla"], ["Demo", "https://aniks22.github.io/flare-vla"], ["Paper", "/paper/flare"]]],
-    ["INKY", "AI tutor", "sky", P + "inky-demo.jpg#img", "An AI tutor for high schoolers that won't hand over the answer. ~130k lines, sole human author.", [["Try it", "https://ethicslabs.ai/inky"], ["How it's built", "/inky"]]],
-    ["AuthAI", "Health AI", "green", P + "diamond.jpg#img", "Chrome extension that checks clinical notes against insurers' prior-auth rules as you type. Diamond Challenge NY 1st.", [["authai.health", "https://authai.health"], ["Write-up", "/projects/authai"]]],
+    ["Aperion", "Quantum · 3rd, IBM hackathon", "red", P + "aperion/wave_head.mp4#vid", "Full-wave inversion can image a brain bleed with portable ultrasound, but every iteration runs a wave simulation that takes hours. Aperion runs that wave step as quantum circuits, extended from 1D to 2D and 3D and run on IBM Heron. A classical 2D FWI baseline recovered the bleed (1576 vs 1578 m/s); gate twirling cut circuit error 78%.", [["Video", "https://youtu.be/VAjVTusDkTc"], ["Code", GH + "IBM_Qiskit_Fallfest"]]],
     ["FlyBench", "Lab tool", "green", P + "flybench/climbing.mp4#vid", "Turns fruit-fly videos into counts and stats for six behavior assays, right in the browser.", [["Try it", "https://aniks22.github.io/larvatrack/"], ["Code", GH + "larvatrack"]]],
     ["MidasMap", "Computer vision", "green", P + "midasmap/pipeline.png#fit", "Finds gold particles in electron-microscope images of synapses. 0.943 F1.", [["Live demo", "https://huggingface.co/spaces/AnikS22/MidasMap"], ["Code", GH + "MidasMap"]]],
-    ["Eye Don't Lie", "Health AI", "green", P + "eye-dont-lie/hero.jpg#img", "On-phone diabetic retinopathy screening with a robot arm holding the iPhone. 1st in Florida, covered by AP.", [["Code", GH + "DR_Project"], ["Write-up", "/projects/eye-dont-lie"]]],
+    ["PhysMent", "AI · ICML 2026 workshop", "sky", P + "physment-page.jpg#fit", "Co-author. A benchmark where language models run experiments in 105 live MuJoCo physics environments.", [["Paper", "/paper/physment"], ["Write-up", "/projects/physment"]]],
     ["SunGuard", "Health AI", "green", P + "sunguard-logo.jpg#fit", "Skin-cancer photo screening app. Congressional App Challenge winner, FL-23.", [["Challenge", "https://www.congressionalappchallenge.us/25-FL23/"], ["Write-up", "/projects/sunguard"]]],
-    ["Feeling the Frequency", "Neuro ML", "sky", P + "eeg/raw_signals_subject01.png#fit", "Reads what you're doing from a one-electrode EEG and a smartwatch: 85.5% across 31 people.", [["Code", GH + "EEG-Signal-CoLabs"], ["Write-up", "/projects/feeling-the-frequency"]]],
-    ["The Nose Knows", "Hardware", "amber", P + "nose/nose-on-coffee.jpg#img", "A 3D-printed electronic nose that smells coffee vs air.", [["Code", GH + "nose-knows"], ["Write-up", "/projects/nose-knows"]]]
+    ["Feeling the Frequency", "Neuro ML", "sky", P + "eeg/raw_signals_subject01.png#fit", "Reads what you're doing from a one-electrode EEG and a smartwatch: 85.5% across 31 people.", [["Code", GH + "EEG-Signal-CoLabs"], ["Write-up", "/projects/feeling-the-frequency"]]]
   ];
   // small stuff, one line each
   var S = [
-    ["Aperion", "3rd, IBM Quantum hackathon: quantum wave simulation for brain ultrasound, run on IBM Heron.", [["Video", "https://youtu.be/VAjVTusDkTc"], ["Code", GH + "IBM_Qiskit_Fallfest"]]],
-    ["PhysMent", "Co-author, ICML 2026 workshop: LLMs running experiments in a live MuJoCo simulator.", [["Paper", "/paper/physment"]]],
     ["Who Do You Think You're Talking To?", "Second author: the same chatbot feels warmer when people think it's human.", [["Write-up", "/projects/who-do-you-think"]]],
     ["TDP-43 flies", "Fly study: oxidative stress and curcumin in an ALS model.", [["Follow-up", "/projects/bmaa-flies"]]],
     ["Health Lens AI", "2nd place + Unicorn Award, FAU Biotech Hackathon.", []]
   ];
-  var L = [["GitHub", GH], ["YouTube: GAIN", "https://youtu.be/H4M-m93uZ-c"], ["Hugging Face", "https://huggingface.co/AnikS22"], ["LinkedIn", "https://www.linkedin.com/in/aniksahai"], ["ethicslabs.ai", "https://ethicslabs.ai"], ["FloodNav", "https://flood-nav-nine.vercel.app"], ["aniksahai.com", "https://aniksahai.com"], ["Email", "mailto:aksahai07@gmail.com"]];
+  // The Ethics Lab: YouTube @ethics-lab + ethicslabs.ai/sitemap.xml (Dec 2026)
+  var EL = "https://ethicslabs.ai/", YT = "https://youtu.be/";
+  var LESSONS = [["aWYK1EiUB8A", "What is AI?"], ["UstJOtL7d2k", "How AI works"], ["i3jCLssLobw", "Deepfakes"], ["lqDvDA9jsQM", "Sycophancy"], ["rbtmdzUxWDE", "Plagiarism & copyright"], ["095A68MeDLc", "Art & creativity"], ["HbzqFABp4v8", "Data privacy"], ["dCYovdaR9lg", "Cheating"], ["nyYeHqyXr-4", "Practical tools"], ["tUh9qwCGRLg", "Looking ahead"]];
+  var TUTS = [["bvIiu6JxrJg", "Student: get started"], ["PmTgJ6CBEic", "Student: learn at your own pace"], ["PinqtHPKKvE", "Student: join a live session"], ["QaPjX2J8RbI", "Teacher: set up classes"], ["dCOz079N2yI", "Teacher: teach a live session"], ["VdOGWANgIyI", "Teacher: INKY in your classroom"], ["PlplC_8C8Dw", "Teacher: free resources"], ["3HqwIrgPNZ0", "Admin: run your school"], ["gCkz9o0jtPM", "Explainer: OpenAI's agent hacked a government"]];
+  var ELPAGES = [["INKY", "inky"], ["For schools", "for-schools"], ["AI policy toolkit", "ai-policy"], ["Teacher resources", "teacher-resources"], ["Social Innovation Challenge", "challenge"], ["Chapters", "chapters"], ["Calendar", "calendar"], ["Partners", "partners"], ["Board", "board"], ["Our team", "our-team"], ["Join the team", "join-the-team"], ["Transparency", "transparency"], ["Subscribe", "subscribe"],
+    ["Blog: humanoid robots & low-wage work", "blog/humanoid-robots-low-wage-workers"], ["Blog: NY's AI chatbot toy ban", "blog/new-york-ai-chatbot-toy-ban-explained"], ["Blog: who gets to say no to AI data centers", "blog/who-gets-to-say-no-to-ai-data-centers"]];
+  var TOPICS = [["What is AI", "what-is-ai"], ["How AI works", "how-ai-works"], ["Deepfakes", "deepfakes"], ["Sycophancy", "ai-sycophancy"], ["Plagiarism & copyright", "plagiarism-and-copyright"], ["Art & creativity", "ai-art-and-creativity"], ["Data privacy", "data-privacy"], ["Cheating", "cheating-and-ai"], ["Practical tools", "practical-tools-and-uses"], ["Looking ahead", "looking-ahead"], ["AI glossary", "ai-glossary"]];
+  // AuthAI: authai.health/sitemap.xml (Dec 2026)
+  var AU = "https://authai.health/";
+  var AUPAGES = [["Product", "product"], ["Suite", "suite"], ["Security", "security"], ["ROI calculator", "roi"], ["Get access", "access"], ["About", "about"], ["Blog", "blog"]];
+  var AUBLOG = [["CMS-0057-F, explained", "cms-0057-f-explained"], ["Lumbar MRI prior-auth documentation", "lumbar-mri-prior-auth-documentation"], ["Prior-auth appeal letter template", "prior-auth-appeal-letter-template"], ["A prior-auth Chrome extension", "prior-authorization-chrome-extension"], ["Peer-to-peer reviews", "prior-auth-peer-to-peer-review"], ["Cutting ortho prior-auth denials", "reduce-prior-auth-denials-orthopedics"]];
+  var L = [["GitHub", GH], ["YouTube: GAIN", "https://youtu.be/H4M-m93uZ-c"], ["Hugging Face", "https://huggingface.co/AnikS22"], ["LinkedIn", "https://www.linkedin.com/in/aniksahai"], ["Ethics Lab YouTube", "https://www.youtube.com/@ethics-lab"], ["FloodNav", "https://flood-nav-nine.vercel.app"], ["aniksahai.com", "https://aniksahai.com"], ["Email", "mailto:aksahai07@gmail.com"]];
 
   var C = { amber: "rgb(236,178,46)", green: "rgb(46,182,125)", sky: "rgb(54,197,240)", red: "rgb(224,30,90)" };
   var ext = function (u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""; };
   var links = function (ls) { return ls.map(function (l) { return '<a href="' + l[1] + '"' + ext(l[1]) + ">" + l[0] + (ext(l[1]) ? " ↗" : " →") + "</a>"; }).join(""); };
+  var pills = function (base, ls) { return ls.map(function (l) { return '<a href="' + base + l[1] + '" target="_blank" rel="noopener">' + l[0] + "</a>"; }).join(""); };
+  var thumbs = function (ls) { return ls.map(function (l, n) { return '<a class="th" href="' + YT + l[0] + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + l[0] + '/mqdefault.jpg" alt="" loading="lazy"><span><b>' + (n + 1) + "</b> " + l[1] + "</span></a>"; }).join(""); };
   function media(m, alt) {
     var src = m.split("#")[0], kind = m.split("#")[1];
+    if (kind === "pair") { var two = src.split("|"); return '<div class="pair"><img src="' + two[0] + '" alt="' + alt + '" loading="lazy"><video src="' + two[1] + '" poster="' + two[1].replace(".mp4", ".jpg") + '" muted loop playsinline autoplay preload="metadata" aria-label="Steering wheel turning under computer control"></video></div>'; }
     if (kind === "vid") return '<video src="' + src + '" muted loop playsinline autoplay preload="metadata"></video>';
     return '<img src="' + src + '" alt="' + alt + '" loading="lazy"' + (kind === "fit" ? ' class="fit"' : "") + ">";
   }
@@ -49,8 +59,11 @@
     '#mk .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:28px}' +
     '#mk .card{display:flex;flex-direction:column;border:1.5px solid #111212;background:#fff;box-shadow:4px 4px 0 #111212;transition:transform .2s,box-shadow .2s}' +
     '#mk .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111212}' +
-    '#mk .card img,#mk .card video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1.5px solid #111212;background:#f2f0ec}' +
-    '#mk .card img.fit{object-fit:contain;background:#fff;padding:8px}' +
+    '#mk .card img,#mk .card video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover!important;border-bottom:1.5px solid #111212;background:#f2f0ec}' +
+    '#mk .card.wide{grid-column:span 2}#mk .pair{--h:clamp(260px,30vw,380px);display:grid;grid-template-columns:minmax(0,1fr) calc(var(--h)*9/16);height:var(--h);border-bottom:1.5px solid #111212;overflow:hidden}' +
+    '#mk .card .pair img,#mk .card .pair video{width:100%;height:100%;aspect-ratio:auto;object-fit:cover!important;border:0}#mk .card .pair video{border-left:1.5px solid #111212;background:#000}' +
+    '@media(max-width:700px){#mk .card.wide{grid-column:auto}}' +
+    '#mk .card img.fit{object-fit:contain!important;background:#fff;padding:8px}' +
     '#mk .cb{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}#mk .cb h3{font-size:21px;font-weight:700;letter-spacing:-.03em;margin:10px 0 6px}' +
     '#mk .cb p{margin:0;font-size:15px;line-height:1.45;color:#3a3d3f}' +
     '#mk .tag{display:inline-flex;align-items:center;gap:6px;font:500 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:-.02em}#mk .tag i{width:9px;height:9px;border-radius:50%;background:var(--c)}' +
@@ -62,6 +75,17 @@
     '#mk .out{margin-top:64px;display:flex;flex-wrap:wrap;gap:10px}' +
     '#mk .out a{font:500 13px "DM Mono",monospace;text-transform:uppercase;color:#111212;text-decoration:none;border:1.5px solid #111212;padding:9px 14px;background:#fff}#mk .out a:hover{background:#111212;color:#fff}' +
     '@media(max-width:760px){#mk .small li{grid-template-columns:1fr}}' +
+    '#mk .org{margin-top:88px}#mk .org h2{font-size:clamp(40px,7vw,92px)}' +
+    '#mk .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}' +
+    '#mk .two .yt{border:1.5px solid #111212;box-shadow:4px 4px 0 #111212}#mk .two p{margin:0 0 12px;font-size:16px;line-height:1.55;color:#2c2f31}' +
+    '#mk .two ul{margin:0 0 4px;padding-left:18px}#mk .two li{font-size:15px;line-height:1.5;color:#2c2f31;margin:4px 0}' +
+    '#mk .two .pic{width:100%;aspect-ratio:16/10;object-fit:cover!important;border:1.5px solid #111212;box-shadow:4px 4px 0 #111212;display:block}' +
+    '#mk .sub{margin:36px 0 12px;font:500 13px "DM Mono",monospace;text-transform:uppercase;letter-spacing:-.02em;color:#5b5e60}' +
+    '#mk .ths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}' +
+    '#mk .th{display:block;text-decoration:none;color:#111212;border:1.5px solid #111212;background:#fff}#mk .th:hover{box-shadow:4px 4px 0 #111212;transform:translate(-2px,-2px)}' +
+    '#mk .th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1.5px solid #111212}#mk .th span{display:block;padding:7px 9px;font-size:13px;line-height:1.3}#mk .th b{font-family:"DM Mono",monospace;color:rgb(224,30,90)}' +
+    '#mk .pills{display:flex;flex-wrap:wrap;gap:8px}#mk .pills a{font:500 12px "DM Mono",monospace;text-transform:uppercase;color:#111212;text-decoration:none;border:1.5px solid #111212;padding:7px 11px;background:#fff}#mk .pills a:hover{background:#111212;color:#fff}' +
+    '@media(max-width:860px){#mk .two{grid-template-columns:1fr}#mk .ths{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
     'section[data-framer-name="About"],footer[data-framer-name="CTA"],[data-framer-name="Header + Line"]{display:none!important}';
 
   function build() {
@@ -74,8 +98,29 @@
       "<p>Ranger Mini 3 + xArm6 that works out it has to open a door or call an elevator, then does it. 90.8% door and 86.7% elevator success in Isaac Sim.</p></div>" +
       '<div class="ln">' + links([["YouTube", "https://youtu.be/H4M-m93uZ-c"], ["Code", GH + "utp_robot"], ["Real run", "/projects/gain-replay"], ["Write-up", "/projects/gain"]]) + "</div></div></div>" +
       '<div class="grid">' + B.map(function (b) {
-        return '<div class="card">' + media(b[3], b[0]) + '<div class="cb"><span class="tag" style="--c:' + C[b[2]] + '"><i></i>' + b[1] + "</span><h3>" + b[0] + "</h3><p>" + b[4] + '</p><div class="ln">' + links(b[5]) + "</div></div></div>";
+        return '<div class="card' + (/#pair$/.test(b[3]) ? ' wide' : '') + '">' + media(b[3], b[0]) + '<div class="cb"><span class="tag" style="--c:' + C[b[2]] + '"><i></i>' + b[1] + "</span><h3>" + b[0] + "</h3><p>" + b[4] + '</p><div class="ln">' + links(b[5]) + "</div></div></div>";
       }).join("") + "</div>" +
+      '<div class="org"><div class="lab"><span>The Ethics Lab + INKY</span><span>co-founder · 800+ students</span></div><h2>The Ethics Lab</h2>' +
+      '<div class="two"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/9J8mLigPnro" title="The Ethics Lab: Creating Free AI Curriculum" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div>' +
+      "<p>A student-led 501(c)(3) I co-founded with Michael Gomez to make AI education free and classroom-ready. We built a ten-lesson AI literacy curriculum, filmed every lesson, and teach it at local schools.</p>" +
+      "<p><b>INKY</b> is the AI tutor I built for it, and I'm the only human author of its code:</p><ul>" +
+      "<li>A second model pass checks every draft for answer leaks and catches multi-turn jailbreaks.</li>" +
+      "<li>Bayesian knowledge tracing, spaced repetition and teacher safeguarding alerts.</li>" +
+      "<li>774 commits, ~130,000 lines of TypeScript and SQL.</li></ul>" +
+      '<div class="ln">' + links([["Try INKY", EL + "inky"], ["How INKY is built", "/inky"], ["ethicslabs.ai", EL], ["YouTube", "https://www.youtube.com/@ethics-lab"]]) + "</div></div></div>" +
+      '<div class="sub">The ten filmed lessons</div><div class="ths">' + thumbs(LESSONS) + "</div>" +
+      '<div class="sub">Platform tutorials &amp; explainers</div><div class="pills">' + pills(YT, TUTS.map(function (t) { return [t[1], t[0]]; })) + "</div>" +
+      '<div class="sub">Teacher resources, one page per lesson</div><div class="pills">' + pills(EL + "teacher-resources/", TOPICS) + "</div>" +
+      '<div class="sub">Everything else on ethicslabs.ai</div><div class="pills">' + pills(EL, ELPAGES) + "</div></div>" +
+      '<div class="org"><div class="lab"><span>AuthAI</span><span>founder &amp; CEO · since Oct 2025</span></div><h2>AuthAI</h2>' +
+      '<div class="two"><img class="pic" src="' + P + 'diamond.jpg" alt="Anik and judges with the Diamond Challenge check for AuthAI" loading="lazy"><div>' +
+      "<p>Spellcheck for prior authorization. A Chrome extension reads the note a clinician is writing, checks it against that insurer's published criteria for the exact procedure, and underlines what's missing.</p><ul>" +
+      "<li>A four-rung verification ladder cut false \u201ccriterion met\u201d verdicts from up to 9.7% to 0% on six of seven models (synthetic notes).</li>" +
+      "<li>1st, Diamond Challenge New York regional, and international finalist.</li>" +
+      "<li>DECA state 1st (Independent Business Plan), ICDC competitor; runner-up, FAU Business Pitch Competition.</li></ul>" +
+      '<div class="ln">' + links([["authai.health", AU], ["Write-up", "/projects/authai"]]) + "</div></div></div>" +
+      '<div class="sub">On authai.health</div><div class="pills">' + pills(AU, AUPAGES) + "</div>" +
+      '<div class="sub">AuthAI blog</div><div class="pills">' + pills(AU + "blog/", AUBLOG) + "</div></div>" +
       '<div class="small"><div class="lab"><span>Also</span><span>research &amp; hackathons</span></div><ul>' + S.map(function (s) {
         return "<li><b>" + s[0] + "</b><span>" + s[1] + '</span><div class="ln">' + links(s[2]) + "</div></li>";
       }).join("") + "</ul></div>" +

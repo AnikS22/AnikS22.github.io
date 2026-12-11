@@ -6,7 +6,7 @@ import glob, os, re, shutil, subprocess, tarfile, io
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.expanduser('~/Desktop/anik-portfolio-site')
-KEEP = {'.git', 'sync.py', 'README.md', '.nojekyll', 'maker-home.js'}
+KEEP = {'.git', '.gitignore', 'sync.py', 'README.md', '.nojekyll', 'maker-home.js', 'media'}
 SKIP = ('brand/', 'tools/', 'resume/', '.githooks/', '.github/', 'serve.py', 'vercel.json', 'README.md', '.gitignore')
 
 # 1. wipe, then export the committed site (not uncommitted WIP)
@@ -35,7 +35,7 @@ edit(H, [('AI Policy Advocate & Researcher', 'Robotics & AI Maker'), ('I work on
 
 # 2b. home below the hero = maker-home.js (builds, links, video) instead of the CV + press strip
 edit(F, [('<script src="/anik-folio/press-strip.js?v=2"></script>', '', 1),
-         ('<script src="/anik-folio/home-cv.js?v=28"></script>', '<script src="/maker-home.js?v=3"></script>', 1),
+         ('<script src="/anik-folio/home-cv.js?v=28"></script>', '<script src="/maker-home.js?v=5"></script>', 1),
          ('</head>', '<style>[data-framer-name="Header + Line"]{display:none!important}</style></head>', 1)])  # no menu
 
 # 4. maker page: the LinkedIn projects the main site leaves out
