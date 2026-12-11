@@ -27,7 +27,7 @@
     ["TDP-43 flies", "Fly study: oxidative stress and curcumin in an ALS model.", [["Follow-up", "/projects/bmaa-flies"]]],
     ["Health Lens AI", "2nd place + Unicorn Award, FAU Biotech Hackathon.", []]
   ];
-  var L = [["GitHub", GH], ["YouTube: GAIN", "https://youtu.be/X6qEZlikzX4"], ["Hugging Face", "https://huggingface.co/AnikS22"], ["LinkedIn", "https://www.linkedin.com/in/aniksahai"], ["ethicslabs.ai", "https://ethicslabs.ai"], ["FloodNav", "https://flood-nav-nine.vercel.app"], ["aniksahai.com", "https://aniksahai.com"], ["Email", "mailto:aksahai07@gmail.com"]];
+  var L = [["GitHub", GH], ["YouTube: GAIN", "https://youtu.be/H4M-m93uZ-c"], ["Hugging Face", "https://huggingface.co/AnikS22"], ["LinkedIn", "https://www.linkedin.com/in/aniksahai"], ["ethicslabs.ai", "https://ethicslabs.ai"], ["FloodNav", "https://flood-nav-nine.vercel.app"], ["aniksahai.com", "https://aniksahai.com"], ["Email", "mailto:aksahai07@gmail.com"]];
 
   var C = { amber: "rgb(236,178,46)", green: "rgb(46,182,125)", sky: "rgb(54,197,240)", red: "rgb(224,30,90)" };
   var ext = function (u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""; };
@@ -68,11 +68,11 @@
     var h = '<div id="mk"><div class="lab"><span>Things I\'ve built</span><span>code · video · links</span></div>' +
       "<h2>Stuff I made</h2>" +
       '<p class="lede">Robots, AI tools and lab software. Every one has code, a demo or a write-up.</p>' +
-      '<div class="feat"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/X6qEZlikzX4" title="GAIN robot video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+      '<div class="feat"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/H4M-m93uZ-c" title="GAIN robot video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
       '<div class="fb"><div><span class="tag" style="--c:' + C.amber + '"><i></i>Robotics · first author · submitted to ICRA 2027</span>' +
       "<h3>GAIN: a robot that opens doors and rides the elevator</h3>" +
       "<p>Ranger Mini 3 + xArm6 that works out it has to open a door or call an elevator, then does it. 90.8% door and 86.7% elevator success in Isaac Sim.</p></div>" +
-      '<div class="ln">' + links([["YouTube", "https://youtu.be/X6qEZlikzX4"], ["Code", GH + "utp_robot"], ["Real run", "/projects/gain-replay"], ["Write-up", "/projects/gain"]]) + "</div></div></div>" +
+      '<div class="ln">' + links([["YouTube", "https://youtu.be/H4M-m93uZ-c"], ["Code", GH + "utp_robot"], ["Real run", "/projects/gain-replay"], ["Write-up", "/projects/gain"]]) + "</div></div></div>" +
       '<div class="grid">' + B.map(function (b) {
         return '<div class="card">' + media(b[3], b[0]) + '<div class="cb"><span class="tag" style="--c:' + C[b[2]] + '"><i></i>' + b[1] + "</span><h3>" + b[0] + "</h3><p>" + b[4] + '</p><div class="ln">' + links(b[5]) + "</div></div></div>";
       }).join("") + "</div>" +
