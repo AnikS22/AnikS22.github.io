@@ -3,372 +3,476 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anik Sahai: builds robots, AI and lab tools</title>
+<title>Anik Sahai: maker portfolio</title>
 <meta name="description" content="Maker portfolio of Anik Sahai: mobile robots, a self-driving golf cart, robot failure prediction, AI products and lab software. Code, videos and write-ups for every project.">
 <meta property="og:title" content="Anik Sahai: maker portfolio">
-<meta property="og:description" content="Robots, AI systems and lab tools, with code and video for each.">
+<meta property="og:description" content="Robots, AI systems and lab tools, laid out on a workbench you can drag around.">
 <meta property="og:image" content="https://aniks22.github.io/media/gain-real.jpg">
 <link rel="icon" href="media/icon.png">
-<!-- ponytail: one hand-written file; facts mirror aniksahai.com/llms.txt + LinkedIn (Dec 2026), update both if a number changes -->
+<!-- ponytail: one hand-written file. Design = aniksahai.com (anik-portfolio-site/anik-folio/site.css);
+     facts = aniksahai.com/llms.txt + LinkedIn (Dec 2026). Projects live once, in the P array below. -->
 <style>
-:root{--ink:#121417;--soft:#5b6168;--line:#d9dcdf;--paper:#f6f5f1;--acc:#ff5a1f;--acc2:#1f6fff;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-*{box-sizing:border-box}
+@font-face{font-family:"Flux";src:url(fonts/flux.woff2) format("woff2");font-weight:400 1000;font-stretch:30% 90%;font-display:swap}
+@font-face{font-family:"Hand";src:url(fonts/handwritten.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Mono";src:url(fonts/dm-mono.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Body";src:url(fonts/inter.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"BodyD";src:url(fonts/display-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#111212;--soft:#5b5e60;--line:#dfe1e2;--grid:#eef0f1;--cream:#f2f0ec;--sel:#0099ff;
+  --amber:#ECB22E;--green:#2EB67D;--red:#E01E5A;--sky:#36C5F0;
+  --robotics:#A4E5F8;--ai:#F5DDA1;--neuro:#A1DFC5;--quantum:#D9C7F5;--venture:#F7B7CD}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
-  background-image:linear-gradient(#0000000a 1px,transparent 1px),linear-gradient(90deg,#0000000a 1px,transparent 1px);background-size:24px 24px}
-a{color:var(--acc2)}
-::selection{background:var(--acc);color:#fff}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-nav.top{position:sticky;top:0;z-index:9;background:#f6f5f1ee;backdrop-filter:blur(6px);border-bottom:1.5px solid var(--ink)}
-nav.top .wrap{display:flex;gap:18px;align-items:center;height:54px;overflow-x:auto;white-space:nowrap}
-nav.top b{font-family:var(--mono);font-size:14px;margin-right:auto}
-nav.top a{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);text-decoration:none}
-nav.top a:hover{color:var(--acc)}
-.tag{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
-header.hero{padding:72px 0 40px}
-.hero h1{font-size:clamp(40px,7vw,80px);line-height:1;margin:14px 0 18px;letter-spacing:-.03em}
-.hero h1 span{color:var(--acc)}
-.hero p.lede{font-size:clamp(18px,2.2vw,22px);max-width:760px;margin:0 0 24px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{font:13px var(--mono);text-transform:uppercase;letter-spacing:.04em;border:1.5px solid var(--ink);border-radius:4px;padding:9px 14px;color:var(--ink);background:#fff;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
-.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
-.btn.primary{background:var(--ink);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1.5px solid var(--ink);background:#fff;margin-top:40px}
-.stats div{padding:16px;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:0}
-.stats strong{display:block;font:600 28px var(--mono);letter-spacing:-.02em}
-.stats span{font-size:14px;color:var(--soft)}
-section.group{padding:64px 0 8px;scroll-margin-top:60px}
-.group>h2{font-size:clamp(28px,4vw,40px);margin:6px 0 4px;letter-spacing:-.02em}
-.group>p{color:var(--soft);margin:0 0 20px;max-width:700px}
-.feature,.build,.card{background:#fff;border:1.5px solid var(--ink);border-radius:6px}
-.feature{padding:22px;box-shadow:5px 5px 0 var(--ink);margin-bottom:24px}
-.yt{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000;margin:12px 0}
+body{background:#fff;color:var(--ink);font-family:"Body",system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:96px 96px}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+::selection{background:var(--sky)}
+:focus-visible{outline:2px solid var(--sel);outline-offset:3px}
+.wrap{max-width:1180px;margin-inline:auto;padding:0 clamp(16px,5vw,56px)}
+.mono{font-family:"Mono",monospace}
+.hand{font-family:"Hand",cursive;font-weight:400;color:var(--sel)}
+
+/* top bar, same as aniksahai.com */
+.top{position:fixed;inset:0 0 auto;z-index:50;height:40px;background:#fff;border-bottom:1px solid #c6c6c7;display:flex;align-items:center;padding:0 12px 0 0}
+.top a{height:40px;display:flex;align-items:center;gap:7px;padding:0 13px;font:12px "Mono",monospace;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.top a.on{background:var(--sky)}
+.top a:hover{background:var(--cream)}
+.top nav{display:flex;overflow-x:auto;scrollbar-width:none}
+.top .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.top .right a{height:28px;border:1.5px solid var(--ink);background:#fff}
+.top .right a:hover{background:var(--ink);color:#fff}
+
+/* hero: the design-tool canvas */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;padding-top:40px}
+.ruler{height:20px;border-bottom:1px solid var(--line);background:#fff;
+  background-image:repeating-linear-gradient(90deg,#b9bcbe 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,#8a8d90 0 1px,transparent 1px 100px);
+  background-size:100% 5px,100% 10px;background-repeat:no-repeat;background-position:bottom;position:relative;overflow:hidden}
+.ruler span{position:absolute;top:2px;font:8px "Mono",monospace;color:#9a9d9f}
+.clock{position:absolute;top:70px;left:50%;transform:translateX(-50%);font:12px "Mono",monospace}
+.stage{position:absolute;inset:40px 0 0;display:grid;place-items:center}
+.center{position:relative;text-align:center;margin-top:-30px}
+.nameis{font-family:"Hand",cursive;font-size:clamp(22px,2.6vw,30px);position:relative;display:inline-block;margin-bottom:10px}
+.nameis svg{position:absolute;left:8%;bottom:-10px;width:84%}
+.sel{position:relative;display:inline-block;padding:10px clamp(12px,2vw,26px) 4px;border:1.5px solid var(--sel)}
+.sel i{position:absolute;width:10px;height:10px;background:var(--sky);border:1.5px solid var(--sel)}
+.sel i:nth-child(1){left:-6px;top:-6px}.sel i:nth-child(2){right:-6px;top:-6px}.sel i:nth-child(3){left:-6px;bottom:-6px}.sel i:nth-child(4){right:-6px;bottom:-6px}
+.name{font-family:"Flux",sans-serif;font-weight:1000;font-size:clamp(56px,11.5vw,150px);line-height:.8;letter-spacing:-.025em;text-transform:uppercase;white-space:nowrap;font-variation-settings:"wdth" var(--w,480);transition:font-variation-settings .25s}
+.line{margin-top:clamp(40px,7vh,80px);font-family:"BodyD","Body",sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;display:flex;align-items:center;justify-content:center;gap:.3em;flex-wrap:wrap}
+.line .clip{width:1.9em;height:1.05em;border-radius:99px;overflow:hidden;border:1.5px solid var(--ink);display:inline-block}
+.line .clip video{width:100%;height:100%;object-fit:cover}
+.line b{font-weight:700;border-right:2px solid var(--sel);padding-right:2px;min-width:1ch}
+.cta{display:inline-flex;gap:8px;align-items:center;margin-top:22px;background:var(--ink);color:#fff;font:12px "Mono",monospace;text-transform:uppercase;padding:10px 14px;text-decoration:none;border:1.5px solid var(--ink)}
+.cta:hover{background:#fff;color:var(--ink)}
+.cta.ghost{background:#fff;color:var(--ink)}.cta.ghost:hover{background:var(--ink);color:#fff}
+.sticker{position:absolute;z-index:3;padding:9px 13px;font:600 14px "Body",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.08);cursor:grab;touch-action:none;user-select:none;white-space:nowrap}
+.sticker:active{cursor:grabbing}
+.tag{position:absolute;z-index:3;cursor:grab;touch-action:none;user-select:none}
+.tag em{display:inline-block;font:12px "Mono",monospace;font-style:normal;text-transform:uppercase;padding:7px 12px;border:1.5px solid var(--ink);border-radius:0 14px 14px 14px;white-space:nowrap}
+.tag svg{position:absolute;width:18px;height:18px}
+.avatar{position:absolute;z-index:3;width:34px;height:34px;border-radius:50% 50% 50% 0;background:var(--sky);padding:3px;animation:float 6s ease-in-out infinite}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+@keyframes float{50%{transform:translateY(-10px)}}
+.scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:11px "Mono",monospace;text-transform:uppercase;color:var(--soft)}
+
+/* shared blocks from site.css */
+.label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:9px;border-bottom:1.5px solid var(--ink);font:12px "Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+h2.big{font-family:"Flux",sans-serif;font-weight:1000;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;font-size:clamp(40px,6.6vw,84px);margin-top:14px}
+.lede{font-size:clamp(17px,1.8vw,20px);line-height:1.5;max-width:680px;margin-top:14px;color:#2c2f31}
+section.block{margin-top:clamp(80px,10vw,136px)}
+.proof{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--ink);color:#fff}
+.proof>div{padding:18px 20px;border-left:1px solid rgba(255,255,255,.2)}
+.proof>div:first-child{border-left:0}
+.proof b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.1;letter-spacing:-.025em}
+.proof span{display:block;margin-top:5px;font:12px/1.35 "Mono",monospace;color:rgba(255,255,255,.72)}
+.strip{width:100vw;margin:clamp(64px,8vw,104px) 0 0 calc(50% - 50vw);overflow:hidden;border-block:1.5px solid var(--ink);background:#fff}
+.strip div{display:flex;gap:10px;width:max-content;animation:marq 40s linear infinite}
+.strip span{padding:.1em .3em;font-family:"Flux",sans-serif;font-weight:1000;font-size:clamp(40px,7vw,92px);line-height:1.1;text-transform:uppercase;white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+.chip{display:inline-block;padding:2px 7px;background:var(--c,var(--cream));font:11px/1.5 "Mono",monospace;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;border:1px solid var(--ink)}
+
+/* the workbench: a pannable, zoomable canvas of project frames */
+.bench{position:relative;margin-top:22px;height:min(78vh,760px);border:1.5px solid var(--ink);background:#f7f8f8;overflow:hidden;cursor:grab;touch-action:none;
+  background-image:radial-gradient(#c9ccce 1px,transparent 1px);background-size:20px 20px}
+.bench.dragging{cursor:grabbing}
+.board{position:absolute;left:0;top:0;transform-origin:0 0}
+.frame{position:absolute;width:320px;touch-action:none}
+.frame .fname{font:11px "Mono",monospace;color:var(--soft);margin-bottom:5px;display:flex;gap:6px;align-items:center;cursor:move}
+.frame .fname::before{content:"#";color:var(--sel)}
+.frame .fbody{background:#fff;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.frame.lift .fbody{outline:1.5px solid var(--sel);outline-offset:4px}
+.frame .fbody>img,.frame .fbody>video{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1.5px solid var(--ink);background:#0b0f14;pointer-events:none}
+.ph{display:grid;place-content:center;text-align:center;aspect-ratio:16/10;background:var(--sky);font-family:"Flux",sans-serif;font-weight:1000;font-size:56px;line-height:1;border-bottom:1.5px solid var(--ink)}
+.ph small{display:block;font:12px "Mono",monospace;text-transform:uppercase;margin-top:10px}
+.frame .fbody>.fit{object-fit:contain;background:#fff}
+.frame .in{padding:12px 14px 14px}
+.frame h3{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:8px 0 6px}
+.frame p{font-size:13.5px;line-height:1.45;color:#2c2f31}
+.frame .ln{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font:12px "Mono",monospace}
+.frame .ln a{text-decoration:none;border-bottom:1.5px solid var(--red)}
+.cluster{position:absolute;font-family:"Hand",cursive;font-size:44px;line-height:1;color:var(--red);pointer-events:none;white-space:nowrap}
+.cluster small{display:block;font:12px "Mono",monospace;color:var(--soft);text-transform:uppercase;margin-top:6px}
+.tools{position:absolute;z-index:5;left:12px;bottom:12px;display:flex;gap:6px}
+.tools button{font:12px "Mono",monospace;text-transform:uppercase;background:#fff;border:1.5px solid var(--ink);padding:6px 10px;cursor:pointer}
+.tools button:hover{background:var(--ink);color:#fff}
+.tools output{font:12px "Mono",monospace;background:#fff;border:1.5px solid var(--ink);padding:6px 10px;min-width:58px;text-align:center}
+.benchhelp{position:absolute;z-index:5;right:12px;top:12px;font:11px "Mono",monospace;background:var(--ink);color:#fff;padding:6px 10px;pointer-events:none}
+
+/* case files: text scrolls past a pinned media panel (site.css .pinned) */
+.pinned{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);margin-top:36px}
+.pinned .pstage{position:sticky;top:96px;align-self:start;height:min(64vh,540px);overflow:hidden;background:var(--cream);border:1.5px solid var(--ink)}
+.pinned .pstage>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.pinned .pstage>.fit{object-fit:contain;background:#fff}
+.pinned .pstage>.on{opacity:1}
+.pinned .pstage .cap{position:absolute;left:10px;bottom:10px;top:auto;right:auto;width:auto;height:auto;opacity:1;z-index:2;padding:4px 8px;background:#fff;border:1.5px solid var(--ink);font:12px "Mono",monospace}
+.step{padding:clamp(48px,13vh,120px) 0;border-top:1px solid var(--line);opacity:.3;transition:opacity .3s;scroll-margin-top:120px}
+.step:first-child{border-top:0;padding-top:0}
+.step.on{opacity:1}
+.step .grp{font-family:"Hand",cursive;font-size:28px;color:var(--red);display:block;margin-bottom:6px}
+.step .when{font:12px "Mono",monospace;color:var(--soft);margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.step h3{font-size:clamp(24px,2.8vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-top:10px}
+.step p{margin-top:12px;font-size:17px;line-height:1.55;color:#2c2f31}
+.step ul{margin-top:10px;padding-left:18px;display:grid;gap:6px}
+.step li{font-size:15.5px;line-height:1.5;color:#2c2f31}
+.step .stack{margin-top:12px;font:12px "Mono",monospace;color:var(--soft)}
+.step .m{display:none}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links a{font:12px "Mono",monospace;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ink);padding:6px 10px;background:#fff}
+.links a:hover{background:var(--ink);color:#fff}
+.yt{position:relative;aspect-ratio:16/9;margin-top:16px;border:1.5px solid var(--ink);background:#000}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;padding:20px;margin-bottom:20px;align-items:start}
-.feature .build{border:0;padding:6px 0 0;margin:0}
-.media{display:grid;gap:10px}
-.media img,.media video,.card img,.card video{width:100%;display:block;border:1px solid var(--line);border-radius:4px;aspect-ratio:16/10;object-fit:cover;background:#0b0f14}
-img.fit{object-fit:contain!important;background:#fff!important}
-h3{margin:6px 0 8px;font-size:22px;letter-spacing:-.01em}
-.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
-.chip{font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--ink);border-radius:99px;padding:2px 8px}
-.chip.r{background:#ffe5da}.chip.a{background:#dfe9ff}.chip.b{background:#dff5e3}.chip.v{background:#f3e5ff}
-ul{padding-left:18px;margin:10px 0}li{margin:4px 0}
-.stack{font:12px var(--mono);color:var(--soft);margin:8px 0}
-.links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-weight:600;font-size:15px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.card{padding:16px;display:flex;flex-direction:column}
-.card img,.card video{margin-bottom:10px}
-.card p{margin:0 0 8px}
-.card .links{margin-top:auto}
-table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--ink)}
-td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
-td:first-child{font:12px var(--mono);color:var(--soft);white-space:nowrap;width:150px;text-transform:uppercase}
-td b{display:block}
-td span{color:var(--soft);font-size:15px}
-.twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.list{background:#fff;border:1.5px solid var(--ink);padding:8px 18px}
-.list li{margin:8px 0}
-footer{margin-top:80px;border-top:1.5px solid var(--ink);background:var(--ink);color:#fff}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 22px;padding:26px 22px;font:13px var(--mono)}
-footer a{color:#fff}
-@media (max-width:800px){.build,.twocol{grid-template-columns:1fr}td:first-child{width:auto;white-space:normal}}
+
+/* ledger + cards */
+.ledger .row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ledger time{font:12px/1.7 "Mono",monospace;color:var(--soft)}
+.ledger b{display:block;font-size:17px;letter-spacing:-.01em}
+.ledger span{display:block;margin-top:3px;font-size:15px;line-height:1.45;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.card{border:1.5px solid var(--ink);background:#fff;padding:22px}
+.card li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.card li:last-child{border-bottom:0}
+.card li b{font-weight:700}
+.contact{margin-top:clamp(80px,10vw,136px);background:var(--ink);color:#fff;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
+.contact h2.big{color:#fff;margin-top:6px}
+.contact p{color:rgba(255,255,255,.8);max-width:620px;margin-top:14px;font-size:17px;line-height:1.55}
+.contact p a{color:#fff}
+.contact .links a{background:transparent;color:#fff;border-color:#fff}
+.contact .links a:hover{background:#fff;color:var(--ink)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:24px 0 80px;font:12px "Mono",monospace;color:var(--soft)}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.strip div,.avatar{animation:none}}
+@media (max-width:860px){
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof>div:nth-child(3){border-left:0}.proof>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.2)}
+  .pinned,.grid2{grid-template-columns:minmax(0,1fr)}
+  .pinned .pstage{display:none}
+  .step{opacity:1;padding:36px 0}
+  .step .m{display:block;margin-top:14px;border:1.5px solid var(--ink);width:100%;aspect-ratio:16/10;object-fit:cover}
+  .step .m.fit{object-fit:contain;background:#fff}
+  .ledger .row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .sticker.hide-sm,.tag.hide-sm,.avatar.hide-sm{display:none}
+  .bench{height:70vh}
+}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap">
-  <b>anik_sahai/</b>
-  <a href="#robots">Robots</a><a href="#research">Research</a><a href="#products">Products</a><a href="#lab">Lab tools</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
-</div></nav>
 
-<header class="hero"><div class="wrap">
-  <div class="tag">Maker portfolio · Boca Raton, FL · Junior, FAU High (dual-enrolled at FAU)</div>
-  <h1>I build robots,<br>AI systems <span>&amp;</span> lab tools.</h1>
-  <p class="lede">Anik Sahai. Research assistant at FAU's Center for Connected Autonomy and AI and AI research lead at MPCR Labs. Mobile manipulators, a self-driving golf cart, failure prediction for robot policies, and software people actually use. Every project below links its code, video or write-up.</p>
-  <div class="btns">
-    <a class="btn primary" href="#robots">See the builds</a>
-    <a class="btn" href="https://github.com/AnikS22" target="_blank" rel="noopener">GitHub ↗</a>
-    <a class="btn" href="https://www.linkedin.com/in/aniksahai" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="btn" href="resume.pdf">Resume (PDF)</a>
-    <a class="btn" href="https://aniksahai.com" target="_blank" rel="noopener">aniksahai.com ↗</a>
+<header class="top">
+  <nav>
+    <a class="on" href="#">⌂ Home</a>
+    <a href="#workbench">✱ Workbench</a>
+    <a href="#builds">▤ Case files</a>
+    <a href="#experience">▟ Experience</a>
+    <a href="#awards">★ Awards</a>
+  </nav>
+  <div class="right">
+    <a href="resume.pdf">Resume</a>
+    <a href="#contact">♥ Contact</a>
   </div>
-  <div class="stats">
-    <div><strong>90.8%</strong><span>GAIN door success in sim, vs 41.7% for a plain VLM</span></div>
-    <div><strong>&lt;1 ms</strong><span>FLARE failure flag per control step</span></div>
-    <div><strong>0.943</strong><span>MidasMap F1 on immunogold detection</span></div>
-    <div><strong>800+</strong><span>students reached by The Ethics Lab</span></div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="ruler" id="ruler"></div>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="stage">
+    <div class="center">
+      <div class="nameis">my name is
+        <svg viewBox="0 0 100 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 3 Q50 1 98 3"/><path d="M6 7 Q50 5 94 7"/></svg>
+      </div><br>
+      <div class="sel" id="sel"><i></i><i></i><i></i><i></i><h1 class="name" id="name">Anik Sahai</h1></div>
+      <div class="line">I build
+        <span class="clip"><video src="media/gain-real.mp4" muted loop playsinline autoplay></video></span>
+        <span><b id="word">robots</b>.</span></div>
+      <a class="cta" href="#workbench">⇲ Open the workbench</a>
+    </div>
   </div>
-</div></header>
+
+  <div class="sticker" data-drag style="left:22%;top:31%;background:var(--neuro);transform:rotate(8deg)">Currently at SIMA · FAU</div>
+  <div class="sticker hide-sm" data-drag style="right:21%;top:29%;background:var(--ai);transform:rotate(-6deg)">Building at MPCR Labs</div>
+  <div class="tag hide-sm" data-drag style="right:20%;top:66%">
+    <svg viewBox="0 0 20 20" style="left:-14px;top:-14px;color:var(--red)"><path d="M2 2 L18 8 L10 10 L8 18 Z" fill="currentColor"/></svg>
+    <em style="background:var(--red);color:#fff;border-color:#7a0f2f">Boca Raton, FL</em></div>
+  <div class="tag" data-drag style="left:2%;bottom:13%">
+    <svg viewBox="0 0 20 20" style="right:-14px;top:-14px;transform:scaleX(-1);color:var(--amber)"><path d="M2 2 L18 8 L10 10 L8 18 Z" fill="currentColor" stroke="#111" stroke-width="1"/></svg>
+    <em style="background:var(--amber)">Maker · Robotics &amp; AI researcher</em></div>
+  <div class="avatar hide-sm" style="left:8%;top:47%"><img src="media/icon.png" alt=""></div>
+  <div class="avatar hide-sm" style="right:10%;top:62%;animation-delay:-3s"><img src="media/icon.png" alt=""></div>
+  <div class="scrollhint">scroll ↓ · drag the stickers</div>
+</section>
 
 <main class="wrap">
-
-<section class="group" id="robots">
-  <div class="tag">01 / hardware</div>
-  <h2>Robots &amp; hardware</h2>
-  <p>Built, wired and tested on real machines.</p>
-
-  <div class="feature">
-    <div class="meta"><span class="chip r">Robotics</span><span class="tag">Jun 2026 – present · first author · submitted to IEEE ICRA 2027</span></div>
-    <h3>GAIN (Unlocking the Path): a robot that opens its own doors and rides the elevator</h3>
-    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/X6qEZlikzX4" title="GAIN robot video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <div class="build">
-      <div class="media"><video src="media/gain-real.mp4" poster="media/gain-real.jpg" controls muted loop playsinline preload="metadata"></video></div>
-      <div>
-        <p>A training-free navigation system, built with Dr. Minghan Wei at FAU's SIMA Lab. When a closed door, an elevator or a multi-floor goal blocks the route, the robot works out what has to change, checks it can physically do it, presses the button, verifies it worked and keeps going.</p>
-        <ul>
-          <li>Brought up the real platform: Ranger Mini 3 base, xArm6 arm, RealSense D435 camera, Ouster OS0-128 lidar.</li>
-          <li>Isaac Sim: 90.8% door and 86.7% elevator success (vs 41.7% for a plain VLM), 85% on long missions.</li>
-          <li>Clip: the real robot calling the elevator and pressing door plates (sped up, faces blurred).</li>
-        </ul>
-        <div class="stack">ROS 2 Jazzy · Nav2 · Isaac Sim · VLMs · open-vocabulary detection · fail-closed safety mux</div>
-        <div class="links"><a href="https://youtu.be/X6qEZlikzX4" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/AnikS22/utp_robot" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/gain-replay" target="_blank" rel="noopener">Replay a real run ↗</a><a href="https://aniksahai.com/projects/gain" target="_blank" rel="noopener">Write-up ↗</a></div>
-      </div>
-    </div>
+  <div class="proof rv">
+    <div><b>90.8%</b><span>GAIN door success in sim, vs 41.7% for a plain VLM</span></div>
+    <div><b>&lt;1 ms</b><span>FLARE failure flag per control step</span></div>
+    <div><b>0.943 F1</b><span>MidasMap immunogold detection</span></div>
+    <div><b>800+</b><span>students reached by The Ethics Lab</span></div>
   </div>
 
-  <div class="build">
-    <div class="media"><img src="media/golf-cart.jpg" alt="Anik beside the FAU autonomous golf cart" loading="lazy"><img class="fit" src="media/golf-cart-arch.png" alt="Golf cart control architecture diagram" loading="lazy"></div>
-    <div>
-      <div class="meta"><span class="chip r">Robotics</span><span class="tag">Apr 2026 – present · MPCR Labs, with Dr. William Hahn</span></div>
-      <h3>Self-driving golf cart</h3>
-      <p>Rebuilding a street-legal 2018 GEM e4 into a low-speed autonomous research vehicle for FAU's Boca campus, redesigning its control and autonomy systems from the ground up.</p>
-      <ul>
-        <li>Wired and interfaced steering, throttle and braking for full drive-by-wire control, first from a game controller.</li>
-        <li>Mapping the whole control architecture into ROS 2, with onboard cameras as the base for vision-based driving.</li>
-        <li>Built a Gazebo digital twin of the campus breezeway for testing. It has not driven itself yet.</li>
+  <div class="strip" aria-hidden="true"><div id="marq"></div></div>
+
+  <section class="block" id="workbench">
+    <div class="label rv"><span>01 · The workbench</span><span>every project, one canvas</span></div>
+    <h2 class="big rv">Everything I've built, on one table</h2>
+    <p class="lede rv">Drag the background to pan, drag a frame to move it, and pinch or ⌘/Ctrl-scroll to zoom. Hit a frame's "Case file" link for the full story.</p>
+    <div class="bench rv" id="bench" aria-label="Project canvas">
+      <div class="benchhelp">drag to pan · ⌘/ctrl + scroll to zoom</div>
+      <div class="board" id="board"></div>
+      <div class="tools"><button id="zo" aria-label="Zoom out">−</button><output id="zv">100%</output><button id="zi" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="tidy">Tidy up</button></div>
+    </div>
+  </section>
+
+  <section class="block" id="builds">
+    <div class="label rv"><span>02 · Case files</span><span>scroll · media pins on the left</span></div>
+    <h2 class="big rv">How each one works</h2>
+    <div class="pinned">
+      <div class="pstage" id="pstage" aria-hidden="true"></div>
+      <div id="steps"></div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="label rv"><span>03 · Experience</span><span>labs, startups, internships</span></div>
+    <h2 class="big rv">Where I work</h2>
+    <div class="ledger rv" style="margin-top:20px">
+      <div class="row"><time>May 2026 – now</time><div><b>AI Research Assistant · CA-AI, Florida Atlantic University</b><span>Robotics, VLA systems and embodied AI with Dr. Minghan Wei. Built GAIN.</span></div></div>
+      <div class="row"><time>Feb 2025 – now</time><div><b>AI Research Lead &amp; MPCR Fellow · MPCR Labs</b><span>AI safety and embodied intelligence with Dr. William Hahn. FLARE, the self-driving golf cart, mentoring student researchers. Featured speaker at donor events.</span></div></div>
+      <div class="row"><time>Oct 2025 – now</time><div><b>Founder &amp; CEO · AuthAI</b><span>Prior-auth assistant for orthopedic practices. FAU Tech Runway.</span></div></div>
+      <div class="row"><time>Nov 2025 – now</time><div><b>Co-founder · The Ethics Lab</b><span>Student-led 501(c)(3). Built INKY, a free AI literacy platform and a ten-lesson curriculum for 800+ students; Florida AI Policy Toolkit; AI Day program.</span></div></div>
+      <div class="row"><time>Jun – Aug 2026</time><div><b>Research Fellow · Non-Trivial</b><span>AI safety in health care: a 228-prompt dataset testing whether models abandon correct evidence under user pressure.</span></div></div>
+      <div class="row"><time>Aug 2025 – Jan 2026</time><div><b>AI Engineer · LVNG.AI</b><span>Built and deployed ML pipelines in Python, PyTorch, TensorFlow and scikit-learn: forecasting, NLP chatbots, automated QC.</span></div></div>
+      <div class="row"><time>Apr – Sep 2025</time><div><b>Digital Health Investment Research Intern · Canvas Prime</b><span>Formerly Canvas Ventures, early-stage venture firm.</span></div></div>
+      <div class="row"><time>Jun – Aug 2024</time><div><b>Clinical Operations Intern · Spine &amp; Orthopedic Center</b><span>Patient coordination and physician research support.</span></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="awards">
+    <div class="label rv"><span>04 · Awards</span><span>STEM first</span></div>
+    <h2 class="big rv">Wins</h2>
+    <div class="grid2 rv">
+      <ul class="card">
+        <li><span class="chip" style="--c:var(--quantum)">Quantum</span> <b>IBM Quantum Hackathon</b>, 3rd place (Oct 2026)</li>
+        <li><span class="chip" style="--c:var(--neuro)">Biotech</span> <b>FAU CMBB Biotech Hackathon</b>, 2nd + Unicorn Award, Health Lens AI (Feb 2026)</li>
+        <li><span class="chip" style="--c:var(--ai)">AI</span> <b>Congressional App Challenge</b> winner, FL-23, SunGuard (Dec 2025)</li>
+        <li><span class="chip" style="--c:var(--ai)">AI</span> <b>Florida middle school science fair</b>, 1st in state, Eye Don't Lie (2024, covered by AP)</li>
+        <li><span class="chip" style="--c:var(--ai)">AI</span> <b>Palm Beach Regional Science &amp; Engineering Fair</b>, Best in Show, Junior (2023)</li>
       </ul>
-      <div class="stack">Teensy firmware · ROS 2 · Jetson · Gazebo</div>
-      <div class="links"><a href="https://github.com/AnikS22/golf-cart-code" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/golf-cart" target="_blank" rel="noopener">Write-up ↗</a></div>
-    </div>
-  </div>
-
-  <div class="build">
-    <div class="media"><img src="media/flare.jpg" alt="The SO-101 robot arm and the blocks on its table" loading="lazy"></div>
-    <div>
-      <div class="meta"><span class="chip r">Robotics · AI safety</span><span class="tag">Feb 2025 – Jul 2026 · first author</span></div>
-      <h3>FLARE: a robot arm that predicts its own failures</h3>
-      <p>A small MLP probe (108K–1.1M parameters) reads a frozen robot policy's hidden state and flags a coming failure in under a millisecond, so it can run inside the control loop.</p>
-      <ul>
-        <li>Simulation (LIBERO, 10,000 episodes): AUC 0.832 on OpenVLA-7B and 0.889 on ACT. One probe query per step matched 16-sample search at 6.1× lower latency.</li>
-        <li>Real SO-101 arm running SmolVLA: AUC 0.73 from 50 episodes, where a non-learned OOD baseline fell to chance (0.54).</li>
-      </ul>
-      <div class="stack">PyTorch · OpenVLA · ACT · SmolVLA · LeRobot SO-101</div>
-      <div class="links"><a href="https://github.com/AnikS22/flare-vla" target="_blank" rel="noopener">Code ↗</a><a href="https://aniks22.github.io/flare-vla" target="_blank" rel="noopener">Demo page ↗</a><a href="https://aniksahai.com/paper/flare" target="_blank" rel="noopener">Paper ↗</a></div>
-    </div>
-  </div>
-
-  <div class="build">
-    <div class="media"><img src="media/eye.jpg" alt="The app running on an iPhone held by a robotic arm, next to a fundus image on a tablet" loading="lazy"></div>
-    <div>
-      <div class="meta"><span class="chip a">AI · hardware</span><span class="tag">2024 · 1st in state, Florida middle school science fair · covered by AP</span></div>
-      <h3>Eye Don't Lie</h3>
-      <p>Real-time diabetic retinopathy screening on an iPhone camera feed, with a robotic arm holding the phone at a fixed distance. Built in 8th grade.</p>
-      <ul>
-        <li>MobileNetV2 trained on 500+ smartphone fundus images, running on-device with Core ML on every frame.</li>
-        <li>60% validation accuracy (18 of 30): a proof of concept for a low-cost screener.</li>
-      </ul>
-      <div class="links"><a href="https://github.com/AnikS22/DR_Project" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/eye-dont-lie" target="_blank" rel="noopener">Write-up ↗</a></div>
-    </div>
-  </div>
-
-  <div class="build">
-    <div class="media"><img src="media/nose.jpg" alt="The 3D-printed nose enclosure sitting on a mug of coffee" style="object-position:50% 45%" loading="lazy"></div>
-    <div>
-      <div class="meta"><span class="chip a">AI · hardware</span><span class="tag">2023</span></div>
-      <h3>The Nose Knows</h3>
-      <p>A low-cost electronic nose that tells coffee from air: a Wio Terminal and a four-channel gas sensor in a 3D-printed nose, as a first step toward smelling cancer-linked VOCs.</p>
-      <ul><li>Four gas channels (NO2, CO, ethanol, VOCs), more than 120,000 data points per class.</li></ul>
-      <div class="links"><a href="https://github.com/AnikS22/nose-knows" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/nose-knows" target="_blank" rel="noopener">Write-up ↗</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="group" id="research">
-  <div class="tag">02 / research</div>
-  <h2>Research &amp; hackathons</h2>
-  <p>Quantum, physics benchmarks, human-AI studies and wet-lab biology.</p>
-
-  <div class="feature">
-    <div class="meta"><span class="chip v">Quantum</span><span class="tag">Oct 2026 · 3rd place, IBM Quantum hackathon (Qiskit Fall Fest, FAU)</span></div>
-    <h3>Aperion: quantum wave simulation for portable brain ultrasound</h3>
-    <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/VAjVTusDkTc" title="Aperion video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <div class="build">
-      <div class="media"><video src="media/aperion.mp4" muted loop playsinline autoplay preload="metadata"></video></div>
-      <div>
-        <p>Ultrasound brain reconstruction is bottlenecked by wave simulations that take hours on clusters. Our team built a hybrid quantum-classical framework to attack that step.</p>
-        <ul>
-          <li>Extended 1D quantum wave-simulation algorithms to 2D and 3D with varying tissue properties; ran circuits on real IBM Heron hardware.</li>
-          <li>Gate twirling cut mean pressure error 78%; individual circuits ran 110× faster than a single-core classical solver on a small benchmark.</li>
-          <li>No end-to-end quantum advantage yet on today's hardware, and we say so.</li>
-        </ul>
-        <div class="links"><a href="https://youtu.be/VAjVTusDkTc" target="_blank" rel="noopener">YouTube ↗</a><a href="https://github.com/AnikS22/IBM_Qiskit_Fallfest" target="_blank" rel="noopener">Code ↗</a></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="cards">
-    <div class="card">
-      <img src="media/physment.jpg" alt="First page of the PhysMent paper" loading="lazy" class="fit">
-      <div class="meta"><span class="chip a">AI</span><span class="tag">ICML 2026 workshop · co-author</span></div>
-      <h3>PhysMent</h3>
-      <p>A benchmark of 105 MuJoCo environments where language models must run experiments in a live physics simulator. Seven frontier models struggle on quantitative, multi-concept problems.</p>
-      <div class="links"><a href="https://aniksahai.com/paper/physment" target="_blank" rel="noopener">Paper ↗</a></div>
-    </div>
-    <div class="card">
-      <div class="meta"><span class="chip a">Human–AI</span><span class="tag">Jun–Sep 2026 · second author</span></div>
-      <h3>Who Do You Think You're Talking To?</h3>
-      <p>IRB-approved study with Vito Borio: 60 college students, three chats with the same LLM over two weeks. Told it was human, people rated it warmer and more equal (η² = .39). Under review.</p>
-      <div class="links"><a href="https://aniksahai.com/projects/who-do-you-think" target="_blank" rel="noopener">Write-up ↗</a></div>
-    </div>
-    <div class="card">
-      <img src="media/fly.jpg" alt="Diagram of TDP-43 moving from the nucleus to cytoplasmic clumps" loading="lazy" class="fit">
-      <div class="meta"><span class="chip b">Biology</span><span class="tag">Nov–Dec 2026</span></div>
-      <h3>TDP-43 flies, oxidative stress &amp; curcumin</h3>
-      <p>Tested whether ALS-linked TDP-43 M337V flies are more vulnerable to oxidative stress and whether curcumin protects them. 3% peroxide killed nearly all flies in both groups, so the question stayed open; curcumin showed no clear benefit. Mutant flies climbed worse even without peroxide.</p>
-      <div class="links"><a href="https://aniksahai.com/projects/bmaa-flies" target="_blank" rel="noopener">Follow-up proposal: BMAA × TDP-43 ↗</a></div>
-    </div>
-    <div class="card">
-      <img src="media/healthlens.jpg" alt="Health Lens team holding the 2nd place check at the FAU CMBB Biotech Bridge Hackathon" loading="lazy">
-      <div class="meta"><span class="chip b">Biotech</span><span class="tag">Feb 2026 · 2nd place + Unicorn Award</span></div>
-      <h3>Health Lens AI</h3>
-      <p>Team project at FAU's CMBB Biotech Bridge Hackathon, College of Science.</p>
-    </div>
-  </div>
-</section>
-
-<section class="group" id="products">
-  <div class="tag">03 / software</div>
-  <h2>Products</h2>
-  <p>Software built for real users.</p>
-
-  <div class="build">
-    <div class="media"><img src="media/inky.jpg" alt="The INKY tutor demo" loading="lazy"></div>
-    <div>
-      <div class="meta"><span class="chip v">The Ethics Lab</span><span class="tag">Private beta</span></div>
-      <h3>INKY: an AI tutor that won't hand over the answer</h3>
-      <p>An AI study tutor for high schoolers that makes them do the thinking. I'm the only human author of its code.</p>
-      <ul>
-        <li>A second model pass checks every draft for answer leaks and unsafe content, and catches jailbreaks that build up over several messages.</li>
-        <li>Bayesian knowledge tracing for mastery, SM-2 spaced repetition, teacher safeguarding alerts.</li>
-        <li>774 commits, about 130,000 lines of TypeScript, TSX and SQL, around 46 serverless functions.</li>
-      </ul>
-      <div class="links"><a href="https://ethicslabs.ai/inky" target="_blank" rel="noopener">Try the demo ↗</a><a href="https://aniksahai.com/inky" target="_blank" rel="noopener">How it's built ↗</a></div>
-    </div>
-  </div>
-
-  <div class="build">
-    <div class="media"><img src="media/authai.jpg" alt="Anik and judges holding a Diamond Challenge check made out to AuthAI" loading="lazy"></div>
-    <div>
-      <div class="meta"><span class="chip v">Venture</span><span class="tag">Oct 2025 – present · founder &amp; CEO</span></div>
-      <h3>AuthAI: spellcheck for prior authorization</h3>
-      <p>A Chrome extension that checks a clinician's note against the insurer's published prior-auth criteria as they write, and underlines what's missing.</p>
-      <ul>
-        <li>A four-rung verification ladder cut false "criterion met" verdicts from up to 9.7% to 0% on six of seven models (synthetic notes).</li>
-        <li>1st, Diamond Challenge New York regional, and international finalist · DECA state 1st · FAU Business Pitch runner-up.</li>
-      </ul>
-      <div class="links"><a href="https://authai.health" target="_blank" rel="noopener">authai.health ↗</a><a href="https://aniksahai.com/projects/authai" target="_blank" rel="noopener">Write-up ↗</a></div>
-    </div>
-  </div>
-
-  <div class="build">
-    <div class="media"><img class="fit" src="media/sunguard.jpg" alt="SunGuard.AI logo" loading="lazy"></div>
-    <div>
-      <div class="meta"><span class="chip a">AI</span><span class="tag">2025 · Congressional App Challenge winner, FL-23</span></div>
-      <h3>SunGuard</h3>
-      <p>An app that checks photos of irritated skin against skin-cancer markers in seconds. Named district winner by Rep. Jared Moskowitz in December 2025.</p>
-      <div class="links"><a href="https://www.congressionalappchallenge.us/25-FL23/" target="_blank" rel="noopener">Challenge page ↗</a><a href="https://aniksahai.com/projects/sunguard" target="_blank" rel="noopener">Write-up ↗</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="group" id="lab">
-  <div class="tag">04 / science tools</div>
-  <h2>Lab &amp; science tools</h2>
-  <p>Software I wrote so scientists don't have to count by hand.</p>
-  <div class="cards">
-    <div class="card">
-      <video src="media/flybench.mp4" poster="media/flybench.jpg" muted loop playsinline autoplay preload="metadata"></video>
-      <h3>FlyBench</h3>
-      <p>Turns fruit-fly videos into counts and stats for six behavior assays (larval foraging, sleep, CAFE feeding, climbing, flight, cold shock), all in the browser so lab data stays local. Built for PCB 4054C at FAU.</p>
-      <div class="links"><a href="https://aniks22.github.io/larvatrack/" target="_blank" rel="noopener">Try it ↗</a><a href="https://github.com/AnikS22/larvatrack" target="_blank" rel="noopener">Code ↗</a></div>
-    </div>
-    <div class="card">
-      <img class="fit" src="media/midasmap.png" alt="MidasMap detecting gold particles on an electron-microscope image" loading="lazy">
-      <h3>MidasMap</h3>
-      <p>Finds immunogold particles in electron-microscope images of synapses: 0.943 F1. CenterNet on a CEM500K ResNet-50 with BiFPN, shipped with weights, an app, a CLI and Docker.</p>
-      <div class="links"><a href="https://huggingface.co/spaces/AnikS22/MidasMap" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/AnikS22/MidasMap" target="_blank" rel="noopener">Code ↗</a></div>
-    </div>
-    <div class="card">
-      <img class="fit" src="media/eeg.png" alt="Raw EEG and motion signals for one subject" loading="lazy">
-      <h3>Feeling the Frequency</h3>
-      <p>Per-subject ML on a one-electrode EEG headset plus smartwatch motion: 85.5% mean accuracy classifying four activities across 31 people, where chance is 25%.</p>
-      <div class="links"><a href="https://github.com/AnikS22/EEG-Signal-CoLabs" target="_blank" rel="noopener">Code ↗</a><a href="https://aniksahai.com/projects/feeling-the-frequency" target="_blank" rel="noopener">Write-up ↗</a></div>
-    </div>
-    <div class="card">
-      <h3>Live sites</h3>
-      <p>Websites I designed and built.</p>
-      <ul>
-        <li><a href="https://ethicslabs.ai" target="_blank" rel="noopener">ethicslabs.ai</a>: free AI curriculum and INKY</li>
-        <li><a href="https://authai.health" target="_blank" rel="noopener">authai.health</a>: AuthAI's product site</li>
-        <li><a href="https://flood-nav-nine.vercel.app" target="_blank" rel="noopener">FloodNav</a>: live flooded-street map (paused)</li>
-        <li><a href="https://aniksahai.com" target="_blank" rel="noopener">aniksahai.com</a>: my main site</li>
+      <ul class="card">
+        <li><span class="chip" style="--c:var(--venture)">Venture</span> <b>Diamond Challenge</b>, 1st NY regional (Mar 2026), international finalist (Apr 2026)</li>
+        <li><span class="chip" style="--c:var(--venture)">Venture</span> <b>DECA</b> state 1st, Independent Business Plan; ICDC competitor (2026)</li>
+        <li><span class="chip" style="--c:var(--venture)">Venture</span> <b>FAU Business Pitch Competition</b>, runner-up (Apr 2026)</li>
+        <li><span class="chip">Speech</span> <b>Congressional Debate</b>: NSDA Nationals, 5 TOC bids, Harvard quarterfinalist, Florida Blue Key finalist</li>
+        <li><span class="chip">Service</span> <b>Eagle Scout</b>, Troop 323 (Jul 2026)</li>
       </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="group" id="experience">
-  <div class="tag">05 / experience</div>
-  <h2>Experience</h2>
-  <table>
-    <tr><td>May 2026 –</td><td><b>AI Research Assistant, CA-AI, Florida Atlantic University</b><span>Robotics, VLA systems and embodied AI with Dr. Minghan Wei. Built GAIN.</span></td></tr>
-    <tr><td>Feb 2025 –</td><td><b>AI Research Lead &amp; MPCR Fellow, MPCR Labs</b><span>AI safety and embodied intelligence with Dr. William Hahn. FLARE, the self-driving golf cart, mentoring student researchers.</span></td></tr>
-    <tr><td>Oct 2025 –</td><td><b>Founder &amp; CEO, AuthAI</b><span>Prior-auth assistant for orthopedic practices. FAU Tech Runway.</span></td></tr>
-    <tr><td>Nov 2025 –</td><td><b>Co-founder, The Ethics Lab</b><span>Student-led 501(c)(3). Built INKY and a free ten-lesson AI literacy curriculum, 800+ students.</span></td></tr>
-    <tr><td>Jun–Aug 2026</td><td><b>Research Fellow, Non-Trivial</b><span>AI safety in health care: a 228-prompt dataset testing whether models abandon correct evidence under user pressure.</span></td></tr>
-    <tr><td>Aug 2025 – Jan 2026</td><td><b>AI Engineer, LVNG.AI</b><span>ML pipelines in Python, PyTorch, TensorFlow and scikit-learn: forecasting, NLP chatbots, automated QC.</span></td></tr>
-    <tr><td>Apr–Sep 2025</td><td><b>Digital Health Investment Research Intern, Canvas Prime</b><span>Formerly Canvas Ventures.</span></td></tr>
-    <tr><td>Jun–Aug 2024</td><td><b>Clinical Operations Intern, Spine &amp; Orthopedic Center</b><span>Patient coordination and physician research support.</span></td></tr>
-  </table>
-</section>
-
-<section class="group" id="awards">
-  <div class="tag">06 / awards</div>
-  <h2>Awards</h2>
-  <div class="twocol">
-    <ul class="list">
-      <li><b>IBM Quantum Hackathon</b>, 3rd place (Oct 2026)</li>
-      <li><b>FAU CMBB Biotech Hackathon</b>, 2nd prize + Unicorn Award, Health Lens AI (Feb 2026)</li>
-      <li><b>Congressional App Challenge</b> winner, FL-23, SunGuard (Dec 2025)</li>
-      <li><b>Diamond Challenge</b>, 1st, New York regional (Mar 2026); international finalist (Apr 2026)</li>
-      <li><b>DECA</b> state 1st, Independent Business Plan; ICDC competitor (2026)</li>
-      <li><b>FAU Business Pitch Competition</b>, runner-up (Apr 2026)</li>
-    </ul>
-    <ul class="list">
-      <li><b>Palm Beach Regional Science &amp; Engineering Fair</b>, Best in Show, Junior (2023)</li>
-      <li><b>Florida middle school science fair</b>, 1st in state, Eye Don't Lie (2024, covered by AP)</li>
-      <li><b>Congressional Debate</b>: NSDA Nationals (Jun 2026), 5 TOC bids, Harvard quarterfinalist, Florida Blue Key finalist</li>
-      <li><b>Eagle Scout</b>, Troop 323 (Jul 2026)</li>
-      <li>Philanthropy Tank semifinalist · Hats Off Nonprofit Awards nominee (The Ethics Lab)</li>
-    </ul>
-  </div>
-</section>
-
-<section class="group" id="contact">
-  <div class="tag">07 / beyond the bench</div>
-  <h2>Also: AI policy, from someone who builds it</h2>
-  <p>I advocate for sensible AI rules in schools and for AI that is honest about what it is. I spoke at the Palm Beach County School Board on AI in schools (Nov 2026) and drafted a model AI policy for Florida districts. That side of my work lives on <a href="https://aniksahai.com/speaking" target="_blank" rel="noopener">aniksahai.com</a>.</p>
-  <div class="btns">
-    <a class="btn primary" href="mailto:aksahai07@gmail.com">Email me</a>
-    <a class="btn" href="https://github.com/AnikS22" target="_blank" rel="noopener">GitHub ↗</a>
-    <a class="btn" href="https://www.linkedin.com/in/aniksahai" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="btn" href="https://huggingface.co/AnikS22" target="_blank" rel="noopener">Hugging Face ↗</a>
-  </div>
-</section>
+  <section class="contact rv" id="contact">
+    <span class="hand" style="font-size:30px;color:var(--sky)">say hi!</span>
+    <h2 class="big">Let's build something</h2>
+    <p>I also advocate for sensible AI rules in schools, from the side of someone who builds the stuff. I spoke at the Palm Beach County School Board on AI in schools (Nov 2026). That side lives on <a href="https://aniksahai.com/speaking" target="_blank" rel="noopener">aniksahai.com</a>.</p>
+    <div class="links">
+      <a href="mailto:aksahai07@gmail.com">Email</a>
+      <a href="https://github.com/AnikS22" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/aniksahai" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://huggingface.co/AnikS22" target="_blank" rel="noopener">Hugging Face ↗</a>
+      <a href="https://aniksahai.com" target="_blank" rel="noopener">aniksahai.com ↗</a>
+      <a href="resume.pdf">Resume (PDF)</a>
+    </div>
+  </section>
 </main>
+<footer><div class="wrap"><span>© Anik Sahai · maker portfolio</span><span>Boca Raton, FL · <a href="https://x.com/n1kdev">@n1kdev</a></span></div></footer>
 
-<footer><div class="wrap"><span>Anik Sahai · maker portfolio</span><a href="https://aniksahai.com">aniksahai.com</a><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a><a href="https://x.com/n1kdev">X @n1kdev</a></div></footer>
-<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});</script>
+<script>
+// ---- one list of projects drives the workbench AND the case files ----
+const AS='https://aniksahai.com', GH='https://github.com/AnikS22/';
+const G={robots:{n:'robots!',s:'built & tested on real machines',c:'--robotics'},research:{n:'research',s:'quantum, physics, people, flies',c:'--quantum'},products:{n:'products',s:'software for real users',c:'--venture'},lab:{n:'lab tools',s:'so scientists stop counting by hand',c:'--neuro'}};
+const P=[
+ {id:'gain',g:'robots',chip:'Robotics',t:'GAIN: a robot that opens its own doors and rides the elevator',when:'Jun 2026 – now · first author · submitted to IEEE ICRA 2027',
+  v:'media/gain-real.mp4',img:'media/gain-real.jpg',yt:'X6qEZlikzX4',
+  s:'Training-free navigation with Dr. Minghan Wei at FAU\'s SIMA Lab ("Unlocking the Path"). When a door, an elevator or a floor change blocks the route, the robot works out what must change, checks it can do it, presses the button, verifies it worked and keeps going.',
+  b:['Brought up the real platform: Ranger Mini 3 base, xArm6 arm, RealSense D435, Ouster OS0-128 lidar.','Isaac Sim: 90.8% door and 86.7% elevator success vs 41.7% for a plain VLM; 85% on long missions.'],
+  k:'ROS 2 Jazzy · Nav2 · Isaac Sim · VLMs · open-vocab detection · fail-closed safety mux',
+  l:[['YouTube','https://youtu.be/X6qEZlikzX4'],['Code',GH+'utp_robot'],['Replay a real run',AS+'/projects/gain-replay'],['Write-up',AS+'/projects/gain']]},
+ {id:'cart',g:'robots',chip:'Robotics',t:'Self-driving golf cart',when:'Apr 2026 – now · MPCR Labs, with Dr. William Hahn',img:'media/golf-cart.jpg',
+  s:'Rebuilding a street-legal 2018 GEM e4 into a low-speed autonomous research vehicle for FAU\'s Boca campus, from the control stack up.',
+  b:['Wired and interfaced steering, throttle and braking for drive-by-wire, first driven from a game controller.','Mapping the control architecture into ROS 2; onboard cameras as the base for vision-based driving.','Gazebo digital twin of the campus breezeway. It has not driven itself yet.'],
+  k:'Teensy firmware · ROS 2 · Jetson · Gazebo',l:[['Code',GH+'golf-cart-code'],['Write-up',AS+'/projects/golf-cart']]},
+ {id:'flare',g:'robots',chip:'Robotics · AI safety',t:'FLARE: a robot arm that predicts its own failures',when:'Feb 2025 – Jul 2026 · first author',img:'media/flare.jpg',
+  s:'A small MLP probe reads a frozen robot policy\'s hidden state and flags a coming failure in under a millisecond, fast enough for the control loop.',
+  b:['LIBERO sim, 10,000 episodes: AUC 0.832 on OpenVLA-7B, 0.889 on ACT. One query per step matched 16-sample search at 6.1× lower latency.','Real SO-101 arm on SmolVLA: AUC 0.73 from 50 episodes, where a non-learned OOD baseline fell to chance (0.54).'],
+  k:'PyTorch · OpenVLA · ACT · SmolVLA · LeRobot SO-101',l:[['Code',GH+'flare-vla'],['Demo page','https://aniks22.github.io/flare-vla'],['Paper',AS+'/paper/flare']]},
+ {id:'eye',g:'robots',chip:'AI · hardware',t:'Eye Don\'t Lie',when:'2024 · 1st in state, FL middle school science fair · covered by AP',img:'media/eye.jpg',
+  s:'Real-time diabetic retinopathy screening on an iPhone camera feed, with a robotic arm holding the phone at a fixed distance. Built in 8th grade.',
+  b:['MobileNetV2 on 500+ smartphone fundus images, on-device with Core ML on every frame.','60% validation accuracy (18 of 30): a proof of concept for a low-cost screener.'],
+  l:[['Code',GH+'DR_Project'],['Write-up',AS+'/projects/eye-dont-lie']]},
+ {id:'nose',g:'robots',chip:'AI · hardware',t:'The Nose Knows',when:'2023',img:'media/nose.jpg',
+  s:'A low-cost electronic nose that tells coffee from air: a Wio Terminal and a four-channel gas sensor in a 3D-printed nose, a first step toward smelling cancer-linked VOCs.',
+  b:['Four gas channels (NO2, CO, ethanol, VOCs), 120,000+ data points per class.'],l:[['Code',GH+'nose-knows'],['Write-up',AS+'/projects/nose-knows']]},
+ {id:'aperion',g:'research',chip:'Quantum',t:'Aperion: quantum wave simulation for brain ultrasound',when:'Oct 2026 · 3rd place, IBM Quantum hackathon (Qiskit Fall Fest)',v:'media/aperion.mp4',fit:1,yt:'VAjVTusDkTc',
+  s:'Ultrasound brain reconstruction is stuck on wave simulations that take hours on clusters. Our team built a hybrid quantum-classical framework for that step.',
+  b:['Extended 1D quantum wave simulation to 2D and 3D with varying tissue; ran circuits on real IBM Heron hardware.','Gate twirling cut mean pressure error 78%; single circuits ran 110× faster than a one-core classical solver on a small benchmark.','No end-to-end quantum advantage on today\'s hardware yet, and we say so.'],
+  l:[['YouTube','https://youtu.be/VAjVTusDkTc'],['Code',GH+'IBM_Qiskit_Fallfest']]},
+ {id:'physment',g:'research',chip:'AI',t:'PhysMent',when:'Nov 2025 – Jun 2026 · ICML 2026 AI for Math workshop · co-author',img:'media/physment.jpg',fit:1,
+  s:'A benchmark of 105 MuJoCo environments where language models must design and run experiments in a live physics simulator, not just recite physics.',
+  b:['Seven frontier models struggle on quantitative, multi-concept problems: early answers, wasteful experiments, ignoring simulator feedback.'],l:[['Paper',AS+'/paper/physment']]},
+ {id:'talking',g:'research',chip:'Human–AI',t:'Who Do You Think You\'re Talking To?',when:'Jun – Sep 2026 · second author · under review',ph:'η² = .39',
+  s:'IRB-approved study with Vito Borio: 60 college students, three chats with the same LLM over two weeks. Half were told it was a student, half that it was an AI.',
+  b:['Told it was human, people rated the same chatbot warmer, more immediate and more equal (η² = .39), from the first chat on.'],
+  l:[['Write-up',AS+'/projects/who-do-you-think']]},
+ {id:'flies',g:'research',chip:'Biology',t:'TDP-43 flies, oxidative stress & curcumin',when:'Nov – Dec 2026',img:'media/fly.jpg',fit:1,
+  s:'Do ALS-linked TDP-43 M337V fruit flies die faster under oxidative stress, and does dietary curcumin protect them?',
+  b:['3% peroxide killed nearly all flies in both groups by 72 h, so vulnerability couldn\'t be told apart; curcumin showed no clear benefit.','Even without peroxide, mutant flies climbed worse than wild-type.'],
+  l:[['Follow-up: BMAA × TDP-43',AS+'/projects/bmaa-flies']]},
+ {id:'healthlens',g:'research',chip:'Biotech',t:'Health Lens AI',when:'Feb 2026 · 2nd place + Unicorn Award',img:'media/healthlens.jpg',
+  s:'Team build at FAU\'s CMBB Biotech Bridge Hackathon, College of Science.',l:[]},
+ {id:'inky',g:'products',chip:'The Ethics Lab',t:'INKY: an AI tutor that won\'t hand over the answer',when:'Private beta · sole human author of the code',img:'media/inky.jpg',
+  s:'An AI study tutor for high schoolers that makes them do the thinking.',
+  b:['A second model pass checks every draft for answer leaks and unsafe content and catches multi-turn jailbreaks.','Bayesian knowledge tracing, SM-2 spaced repetition, teacher safeguarding alerts.','774 commits, ~130,000 lines of TypeScript/TSX/SQL, ~46 serverless functions.'],
+  l:[['Try the demo','https://ethicslabs.ai/inky'],['How it\'s built',AS+'/inky']]},
+ {id:'authai',g:'products',chip:'Venture',t:'AuthAI: spellcheck for prior authorization',when:'Oct 2025 – now · founder & CEO',img:'media/authai.jpg',
+  s:'A Chrome extension that checks a clinician\'s note against the insurer\'s published prior-auth criteria as they write, and underlines what\'s missing.',
+  b:['A four-rung verification ladder cut false "criterion met" verdicts from up to 9.7% to 0% on six of seven models (synthetic notes).','Diamond Challenge NY 1st + international finalist · DECA state 1st · FAU pitch runner-up.'],
+  l:[['authai.health','https://authai.health'],['Write-up',AS+'/projects/authai']]},
+ {id:'sunguard',g:'products',chip:'AI',t:'SunGuard',when:'2025 · Congressional App Challenge winner, FL-23',img:'media/sunguard.jpg',fit:1,
+  s:'An app that checks photos of irritated skin against skin-cancer markers in seconds. Named district winner by Rep. Jared Moskowitz.',
+  l:[['Challenge page','https://www.congressionalappchallenge.us/25-FL23/'],['Write-up',AS+'/projects/sunguard']]},
+ {id:'flybench',g:'lab',chip:'Biology tools',t:'FlyBench',when:'Built for PCB 4054C at FAU',v:'media/flybench.mp4',img:'media/flybench.jpg',
+  s:'Turns fruit-fly videos into counts and stats for six behavior assays (larval foraging, sleep, CAFE feeding, climbing, flight, cold shock), all in the browser so lab data stays local.',
+  l:[['Try it','https://aniks22.github.io/larvatrack/'],['Code',GH+'larvatrack']]},
+ {id:'midas',g:'lab',chip:'Computer vision',t:'MidasMap',when:'Feb – Apr 2026',img:'media/midasmap.png',fit:1,
+  s:'Finds immunogold particles in electron-microscope images of synapses: 0.943 F1. CenterNet on a CEM500K ResNet-50 with BiFPN, shipped with weights, an app, a CLI and Docker.',
+  l:[['Live demo','https://huggingface.co/spaces/AnikS22/MidasMap'],['Code',GH+'MidasMap']]},
+ {id:'eeg',g:'lab',chip:'Neuro ML',t:'Feeling the Frequency',when:'Jun 2024 – Mar 2025',img:'media/eeg.png',fit:1,
+  s:'Per-subject ML on a one-electrode EEG headset plus smartwatch motion: 85.5% mean accuracy classifying four activities across 31 people, where chance is 25%.',
+  l:[['Code',GH+'EEG-Signal-CoLabs'],['Write-up',AS+'/projects/feeling-the-frequency']]},
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const media=(p,cls)=>p.ph?`<div class="ph ${cls}">${p.ph}<small>same chatbot, different label</small></div>`:p.v?`<video class="${cls}${p.fit?' fit':''}" src="${p.v}" ${p.img?`poster="${p.img}"`:''} muted loop playsinline preload="metadata"></video>`
+  :`<img class="${cls}${p.fit?' fit':''}" src="${p.img}" alt="${esc(p.t)}" loading="lazy">`;
+const links=p=>p.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
+
+// ---- hero ----
+const clock=document.getElementById('clock');
+const tick=()=>clock.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York'})+' · Boca Raton';
+tick();setInterval(tick,1000);
+const ruler=document.getElementById('ruler');
+for(let x=0;x<3000;x+=100)ruler.insertAdjacentHTML('beforeend',`<span style="left:${x+3}px">${x}</span>`);
+const name=document.getElementById('name');
+addEventListener('pointermove',e=>name.style.setProperty('--w',Math.round(320+330*e.clientX/innerWidth)));
+const words=['robots','AI systems','lab tools','things that work'];let wi=0;const wEl=document.getElementById('word');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{
+  const next=words[++wi%words.length];let s=wEl.textContent;
+  const del=setInterval(()=>{if(s.length){s=s.slice(0,-1);wEl.textContent=s}else{clearInterval(del);let i=0;const add=setInterval(()=>{wEl.textContent=next.slice(0,++i);if(i>=next.length)clearInterval(add)},55)}},35);
+},2600);
+document.querySelectorAll('[data-drag]').forEach(el=>{
+  el.addEventListener('pointerdown',e=>{
+    el.setPointerCapture(e.pointerId);const r=el.getBoundingClientRect(),h=el.offsetParent.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;
+    const mv=ev=>{el.style.left=(ev.clientX-h.left-ox)+'px';el.style.top=(ev.clientY-h.top-oy)+'px';el.style.right='auto';el.style.bottom='auto'};
+    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',()=>el.removeEventListener('pointermove',mv),{once:true});
+  });
+});
+document.getElementById('marq').innerHTML=Array(2).fill(['Robots','✱','VLA','✱','ROS 2','✱','Isaac Sim','✱','MuJoCo','✱','Qiskit','✱','PyTorch','✱','Drosophila','✱','Drive-by-wire','✱'].map(w=>`<span${w==='✱'?' style="color:var(--sel)"':''}>${w}</span>`).join('')).join('');
+
+// ---- workbench canvas ----
+const board=document.getElementById('board'),bench=document.getElementById('bench'),zv=document.getElementById('zv');
+const COLW=340,GAP=36;let view={x:0,y:0,s:1};
+const order=Object.keys(G);
+order.forEach(g=>board.insertAdjacentHTML('beforeend',`<div class="cluster" data-g="${g}">${G[g].n}<small>${G[g].s}</small></div>`));
+P.forEach(p=>board.insertAdjacentHTML('beforeend',`<div class="frame" id="f-${p.id}" data-g="${p.g}"><div class="fname">${p.id}.frame</div><div class="fbody">${media(p,'')}<div class="in"><span class="chip" style="--c:var(${G[p.g].c})">${p.chip}</span><h3>${esc(p.t)}</h3><p>${esc(p.s.length>150?p.s.slice(0,p.s.lastIndexOf(' ',145))+'…':p.s)}</p><div class="ln"><a href="#s-${p.id}">Case file ↓</a>${p.l.slice(0,2).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div></div></div></div>`));
+let tidy=false;
+function layout(){ // clusters left→right, two masonry columns each (tidy = one long row of columns)
+  let x=0,maxY=0;
+  order.forEach((g,gi)=>{
+    const cl=board.querySelector(`.cluster[data-g="${g}"]`),fs=[...board.querySelectorAll(`.frame[data-g="${g}"]`)];
+    const cols=tidy?fs.length:2,ys=Array(cols).fill(110);
+    cl.style.left=x+'px';cl.style.top=(tidy?0:gi%2?20:0)+'px';
+    fs.forEach((f,i)=>{const c=tidy?i:ys.indexOf(Math.min(...ys));f.style.left=(x+c*COLW+(tidy?0:(c?14:0)))+'px';f.style.top=(ys[c]+(tidy?0:(gi%2?40:0)))+'px';ys[c]+=f.offsetHeight+GAP});
+    x+=cols*COLW+120;maxY=Math.max(maxY,...ys)+40;
+  });
+  board.style.width=x+'px';board.style.height=maxY+'px';
+}
+const apply=()=>{board.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;zv.textContent=Math.round(view.s*100)+'%'};
+function fit(){const W=bench.clientWidth,H=bench.clientHeight,bw=board.offsetWidth,bh=board.offsetHeight;
+  view.s=Math.max(.2,Math.min(1,Math.min((W-40)/bw,(H-70)/bh)));if(innerWidth<760)view.s=Math.max(view.s,.55);
+  view.x=Math.max(20,(W-bw*view.s)/2);view.y=20;apply()}
+function zoom(f,cx=bench.clientWidth/2,cy=bench.clientHeight/2){const s=Math.max(.2,Math.min(2,view.s*f));view.x=cx-(cx-view.x)*s/view.s;view.y=cy-(cy-view.y)*s/view.s;view.s=s;apply()}
+document.getElementById('zi').onclick=()=>zoom(1.25);document.getElementById('zo').onclick=()=>zoom(.8);document.getElementById('fit').onclick=fit;
+document.getElementById('tidy').onclick=e=>{tidy=!tidy;e.target.textContent=tidy?'Scatter':'Tidy up';layout();fit()};
+bench.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const r=bench.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+// drag: on a frame's name moves the frame, anywhere else pans; two fingers pinch-zoom
+const ptrs=new Map();let drag=null,pinch=0;
+bench.addEventListener('pointerdown',e=>{
+  if(e.target.closest('a,button,output'))return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});bench.setPointerCapture(e.pointerId);
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);drag=null;return}
+  const f=e.target.closest('.frame');
+  if(f){f.parentNode.appendChild(f);f.classList.add('lift');drag={f,x:e.clientX,y:e.clientY,l:f.offsetLeft,t:f.offsetTop}}
+  else{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};bench.classList.add('dragging')}
+});
+bench.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=bench.getBoundingClientRect();zoom(d/pinch,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch=d;return}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(drag.f){drag.f.style.left=drag.l+dx/view.s+'px';drag.f.style.top=drag.t+dy/view.s+'px'}else{view.x=drag.vx+dx;view.y=drag.vy+dy;apply()}
+});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;if(drag&&drag.f)drag.f.classList.remove('lift');drag=null;bench.classList.remove('dragging')};
+bench.addEventListener('pointerup',up);bench.addEventListener('pointercancel',up);
+// play a frame's video only while hovered (keeps the canvas light)
+board.addEventListener('pointerover',e=>{const v=e.target.closest('.frame')?.querySelector('video');v&&v.play().catch(()=>{})});
+board.addEventListener('pointerout',e=>{const v=e.target.closest('.frame')?.querySelector('video');v&&!e.relatedTarget?.closest?.('.frame')&&v.pause()});
+
+// ---- case files ----
+const pstage=document.getElementById('pstage'),steps=document.getElementById('steps');let lastG='';
+P.forEach((p,i)=>{
+  pstage.insertAdjacentHTML('beforeend',media(p,i?'':'on').replace(/^<(\w+)/,`<$1 data-i="${i}"`));
+  steps.insertAdjacentHTML('beforeend',`<article class="step${i?'':' on'}" id="s-${p.id}" data-i="${i}">${p.g!==lastG?`<span class="grp">${G[p.g].n}</span>`:''}
+    <div class="when"><span class="chip" style="--c:var(${G[p.g].c})">${p.chip}</span>${esc(p.when)}</div><h3>${esc(p.t)}</h3>${media(p,'m')}<p>${esc(p.s)}</p>
+    ${p.b?`<ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${p.k?`<div class="stack">${p.k}</div>`:''}
+    ${p.yt?`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.yt}" title="${esc(p.t)} video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:''}
+    <div class="links">${links(p)}<a href="#workbench">↑ Workbench</a></div></article>`);
+  lastG=p.g;
+});
+pstage.insertAdjacentHTML('beforeend','<span class="cap" id="cap"></span>');
+const cap=document.getElementById('cap');cap.textContent=P[0].id+'.frame';
+const pm=[...pstage.querySelectorAll('[data-i]')];
+const so=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const i=+en.target.dataset.i;
+  steps.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s===en.target));
+  pm.forEach(m=>{const on=+m.dataset.i===i;m.classList.toggle('on',on);if(m.tagName==='VIDEO')on?m.play().catch(()=>{}):m.pause()});cap.textContent=P[i].id+'.frame'}),{rootMargin:'-45% 0px -50% 0px'});
+steps.querySelectorAll('.step').forEach(s=>so.observe(s));
+
+// ---- reveal on scroll ----
+const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+// layout needs frame heights, so wait for images
+// open readable on the robots cluster; Fit shows everything
+const start=()=>{layout();view={x:24,y:8,s:innerWidth<760?.55:.72};apply()};
+addEventListener('load',start);start();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+</script>
 </body>
 </html>
