@@ -35,7 +35,7 @@ edit(H, [('AI Policy Advocate & Researcher', 'Robotics & AI Maker'), ('I work on
 
 # 2b. home below the hero = maker-home.js (builds, links, video) instead of the CV + press strip
 edit(F, [('<script src="/anik-folio/press-strip.js?v=2"></script>', '', 1),
-         ('<script src="/anik-folio/home-cv.js?v=28"></script>', '<script src="/maker-home.js?v=5"></script>', 1),
+         ('<script src="/anik-folio/home-cv.js?v=29"></script>', '<script src="/maker-home.js?v=6"></script>', 1),
          ('</head>', '<style>[data-framer-name="Header + Line"]{display:none!important}</style></head>', 1)])  # no menu
 
 # 2c. link previews read as a maker/researcher, with the lab photo (media/og-lab.jpg)

@@ -25,8 +25,6 @@
   ];
   // The Ethics Lab: YouTube @ethics-lab + ethicslabs.ai/sitemap.xml (Dec 2026)
   var EL = "https://ethicslabs.ai/", YT = "https://youtu.be/";
-  var LESSONS = [["aWYK1EiUB8A", "What is AI?"], ["UstJOtL7d2k", "How AI works"], ["i3jCLssLobw", "Deepfakes"], ["lqDvDA9jsQM", "Sycophancy"], ["rbtmdzUxWDE", "Plagiarism & copyright"], ["095A68MeDLc", "Art & creativity"], ["HbzqFABp4v8", "Data privacy"], ["dCYovdaR9lg", "Cheating"], ["nyYeHqyXr-4", "Practical tools"], ["tUh9qwCGRLg", "Looking ahead"]];
-  var TUTS = [["bvIiu6JxrJg", "Student: get started"], ["PmTgJ6CBEic", "Student: learn at your own pace"], ["PinqtHPKKvE", "Student: join a live session"], ["QaPjX2J8RbI", "Teacher: set up classes"], ["dCOz079N2yI", "Teacher: teach a live session"], ["VdOGWANgIyI", "Teacher: INKY in your classroom"], ["PlplC_8C8Dw", "Teacher: free resources"], ["3HqwIrgPNZ0", "Admin: run your school"], ["gCkz9o0jtPM", "Explainer: OpenAI's agent hacked a government"]];
   var ELPAGES = [["INKY", "inky"], ["For schools", "for-schools"], ["AI policy toolkit", "ai-policy"], ["Teacher resources", "teacher-resources"], ["Social Innovation Challenge", "challenge"], ["Chapters", "chapters"], ["Calendar", "calendar"], ["Partners", "partners"], ["Board", "board"], ["Our team", "our-team"], ["Join the team", "join-the-team"], ["Transparency", "transparency"], ["Subscribe", "subscribe"],
     ["Blog: humanoid robots & low-wage work", "blog/humanoid-robots-low-wage-workers"], ["Blog: NY's AI chatbot toy ban", "blog/new-york-ai-chatbot-toy-ban-explained"], ["Blog: who gets to say no to AI data centers", "blog/who-gets-to-say-no-to-ai-data-centers"]];
   var TOPICS = [["What is AI", "what-is-ai"], ["How AI works", "how-ai-works"], ["Deepfakes", "deepfakes"], ["Sycophancy", "ai-sycophancy"], ["Plagiarism & copyright", "plagiarism-and-copyright"], ["Art & creativity", "ai-art-and-creativity"], ["Data privacy", "data-privacy"], ["Cheating", "cheating-and-ai"], ["Practical tools", "practical-tools-and-uses"], ["Looking ahead", "looking-ahead"], ["AI glossary", "ai-glossary"]];
@@ -40,7 +38,7 @@
   var ext = function (u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""; };
   var links = function (ls) { return ls.map(function (l) { return '<a href="' + l[1] + '"' + ext(l[1]) + ">" + l[0] + (ext(l[1]) ? " ↗" : " →") + "</a>"; }).join(""); };
   var pills = function (base, ls) { return ls.map(function (l) { return '<a href="' + base + l[1] + '" target="_blank" rel="noopener">' + l[0] + "</a>"; }).join(""); };
-  var thumbs = function (ls) { return ls.map(function (l, n) { return '<a class="th" href="' + YT + l[0] + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + l[0] + '/mqdefault.jpg" alt="" loading="lazy"><span><b>' + (n + 1) + "</b> " + l[1] + "</span></a>"; }).join(""); };
+  var photos = function (ls) { return '<div class="ph">' + ls.map(function (l) { return '<img src="/media/' + l[0] + '" alt="' + l[1] + '" loading="lazy">'; }).join("") + "</div>"; };
   function media(m, alt) {
     var src = m.split("#")[0], kind = m.split("#")[1];
     if (kind === "pair") { var two = src.split("|"); return '<div class="pair"><img src="' + two[0] + '" alt="' + alt + '" loading="lazy"><video src="' + two[1] + '" poster="' + two[1].replace(".mp4", ".jpg") + '" muted loop playsinline autoplay preload="metadata" aria-label="Steering wheel turning under computer control"></video></div>'; }
@@ -81,11 +79,14 @@
     '#mk .two ul{margin:0 0 4px;padding-left:18px}#mk .two li{font-size:15px;line-height:1.5;color:#2c2f31;margin:4px 0}' +
     '#mk .two .pic{width:100%;aspect-ratio:16/10;object-fit:cover!important;border:1.5px solid #111212;box-shadow:4px 4px 0 #111212;display:block}' +
     '#mk .sub{margin:36px 0 12px;font:500 13px "DM Mono",monospace;text-transform:uppercase;letter-spacing:-.02em;color:#5b5e60}' +
-    '#mk .ths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}' +
-    '#mk .th{display:block;text-decoration:none;color:#111212;border:1.5px solid #111212;background:#fff}#mk .th:hover{box-shadow:4px 4px 0 #111212;transform:translate(-2px,-2px)}' +
-    '#mk .th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1.5px solid #111212}#mk .th span{display:block;padding:7px 9px;font-size:13px;line-height:1.3}#mk .th b{font-family:"DM Mono",monospace;color:rgb(224,30,90)}' +
+    '#mk .hd{display:flex;align-items:flex-end;gap:18px}#mk .hd .logo{height:clamp(48px,6vw,84px);width:auto}#mk h2 .wm{display:block;height:clamp(52px,7vw,96px);width:auto}' +
+    '#mk .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border:1.5px solid #111212;background:#fff;box-shadow:4px 4px 0 #111212}' +
+    '#mk .stats div{padding:16px 18px;border-left:1.5px solid #111212;font:500 12px "DM Mono",monospace;text-transform:uppercase;color:#5b5e60}#mk .stats div:first-child{border-left:0}' +
+    '#mk .stats b{display:block;font-family:"Flux Variable",sans-serif;font-weight:1000;font-size:clamp(34px,4.5vw,56px);line-height:1;color:#111212;margin-bottom:6px}' +
+    '#mk .ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:14px;margin-top:28px}' +
+    '#mk .ph img{width:100%;aspect-ratio:4/3;object-fit:cover!important;border:1.5px solid #111212;box-shadow:4px 4px 0 #111212;display:block}' +
     '#mk .pills{display:flex;flex-wrap:wrap;gap:8px}#mk .pills a{font:500 12px "DM Mono",monospace;text-transform:uppercase;color:#111212;text-decoration:none;border:1.5px solid #111212;padding:7px 11px;background:#fff}#mk .pills a:hover{background:#111212;color:#fff}' +
-    '@media(max-width:860px){#mk .two{grid-template-columns:1fr}#mk .ths{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
+    '@media(max-width:860px){#mk .two{grid-template-columns:1fr}#mk .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#mk .ph{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
     'section[data-framer-name="About"],footer[data-framer-name="CTA"],[data-framer-name="Header + Line"]{display:none!important}';
 
   function build() {
@@ -100,7 +101,8 @@
       '<div class="grid">' + B.map(function (b) {
         return '<div class="card' + (/#pair$/.test(b[3]) ? ' wide' : '') + '">' + media(b[3], b[0]) + '<div class="cb"><span class="tag" style="--c:' + C[b[2]] + '"><i></i>' + b[1] + "</span><h3>" + b[0] + "</h3><p>" + b[4] + '</p><div class="ln">' + links(b[5]) + "</div></div></div>";
       }).join("") + "</div>" +
-      '<div class="org"><div class="lab"><span>The Ethics Lab + INKY</span><span>co-founder · 800+ students</span></div><h2>The Ethics Lab</h2>' +
+      '<div class="org"><div class="lab"><span>The Ethics Lab + INKY</span><span>co-founder · 501(c)(3)</span></div><div class="hd"><img class="logo" src="/media/el-logo.png" alt=""><h2>The Ethics Lab</h2></div>' +
+      '<div class="stats"><div><b>2,000+</b>students reached</div><div><b>20</b>schools</div><div><b>12</b>student chapters</div><div><b>10</b>filmed lessons</div></div>' +
       '<div class="two"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/9J8mLigPnro" title="The Ethics Lab: Creating Free AI Curriculum" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div>' +
       "<p>A student-led 501(c)(3) I co-founded with Michael Gomez to make AI education free and classroom-ready. We built a ten-lesson AI literacy curriculum, filmed every lesson, and teach it at local schools.</p>" +
       "<p><b>INKY</b> is the AI tutor I built for it, and I'm the only human author of its code:</p><ul>" +
@@ -108,17 +110,17 @@
       "<li>Bayesian knowledge tracing, spaced repetition and teacher safeguarding alerts.</li>" +
       "<li>774 commits, ~130,000 lines of TypeScript and SQL.</li></ul>" +
       '<div class="ln">' + links([["Try INKY", EL + "inky"], ["How INKY is built", "/inky"], ["ethicslabs.ai", EL], ["YouTube", "https://www.youtube.com/@ethics-lab"]]) + "</div></div></div>" +
-      '<div class="sub">The ten filmed lessons</div><div class="ths">' + thumbs(LESSONS) + "</div>" +
-      '<div class="sub">Platform tutorials &amp; explainers</div><div class="pills">' + pills(YT, TUTS.map(function (t) { return [t[1], t[0]]; })) + "</div>" +
+      photos([["el-class.jpg", "Anik teaching an Ethics Lab lesson to a middle-school class"], ["el-robot-crowd.jpg", "A whole grade of kids around Anik's robot dog demo"], ["el-discussion.jpg", "Students in an Ethics Lab discussion, a hand up"], ["el-robot-dog.jpg", "Anik with the robot dog in a school hallway"]]) +
       '<div class="sub">Teacher resources, one page per lesson</div><div class="pills">' + pills(EL + "teacher-resources/", TOPICS) + "</div>" +
       '<div class="sub">Everything else on ethicslabs.ai</div><div class="pills">' + pills(EL, ELPAGES) + "</div></div>" +
-      '<div class="org"><div class="lab"><span>AuthAI</span><span>founder &amp; CEO · since Oct 2025</span></div><h2>AuthAI</h2>' +
-      '<div class="two"><img class="pic" src="' + P + 'diamond.jpg" alt="Anik and judges with the Diamond Challenge check for AuthAI" loading="lazy"><div>' +
+      '<div class="org"><div class="lab"><span>AuthAI</span><span>founder &amp; CEO · since Oct 2025</span></div><h2><img class="wm" src="/media/authai-logo.png" alt="AuthAI"></h2>' +
+      '<div class="two"><img class="pic" src="/media/authai-clinic-1.jpg" alt="Anik walking a clinician through AuthAI on a tablet" loading="lazy"><div>' +
       "<p>Spellcheck for prior authorization. A Chrome extension reads the note a clinician is writing, checks it against that insurer's published criteria for the exact procedure, and underlines what's missing.</p><ul>" +
       "<li>A four-rung verification ladder cut false \u201ccriterion met\u201d verdicts from up to 9.7% to 0% on six of seven models (synthetic notes).</li>" +
       "<li>1st, Diamond Challenge New York regional, and international finalist.</li>" +
       "<li>DECA state 1st (Independent Business Plan), ICDC competitor; runner-up, FAU Business Pitch Competition.</li></ul>" +
       '<div class="ln">' + links([["authai.health", AU], ["Write-up", "/projects/authai"]]) + "</div></div></div>" +
+      photos([["authai-clinic-2.jpg", "Anik and clinic staff testing AuthAI at a workstation"], ["../framerusercontent.com/images/projects/diamond.jpg", "Anik and judges with the Diamond Challenge check for AuthAI"]]) +
       '<div class="sub">On authai.health</div><div class="pills">' + pills(AU, AUPAGES) + "</div>" +
       '<div class="sub">AuthAI blog</div><div class="pills">' + pills(AU + "blog/", AUBLOG) + "</div></div>" +
       '<div class="small"><div class="lab"><span>Also</span><span>research &amp; hackathons</span></div><ul>' + S.map(function (s) {

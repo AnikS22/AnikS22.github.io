@@ -30,7 +30,7 @@
 
   var PROOF = [
     { value: "School Board", label: "public comment on AI in Palm Beach County schools" },
-    { value: "800+ students", label: "taught free AI literacy through The Ethics Lab" },
+    { value: "2,000+ students", label: "taught free AI literacy through The Ethics Lab" },
     { value: "Model AI policy", label: "drafted for Florida school districts" },
     { value: "NSDA Nationals", label: "Congressional Debate competitor" }
   ];
@@ -56,7 +56,7 @@
       stats: [
         ["Nov 2026", "public comment, Palm Beach County School Board"],
         ["Model policy", "drafted for Florida school districts"],
-        ["800+", "students taught free AI literacy"]
+        ["2,000+", "students taught free AI literacy"]
       ],
       moreLabel: "the talks",
       notes: [
