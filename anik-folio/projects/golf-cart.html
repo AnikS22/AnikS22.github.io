@@ -88,7 +88,17 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
 .hands{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:22px;align-items:center}
 .hands .vid{transform:rotate(-1.5deg);max-width:300px}
 .gc-foot{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,64px);margin-top:96px;align-items:start}
-.gc-details{position:static;margin-top:96px;max-width:560px}
+.skip-tour{position:fixed;left:20px;bottom:20px;z-index:50;font:13px "Mono",monospace;text-decoration:none;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:10px 16px;box-shadow:3px 3px 0 var(--ink);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.skip-tour.show{opacity:1;pointer-events:auto;transform:none}
+.skip-tour:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+.pill{display:inline-block;font:11px "Mono",monospace;border:1px solid var(--ink);padding:2px 7px;margin-right:6px;white-space:nowrap}
+.pill.ok{background:var(--neuro)}.pill.mid{background:var(--ai)}.pill.sim{background:var(--robotics)}.pill.no{background:var(--grey)}
+.goals{padding-left:22px;display:grid;gap:12px;margin-top:16px;max-width:46em}.goals li{font-size:16.5px;line-height:1.55}
+.cr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.cr>div{background:#fff;border:1.5px solid var(--ink);padding:18px;box-shadow:5px 5px 0 var(--ink)}
+.cr b{display:block;font-family:"Display",sans-serif;font-weight:900;font-size:26px;line-height:1;margin-bottom:10px}
+.cr ul{padding-left:18px;display:grid;gap:6px}.cr li{font-size:15.5px;line-height:1.5}
+@media(max-width:700px){.cr{grid-template-columns:1fr}}
 
 @media(max-width:900px){
   .gc-hero{grid-template-columns:1fr}.gc-photo{transform:none}
@@ -106,12 +116,13 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
 <body>
 <div class="wrap">
   <a class="back" href="/projects">← All projects</a>
+  <a class="skip-tour" id="skip" href="#after-story">Skip the 3D tour ↓</a>
 
   <div class="gc-hero">
     <div>
-      <div class="meta"><span class="field" style="--c:var(--robotics)"><i></i>Robotics</span><span class="st st-active">Active</span><span>2019, revived 2026</span></div>
+      <div class="meta"><span class="field" style="--c:var(--robotics)"><i></i>Robotics</span><span class="st st-active">Active</span><span>2026</span></div>
       <h1>Self-driving golf cart</h1>
-      <p class="sub">2018 Polaris GEM e4 · MPCR Lab, FAU · with Dr. Hahn</p>
+      <p class="sub">2018 Polaris GEM e4 · FAU Boca campus</p>
       <p class="lede">We're teaching a street-legal golf cart to drive itself around FAU's Boca campus. The computer can already turn the real steering wheel. Next up: letting the camera decide which way to turn it.</p>
       <span class="scroll-cue"><i></i>scroll to take it apart</span>
     </div>
@@ -131,7 +142,7 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
     </div>
     <div class="steps">
       <div class="step"><div class="card"><span class="n">01 · the cart</span><h3>The cart</h3>
-        <p>2018 Polaris GEM e4, electric and street-legal on campus roads. An MPCR project since around 2019, restarted in 2026.</p></div></div>
+        <p>2018 Polaris GEM e4, electric and street-legal on campus roads.</p></div></div>
       <div class="step"><div class="card"><span class="n">02 · sensing</span><h3>One iPhone</h3>
         <p>A single iPhone on the dash is the only sensor. It sends the laptop video from its camera, its GPS position, its speed (from GPS) and gyro readings.</p><p>There is no lidar.</p></div></div>
       <div class="step"><div class="card"><span class="n">03 · computer</span><h3>The computer</h3>
@@ -153,7 +164,7 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
     </div>
   </section>
 
-  <section class="gc-sec reveal">
+  <section class="gc-sec reveal" id="after-story">
     <h2>What the cart sees</h2>
     <p>Real footage from the parking lot by East Engineering, filmed with the phone and run through the vision model afterwards. It runs in about 85 ms per frame on a laptop.</p>
     <div class="see">
@@ -189,11 +200,27 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
     </div>
   </section>
 
-  <section class="gc-sec reveal">
-    <h2>Where it stands</h2>
+  <section class="gc-sec reveal" id="state">
+    <h2>State of the project</h2>
+    <p>As of December 2026.</p>
+    <div class="tbl"><table><thead><tr><th>Part</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Computer steering</td><td><span class="pill ok">working on the cart</span> The laptop turns the wheel over CAN through the steering motor.</td></tr>
+      <tr><td>Accelerator by wire</td><td><span class="pill ok">working on the cart</span> The throttle board drives the accelerator signal from the dashboard.</td></tr>
+      <tr><td>Driving dashboard</td><td><span class="pill ok">working on the cart</span> Dead-man switch, STOP and hand-on-wheel takeover.</td></tr>
+      <tr><td>Phone sensing</td><td><span class="pill ok">working on the cart</span> iPhone streams video, GPS, speed and gyro to the laptop.</td></tr>
+      <tr><td>Brake by wire</td><td><span class="pill mid">in progress</span> Actuator built and responding; linkage to the pedal not finished.</td></tr>
+      <tr><td>Steering calibration</td><td><span class="pill mid">in progress</span> Angle scale still to be measured on the cart; faster steering firmware written, not installed.</td></tr>
+      <tr><td>Cruise control</td><td><span class="pill mid">in progress</span> Built; locked until the dead-man firmware is installed.</td></tr>
+      <tr><td>Camera steering</td><td><span class="pill sim">simulation + recorded footage</span> Vision and planner run on real lot footage; not yet in control of the wheel.</td></tr>
+      <tr><td>Click-to-drive navigation</td><td><span class="pill sim">simulation</span> 27 of 30 simulated lot drives arrived; the other 3 stopped safely.</td></tr>
+      <tr><td>Onboard computer</td><td><span class="pill no">planned</span> Jetson to replace the laptop.</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="gc-sec reveal" id="progress">
+    <h2>Progress</h2>
     <ol class="tl">
-      <li class="done"><time>~2019</time><b>It begins</b><p>The project starts at MPCR, with the first brake-by-wire designs.</p></li>
-      <li class="done"><time>July 2026</time><b>Revived, on the bench</b><p>Steering and braking under computer control on the bench, over CAN.</p></li>
+      <li class="done"><time>July 2026</time><b>On the bench</b><p>Steering and braking under computer control on the bench, over CAN.</p></li>
       <li class="done"><time>December 2026</time><b>A twin and a simulator</b><p>A digital twin of the campus breezeway, and a simulator that runs the cart's real firmware on a laptop.</p></li>
       <li class="done"><time>Dec 24, 2026</time><b>Boards on the real cart</b><p>Steering and brake driven from a laptop dashboard on the actual cart.</p></li>
       <li class="now"><time>Dec 25, 2026 → now</time><b>Parking-lot season</b><p>First sessions in the lot with the phone camera, and click-to-drive navigation working in the simulator.</p></li>
@@ -201,7 +228,26 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
     </ol>
   </section>
 
-  <aside class="side gc-details"><div><h2>Details</h2><dl><div><dt>Role</dt><dd>Project lead</dd></div><div><dt>With</dt><dd>Dr. William Hahn, MPCR Lab, FAU</dd></div><div><dt>Timeline</dt><dd>Started at MPCR around 2019, revived in 2026</dd></div><div><dt>Stack</dt><dd>iPhone camera + GPS, SegFormer vision, Python, CAN, Arduino and Teensy firmware, MetaUrban and Gazebo sims</dd></div></dl></div><div><h2>Elsewhere</h2><ul><li><a href="https://github.com/AnikS22/golf-cart-code" target="_blank" rel="noopener">Code on GitHub ↗</a></li></ul></div></aside>
+  <section class="gc-sec reveal" id="goals">
+    <h2>Goals</h2>
+    <ol class="goals">
+      <li><b>First camera-steered laps.</b> Calibrate the steering on the cart, then let the camera steer around the test lot at walking pace with a driver on the pedals.</li>
+      <li><b>Computer braking.</b> Finish the brake linkage so the software can stop the cart.</li>
+      <li><b>Speed control.</b> Install the dead-man firmware and turn on cruise, so the computer handles speed as well as steering.</li>
+      <li><b>Point-to-point driving.</b> Click a destination and have the cart drive there: first across the lot, then along campus paths at 15 mph or less, always with a safety driver.</li>
+      <li><b>Everything onboard.</b> Move the software from the laptop to a Jetson in the cart.</li>
+    </ol>
+  </section>
+
+  <section class="gc-sec reveal credits" id="team">
+    <h2>Team and credits</h2>
+    <p>Everything on this page was built by two people.</p>
+    <div class="cr">
+      <div><b>Anik Sahai</b><ul><li>Steering by wire and brake by wire, with Brandon guiding me through it</li><li>All of the self-driving software: the vision model setup, planning, navigation, the phone link, the simulators and the driving dashboard</li></ul></div>
+      <div><b>Brandon Jadotte</b><ul><li>Guided the steering and brake work</li><li>Did the bigger part of the accelerator by wire</li></ul></div>
+    </div>
+    <p class="small">Code: <a href="https://github.com/AnikS22/golf-cart-code" target="_blank" rel="noopener">github.com/AnikS22/golf-cart-code ↗</a></p>
+  </section>
 
   <nav class="pn" aria-label="More projects"><a href="/projects/authai">← AuthAI</a><a href="/projects/the-ethics-lab">The Ethics Lab →</a></nav>
 </div>
@@ -221,6 +267,10 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
   var narrow=matchMedia('(max-width: 900px)').matches;
   var so=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting);});},{rootMargin:narrow?'-70% 0px -12% 0px':'-35% 0px -35% 0px'});
   steps.forEach(function(s){so.observe(s);});
+  // skip button: only while the 3D tour is on screen
+  var skip=document.getElementById('skip'),story=document.querySelector('.story');
+  new IntersectionObserver(function(es){skip.classList.toggle('show',es[0].isIntersecting);},{rootMargin:'-30% 0px -30% 0px'}).observe(story);
+  skip.addEventListener('click',function(e){e.preventDefault();document.getElementById('after-story').scrollIntoView({behavior:reduce?'auto':'smooth'});});
   // 3D: load when the story gets close
   var stage=document.getElementById('stage'),loaded=false;
   var c=document.createElement('canvas');var gl=c.getContext('webgl2')||c.getContext('webgl');
