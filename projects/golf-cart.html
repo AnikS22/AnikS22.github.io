@@ -40,6 +40,11 @@
 .stage .hud{position:absolute;left:14px;top:12px;font:11px "Mono",monospace;letter-spacing:.08em;color:#c9d1da;text-transform:uppercase;z-index:3}
 .stage .hud b{color:#ff5a8a;font-weight:400}
 .cart-tag{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;font:11.5px "Mono",monospace;color:#111;background:#fff;border:1.5px solid #111;border-radius:999px;padding:4px 10px 4px 22px;white-space:nowrap;margin:-13px 0 0 10px;will-change:transform,opacity}
+.cart-sig{position:absolute;right:14px;top:14px;z-index:3;width:min(330px,calc(100% - 28px));background:#fff;border:1.5px solid #111;border-radius:10px;padding:12px 14px;font:11.5px "Mono",monospace;color:#111;opacity:0;pointer-events:none}
+.cart-sig b{display:flex;justify-content:space-between;font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;margin-bottom:8px}.cart-sig b i{font-style:normal;color:var(--pink)}
+.cart-sig div{display:grid;grid-template-columns:62px 1fr 52px;gap:8px;align-items:center;margin-top:6px}
+.cart-sig em{height:10px;border:1px solid #111;border-radius:5px;overflow:hidden}.cart-sig u{display:block;height:100%;background:var(--pink)}.cart-sig u.b{background:#3a7bd5}
+.cart-sig span:last-child{text-align:right}.cart-sig small{display:block;margin-top:8px;color:#666;font-size:10.5px}
 .cart-tag.flip{padding:4px 22px 4px 10px}.cart-tag.flip:before{left:auto;right:8px}
 .cart-tag:before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--pink)}
 .steps{grid-column:1;grid-row:2;padding:12vh 0 30vh}
@@ -148,9 +153,10 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
       <div class="step"><div class="card"><span class="n">03 · computer</span><h3>The computer</h3>
         <p>A laptop runs the driving software. A vision model labels each pixel as road, sidewalk, grass or obstacle. A planner picks a path that keeps the whole cart on pavement and follows the map route.</p><p class="aside">Today this is a MacBook. A Jetson under the seat is planned.</p></div></div>
       <div class="step"><div class="card"><span class="n">04 · steering + brake board</span><h3>Steering and brake board</h3>
-        <p>An Arduino Uno with a CAN shield. It turns the computer's commands into CAN messages for the steering motor and the brake actuator, all on one 250 kbps bus.</p></div></div>
-      <div class="step"><div class="card"><span class="n">05 · throttle board</span><h3>Throttle board</h3>
-        <p>A Teensy that produces the accelerator signal. For now the driver sets the speed; computer speed control is not enabled yet.</p></div></div>
+        <p>One board does both: an Arduino Uno with a CAN shield. It turns the computer's commands into CAN messages for the steering motor and the brake actuator, on a single 250 kbps bus.</p></div></div>
+      <div class="step"><div class="card"><span class="n">05 · accelerator</span><h3>Accelerator: a man in the middle</h3>
+        <p>The accelerator pedal tells the cart's motor controller (the ECU) how hard it's pressed with two voltage signals. A Teensy with two DACs sits in place of the pedal and generates both signals itself: signal 1 from 0.54 to 1.50 V, signal 2 from 1.08 to 3.00 V, always about twice signal 1, just like the real pedal. The ECU can't tell the difference.</p>
+        <p class="aside">Fail-safes in the firmware: no command for 200 ms → idle. Throttle rises no faster than idle-to-full in 1 s but drops instantly. A watchdog resets a frozen board. If a DAC stops answering, the Teensy cuts their power, so the ECU sees a dead pedal and won't drive.</p></div></div>
       <div class="step"><div class="card"><span class="n">06 · steering motor</span><h3>Steering motor</h3>
         <p>An electric power-steering motor on the column turns the wheel when it receives CAN commands.</p><p class="aside">The manual listed ID <code>0x296</code>. The motor only responds to <code>0x298</code>.</p></div></div>
       <div class="step"><div class="card"><span class="n">07 · front wheels</span><h3>Front wheels</h3>
@@ -205,7 +211,7 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
     <p>As of December 2026.</p>
     <div class="tbl"><table><thead><tr><th>Part</th><th>Status</th></tr></thead><tbody>
       <tr><td>Computer steering</td><td><span class="pill ok">working on the cart</span> The laptop turns the wheel over CAN through the steering motor.</td></tr>
-      <tr><td>Accelerator by wire</td><td><span class="pill ok">working on the cart</span> The throttle board drives the accelerator signal from the dashboard.</td></tr>
+      <tr><td>Accelerator by wire</td><td><span class="pill ok">working on the cart</span> A Teensy with two DACs stands in for the pedal's two signals, driven from the dashboard.</td></tr>
       <tr><td>Driving dashboard</td><td><span class="pill ok">working on the cart</span> Dead-man switch, STOP and hand-on-wheel takeover.</td></tr>
       <tr><td>Phone sensing</td><td><span class="pill ok">working on the cart</span> iPhone streams video, GPS, speed and gyro to the laptop.</td></tr>
       <tr><td>Brake by wire</td><td><span class="pill mid">in progress</span> Actuator built and responding; linkage to the pedal not finished.</td></tr>
@@ -276,7 +282,7 @@ s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
   var c=document.createElement('canvas');var gl=c.getContext('webgl2')||c.getContext('webgl');
   if(!gl){stage.querySelector('.wait').textContent='3D needs WebGL, which this browser has turned off.';return;}
   var lo=new IntersectionObserver(function(es){if(loaded||!es[0].isIntersecting)return;loaded=true;lo.disconnect();
-    import('/anik-folio/golf-cart/cart3d.js?v=5').then(function(m){m.mount(stage,steps);}).catch(function(){stage.querySelector('.wait').textContent='The 3D cart didn\u2019t load. The story still works without it.';});
+    import('/anik-folio/golf-cart/cart3d.js?v=6').then(function(m){m.mount(stage,steps);}).catch(function(){stage.querySelector('.wait').textContent='The 3D cart didn\u2019t load. The story still works without it.';});
   },{rootMargin:'100% 0px'});
   lo.observe(stage);
 })();

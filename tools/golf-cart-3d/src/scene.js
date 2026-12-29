@@ -30,7 +30,7 @@ const LABELS = [ // node, text, step: one label per step
   ['front_cam', 'iPhone: camera, GPS, speed', 1],
   ['compute_box', 'computer (today: a MacBook)', 2],
   ['motion_teensy', 'steering + brake board', 3],
-  ['pedals_teensy', 'throttle board', 4],
+  ['pedals_teensy', 'accelerator board: Teensy + 2 DACs', 4],
   ['epas_motor', 'steering motor', 5],
   ['steer_front_left', 'front wheels', 6],
   ['brake_actuator', 'brake actuator', 7],
@@ -84,6 +84,11 @@ export function mount(stage, stepEls) {
   const halo = name => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true })); s.renderOrder = 20; scene.add(s); return { s, name }; };
   const halos = [halo('front_cam'), halo('estop_button')];
 
+  // signal meters for the accelerator step
+  const sig = document.createElement('div'); sig.className = 'cart-sig';
+  sig.innerHTML = '<b>what the ECU sees <i>pedal <span class="p">0%</span></i></b><div><span>signal 1</span><em><u class="a"></u></em><span class="t1"></span></div><div><span>signal 2</span><em><u class="b"></u></em><span class="t2"></span></div><small>signal 2 ≈ 2 × signal 1, like the real pedal</small>';
+  stage.appendChild(sig);
+  const sig1 = sig.querySelector('.a'), sig2 = sig.querySelector('.b'), sig1t = sig.querySelector('.t1'), sig2t = sig.querySelector('.t2'), sigp = sig.querySelector('.p');
   // HTML callouts
   const tags = LABELS.filter(([n]) => N[n]).map(([n, text, step]) => { const d = document.createElement('div'); d.className = 'cart-tag'; d.textContent = text; stage.appendChild(d); return { n, d, step }; });
 
@@ -139,6 +144,13 @@ export function mount(stage, stepEls) {
     // steering sweeps with the scroll in the "hands" step, gentle S-curve in the drive
     const st = Math.max(near(5), near(6)) * 26 * Math.sin((s - 4.5) * Math.PI * 1.5) + near(9) * 14 * Math.sin(time * .9);
     cart.setSteer(st);
+    // accelerator: the DACs fake both pedal signals; the pedal in the model moves with them
+    const thr = near(4) * (.5 + .5 * Math.sin((s - 3.5) * Math.PI * 3));
+    if (N.throttle_pedal) N.throttle_pedal.rotation.y = -thr * .16;
+    sig.style.opacity = near(4);
+    if (near(4) > 0) { const v1 = .54 + thr * (1.50 - .54), v2 = 1.08 + thr * (3.00 - 1.08);
+      sig1.style.width = (v1 / 3.3 * 100) + '%'; sig2.style.width = (v2 / 3.3 * 100) + '%';
+      sig1t.textContent = v1.toFixed(2) + ' V'; sig2t.textContent = v2.toFixed(2) + ' V'; sigp.textContent = Math.round(thr * 100) + '%'; }
     cart.setBrake(near(7) * (.5 + .5 * Math.sin((s - 6.5) * Math.PI * 3)));
     cart.setEstop(near(8) * (.5 + .5 * Math.sin(time * 4)));
     cart.setRoll(s * 1.4 + (reduce ? 0 : near(9) * time * 2));
