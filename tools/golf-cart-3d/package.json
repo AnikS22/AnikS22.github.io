@@ -1,0 +1,12 @@
+{
+  "name": "golf-cart-3d",
+  "private": true,
+  "description": "Scroll-driven 3D cart for /projects/golf-cart",
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --format=esm --minify --target=es2020 --outfile=../../anik-folio/golf-cart/cart3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

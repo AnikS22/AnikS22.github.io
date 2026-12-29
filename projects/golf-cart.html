@@ -4,27 +4,232 @@
 <meta charset="utf-8"><base href="/anik-folio/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Self-driving golf cart — Anik Sahai</title>
-<meta name="description" content="Turning a street-legal electric cart into a low-speed autonomous research vehicle for FAU&#x27;s Boca campus, built from the control stack up. Steering and braking are under computer control on the bench. It hasn&#x27;t driven itself yet.">
+<meta name="description" content="Teaching a 2018 Polaris GEM e4 golf cart to drive itself around FAU's Boca campus. The computer already turns the real steering wheel; next, the camera decides which way.">
+<meta property="og:title" content="Self-driving golf cart — Anik Sahai">
+<meta property="og:description" content="Teaching a golf cart to drive itself, one parking-lot lap at a time.">
+<meta property="og:image" content="https://aniksahai.com/framerusercontent.com/images/lRamgmULf2QHd5nO7cNT2LpLR5M.jpg">
 <link rel="icon" type="image/png" sizes="512x512" href="/framerusercontent.com/images/icon-anik-2.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="stylesheet" href="project.css?v=1">
-<style id="anik-topbar-offset">body{padding-top:92px}</style></head>
+<style id="anik-topbar-offset">body{padding-top:92px}</style>
+<style>
+/* ---------- golf cart page ---------- */
+.gc-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end;margin-top:8px}
+.gc-hero .lede{margin-top:18px}
+.gc-photo{position:relative;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#f4f5f5;aspect-ratio:4/3;overflow:hidden;transform:rotate(1.2deg)}
+.gc-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.sticker{position:absolute;font:12px "Mono",monospace;background:var(--ai);border:1.5px solid var(--ink);padding:6px 10px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.gc-photo .sticker{left:-10px;bottom:18px;transform:rotate(-4deg)}
+.scroll-cue{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:12px "Mono",monospace;color:var(--soft)}
+.scroll-cue i{width:18px;height:28px;border:1.5px solid var(--ink);border-radius:10px;position:relative}
+.scroll-cue i:after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;background:var(--pink);border-radius:2px;animation:cue 1.6s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+.gc-stats{margin-top:40px;border-top:1.5px solid var(--ink)}
+
+/* story: sticky 3D stage + step cards */
+.story{position:relative;margin-top:72px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,3vw,40px);width:min(1380px,calc(100vw - 32px));margin-left:calc(50% - min(690px,50vw - 16px))}
+.story-head{max-width:1008px;margin-inline:auto;width:100%}
+.story-head{grid-column:1/-1}
+.story-head h2,.gc-sec h2{font-family:"Display",sans-serif;font-weight:900;font-size:clamp(30px,4.6vw,52px);line-height:1}
+.story-head p,.gc-sec>p{font-size:17px;line-height:1.55;color:#2c2f31;max-width:40em;margin-top:10px}
+.stage{grid-column:2;grid-row:2;position:sticky;top:104px;height:calc(100vh - 128px);min-height:420px;border:1.5px solid var(--ink);border-radius:14px;background:#0d0f12;overflow:hidden;box-shadow:8px 8px 0 var(--pink)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
+.stage.ready canvas{opacity:1}
+.stage .wait{position:absolute;inset:0;display:grid;place-items:center;font:13px "Mono",monospace;color:#9aa3ad;transition:opacity .5s}
+.stage.ready .wait{opacity:0;pointer-events:none}
+.stage .hud{position:absolute;left:14px;top:12px;font:11px "Mono",monospace;letter-spacing:.08em;color:#c9d1da;text-transform:uppercase;z-index:3}
+.stage .hud b{color:#ff5a8a;font-weight:400}
+.cart-tag{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;font:11.5px "Mono",monospace;color:#111;background:#fff;border:1.5px solid #111;border-radius:999px;padding:4px 10px 4px 22px;white-space:nowrap;margin:-13px 0 0 10px;will-change:transform,opacity}
+.cart-tag.flip{padding:4px 22px 4px 10px}.cart-tag.flip:before{left:auto;right:8px}
+.cart-tag:before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--pink)}
+.steps{grid-column:1;grid-row:2;padding:12vh 0 30vh}
+.step{min-height:115vh;display:flex;align-items:center}
+.step .card{background:#fff;border:1.5px solid var(--ink);padding:22px 22px 20px;box-shadow:5px 5px 0 var(--ink);opacity:.35;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.step.on .card{opacity:1;transform:none}
+.step .n{font:11px "Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.step h3{font-family:"Display",sans-serif;font-weight:900;font-size:clamp(26px,3vw,34px);line-height:1;margin:8px 0 10px}
+.step p{font-size:16px;line-height:1.55;color:#2c2f31}
+.step p+p{margin-top:10px}
+.step .aside{font:12.5px/1.45 "Mono",monospace;color:var(--soft);border-left:3px solid var(--ai);padding-left:10px;margin-top:12px}
+code{font:13.5px "Mono",monospace;background:var(--grid);padding:1px 5px;border-radius:4px}
+s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
+
+/* sections below the story */
+.gc-sec{margin-top:96px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.see{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:center}
+.vid{border:1.5px solid var(--ink);background:#000;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.vid video{display:block;width:100%;height:auto}
+.legend{list-style:none;display:grid;gap:12px}
+.legend li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45}
+.legend i{flex:none;width:18px;height:18px;border:1.5px solid var(--ink);margin-top:2px}
+.small{font:12px/1.45 "Mono",monospace;color:var(--soft);margin-top:14px}
+.sims{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:22px;align-items:start}
+.sims figure{border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.sims .a{grid-column:span 7}.sims .b{grid-column:span 5;grid-row:span 2}.sims .c{grid-column:span 7}
+.sims figcaption{font-size:13px}
+.sims figcaption b{display:block;font:600 14px "Body",sans-serif;color:var(--ink);margin-bottom:3px}
+.oops{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:22px}
+.oops div{background:#fff;border:1.5px solid var(--ink);padding:16px;box-shadow:4px 4px 0 var(--ink)}
+.oops div:nth-child(odd){transform:rotate(-.8deg)}.oops div:nth-child(even){transform:rotate(.7deg)}
+.oops b{display:block;font-weight:700;font-size:17px;margin-bottom:6px}
+.oops p{font-size:14.5px;line-height:1.5;color:#2c2f31}
+.oops .tagline{display:inline-block;font:11px "Mono",monospace;background:var(--venture);border:1px solid var(--ink);padding:2px 7px;margin-bottom:10px}
+.tl{list-style:none;margin-top:26px;position:relative;padding-left:30px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--ink)}
+.tl li{position:relative;padding:0 0 26px}
+.tl li:before{content:"";position:absolute;left:-28px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.tl li.done:before{background:var(--neuro)}.tl li.now:before{background:var(--pink);border-color:var(--pink);box-shadow:0 0 0 5px rgba(224,30,90,.18)}
+.tl li.next:before{background:#fff;border-style:dashed}
+.tl time{font:12px "Mono",monospace;color:var(--soft)}
+.tl b{display:block;font-size:18px;margin:2px 0 4px}
+.tl p{font-size:15.5px;line-height:1.5;color:#2c2f31;max-width:40em}
+.hands{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:22px;align-items:center}
+.hands .vid{transform:rotate(-1.5deg);max-width:300px}
+.gc-foot{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,64px);margin-top:96px;align-items:start}
+.gc-details{position:static;margin-top:96px;max-width:560px}
+
+@media(max-width:900px){
+  .gc-hero{grid-template-columns:1fr}.gc-photo{transform:none}
+  .story{grid-template-columns:1fr;width:auto;margin-left:0}
+  .stage{grid-column:1;grid-row:2;top:44px;height:52vh;min-height:300px;box-shadow:5px 5px 0 var(--pink);z-index:5}
+  .steps{grid-column:1;grid-row:3;padding:2vh 0 34vh;position:relative}
+  .step{min-height:62vh;align-items:center}
+  .step .card{padding:16px;opacity:1}
+  .see,.hands,.gc-foot{grid-template-columns:1fr}
+  .sims .a,.sims .b,.sims .c{grid-column:1/-1;grid-row:auto}
+}
+@media(prefers-reduced-motion:reduce){.reveal,.step .card{opacity:1!important;transform:none!important}.scroll-cue i:after{animation:none}}
+</style>
+</head>
 <body>
 <div class="wrap">
   <a class="back" href="/projects">← All projects</a>
-  <div class="meta"><span class="field" style="--c:var(--robotics)"><i></i>Robotics</span><span class="st st-active">Active</span><span>2026</span></div>
-  <h1>Self-driving golf cart</h1>
-  <p class="sub">2018 Polaris GEM e4, with Dr. Hahn at FAU</p>
-  <p class="lede">Turning a street-legal electric cart into a low-speed autonomous research vehicle for FAU's Boca campus, built from the control stack up. Steering and braking are under computer control on the bench. It hasn't driven itself yet.</p>
-  <div class="hero"><img src="/framerusercontent.com/images/lRamgmULf2QHd5nO7cNT2LpLR5M.jpg" alt="Anik beside the FAU autonomous golf cart"></div>
-  <div class="stats"><div><b>Bench</b><span>steering and braking under direct computer control</span></div><div><b>15 mph</b><span>or less, the speed it's being built for</span></div><div><b>T1</b><span>campus digital twin built, the breezeway</span></div></div>
-  <div class="body">
-    <main><section><h2>What it is</h2><p>The plan is phased: remote drive-by-wire first, then autonomy with a safety driver in the seat, and only much later unmanned operation. Three rules shape the design:</p><ul><li><b>Software is never in the kill path.</b> A hardware E-stop loop opens a contactor that cuts 12 V from every actuator at once.</li><li><b>One source of truth.</b> The same CAN protocol header serves both firmwares and the Python bridges, and one parameter file defines the real cart and the simulated one.</li><li><b>Sim first.</b> Autonomy code is written against the twin, whose bridge runs the same DISENGAGED, ARMED, ACTIVE, FAULT state machine as the firmware, so one topic drives either.</li></ul><div class="figs"><figure class="wide"><a href="/framerusercontent.com/images/projects/golf-cart/architecture.png"><img src="/framerusercontent.com/images/projects/golf-cart/architecture.png" alt="System architecture. Solid blue is verified on the bench; dashed grey is designed, not yet integrated." loading="lazy"></a><figcaption>System architecture. Solid blue is verified on the bench; dashed grey is designed, not yet integrated.</figcaption></figure></div></section><section><h2>Where it stands</h2><div class="tbl"><table><thead><tr><th>Track</th><th>State</th></tr></thead><tbody><tr><td>Steering under computer control</td><td>Done on the bench, over CAN</td></tr><tr><td>Braking under computer control</td><td>Done on the bench; pedal linkage still to do</td></tr><tr><td>Gamepad drive</td><td>Working on the bench</td></tr><tr><td>ROS to firmware integration over CAN</td><td>Planned</td></tr><tr><td>Throttle by wire</td><td>Designed, not built</td></tr><tr><td>Sensors on the cart</td><td>Not mounted; modelled in sim only</td></tr><tr><td>Perception, localization, planning</td><td>Sim only</td></tr><tr><td>Driving metrics</td><td>None yet: the cart hasn't driven itself</td></tr></tbody></table></div><p>As of the repo's last status check, July 2026.</p><div class="figs"><figure><a href="/framerusercontent.com/images/projects/golf-cart/hydraulic_brake_diagram_2019.png"><img src="/framerusercontent.com/images/projects/golf-cart/hydraulic_brake_diagram_2019.png" alt="Brake design from the project&#x27;s first phase (Louis-Christophe Fortier, MPCR, 2019)." loading="lazy"></a><figcaption>Brake design from the project's first phase (Louis-Christophe Fortier, MPCR, 2019).</figcaption></figure><figure><a href="/framerusercontent.com/images/projects/golf-cart/openpilot_sim_frame.png"><img src="/framerusercontent.com/images/projects/golf-cart/openpilot_sim_frame.png" alt="A side experiment: a GEM e4 configuration driving in MetaDrive." loading="lazy"></a><figcaption>A side experiment: a GEM e4 configuration driving in MetaDrive.</figcaption></figure></div></section></main>
-    <aside class="side"><div><h2>Details</h2><dl><div><dt>Role</dt><dd>Project lead; I mentor the student researchers</dd></div><div><dt>With</dt><dd>Dr. William Hahn, MPCR Lab, FAU; Angel Mercedes; Wen-Chung (Andy) Cheng</dd></div><div><dt>Timeline</dt><dd>Started at MPCR around 2019, revived in 2026</dd></div><div><dt>Stack</dt><dd>Teensy 4.1, CAN, ROS 2 Humble, Jetson Orin NX, Gazebo Harmonic</dd></div></dl></div><div><h2>Elsewhere</h2><ul><li><a href="https://github.com/AnikS22/golf-cart-code" target="_blank" rel="noopener">Code on GitHub ↗</a></li></ul></div></aside>
+
+  <div class="gc-hero">
+    <div>
+      <div class="meta"><span class="field" style="--c:var(--robotics)"><i></i>Robotics</span><span class="st st-active">Active</span><span>2019, revived 2026</span></div>
+      <h1>Self-driving golf cart</h1>
+      <p class="sub">2018 Polaris GEM e4 · MPCR Lab, FAU · with Dr. Hahn</p>
+      <p class="lede">We're teaching a street-legal golf cart to drive itself around FAU's Boca campus. The computer can already turn the real steering wheel. Next up: letting the camera decide which way to turn it.</p>
+      <span class="scroll-cue"><i></i>scroll to take it apart</span>
+    </div>
+    <div class="gc-photo"><img src="/framerusercontent.com/images/lRamgmULf2QHd5nO7cNT2LpLR5M.jpg" alt="Anik crouching beside the back of the navy FAU golf cart, which has a caution sign reading Experimental Autonomous Vehicle"><span class="sticker">⚠ experimental, says so on the back</span></div>
   </div>
+
+  <div class="stats gc-stats"><div><b>1 iPhone</b><span>on the dash is everything it sees with today</span></div><div><b>27 / 30</b><span>simulated parking-lot drives reached the spot I clicked</span></div><div><b>≤ 15 mph</b><span>the speed it's built for, with a person in the seat</span></div></div>
+
+  <section class="story" aria-label="How the cart works, step by step">
+    <div class="story-head reveal">
+      <h2>How it works, one part at a time</h2>
+      <p>Scroll to go through the cart part by part. The 3D model is built from the real cart's measurements and wiring.</p>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="hud">GEM e4 · <b>live 3D</b></div>
+      <div class="wait">warming up the cart…</div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="card"><span class="n">01 · the cart</span><h3>The cart</h3>
+        <p>2018 Polaris GEM e4, electric and street-legal on campus roads. An MPCR project since around 2019, restarted in 2026.</p></div></div>
+      <div class="step"><div class="card"><span class="n">02 · sensing</span><h3>One iPhone</h3>
+        <p>A single iPhone on the dash is the only sensor. It sends the laptop video from its camera, its GPS position, its speed (from GPS) and gyro readings.</p><p>There is no lidar.</p></div></div>
+      <div class="step"><div class="card"><span class="n">03 · computer</span><h3>The computer</h3>
+        <p>A laptop runs the driving software. A vision model labels each pixel as road, sidewalk, grass or obstacle. A planner picks a path that keeps the whole cart on pavement and follows the map route.</p><p class="aside">Today this is a MacBook. A Jetson under the seat is planned.</p></div></div>
+      <div class="step"><div class="card"><span class="n">04 · steering + brake board</span><h3>Steering and brake board</h3>
+        <p>An Arduino Uno with a CAN shield. It turns the computer's commands into CAN messages for the steering motor and the brake actuator, all on one 250 kbps bus.</p></div></div>
+      <div class="step"><div class="card"><span class="n">05 · throttle board</span><h3>Throttle board</h3>
+        <p>A Teensy that produces the accelerator signal. For now the driver sets the speed; computer speed control is not enabled yet.</p></div></div>
+      <div class="step"><div class="card"><span class="n">06 · steering motor</span><h3>Steering motor</h3>
+        <p>An electric power-steering motor on the column turns the wheel when it receives CAN commands.</p><p class="aside">The manual listed ID <code>0x296</code>. The motor only responds to <code>0x298</code>.</p></div></div>
+      <div class="step"><div class="card"><span class="n">07 · front wheels</span><h3>Front wheels</h3>
+        <p>At the current torque limit the motor turns the front wheels about 5° per second, so the planner keeps its turns within that rate.</p><p class="aside">Firmware with double the limit is written but not installed yet.</p></div></div>
+      <div class="step"><div class="card"><span class="n">08 · brake actuator</span><h3>Brake actuator</h3>
+        <p>A linear actuator that pulls the brake pedal on CAN commands. Its linkage to the pedal is not finished, so the driver brakes.</p></div></div>
+      <div class="step"><div class="card"><span class="n">09 · stopping</span><h3>Stopping</h3>
+        <p>Releasing the dead-man switch, pressing STOP or turning the wheel by hand ends computer control: steering torque off, throttle to idle.</p><p>The foot brake and key work independently of the software.</p></div></div>
+      <div class="step"><div class="card"><span class="n">10 · navigation</span><h3>Navigation</h3>
+        <p>Pick a point on the map. The software plans a route from OpenStreetMap and steers along it.</p><p>Working in a simulator of the test lot (27 of 30 runs arrived). Not yet tried on the cart.</p></div></div>
+    </div>
+  </section>
+
+  <section class="gc-sec reveal">
+    <h2>What the cart sees</h2>
+    <p>Real footage from the parking lot by East Engineering, filmed with the phone and run through the vision model afterwards. It runs in about 85 ms per frame on a laptop.</p>
+    <div class="see">
+      <div class="vid"><video src="/media/golf-cart/vision-overlay.mp4" poster="/media/golf-cart/vision-overlay.jpg" muted loop playsinline autoplay preload="none" aria-label="Parking lot footage with the road tinted purple, grass green, and a blue path ahead"></video></div>
+      <ul class="legend">
+        <li><i style="background:#c99bc4"></i><span><b>Purple</b> is road: anywhere the cart is allowed to go.</span></li>
+        <li><i style="background:#8fdc8f"></i><span><b>Green</b> is grass and planters. Not allowed.</span></li>
+        <li><i style="background:#4f86d6"></i><span><b>Blue</b> is the strip the cart would actually drive, as wide as the cart itself.</span></li>
+        <li><i style="background:#fff"></i><span><b>White dots</b> are where it's aiming, a few metres ahead.</span></li>
+      </ul>
+    </div>
+    <p class="small">No training data of our own needed: it uses an off-the-shelf model that already knows what roads look like, plus a planner I wrote for the cart.</p>
+  </section>
+
+  <section class="gc-sec reveal">
+    <h2>Practice runs (in the simulator)</h2>
+    <p>Driving a real cart into a planter is expensive and embarrassing, so everything gets rehearsed first.</p>
+    <div class="sims">
+      <figure class="a"><video src="/media/golf-cart/lot-sim.mp4" poster="/media/golf-cart/lot-sim.jpg" muted loop playsinline autoplay preload="none" aria-label="Top-down parking lot simulator with the cart turning a corner"></video>
+        <figcaption><b>The parking lot, from above</b>Click a spot and it routes and steers there, with steering as slow as the real cart's (about 5° per second at the wheels). 27 of 30 test drives arrived; the other 3 stopped safely.</figcaption></figure>
+      <figure class="b"><video src="/media/golf-cart/whole-system.mp4" poster="/media/golf-cart/whole-system.jpg" muted loop playsinline autoplay preload="none" aria-label="Simulator view of the cart on a campus sidewalk with a firmware status panel"></video>
+        <figcaption><b>The whole system</b>Camera model, safety supervisor and the cart's real firmware, all running together on a laptop.</figcaption></figure>
+      <figure class="c"><video src="/media/golf-cart/sidewalk-model.mp4" poster="/media/golf-cart/sidewalk-model.jpg" muted loop playsinline autoplay preload="none" aria-label="Simulated sidewalk with the model's planned path drawn as a green line"></video>
+        <figcaption><b>A sidewalk-driving model</b>A camera-only driving model trained in simulation, following a campus sidewalk.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="gc-sec reveal">
+    <h2>The wheel, turning itself</h2>
+    <div class="hands">
+      <div class="vid"><video src="/media/golf-cart-steering.mp4" poster="/media/golf-cart-steering.jpg" muted loop playsinline autoplay preload="none" aria-label="The golf cart's steering wheel turning with nobody touching it"></video></div>
+      <div><p>No hands. That's the computer turning the real steering wheel through the motor on the column, commanded from a laptop.</p><p class="small">The dashboard is deliberately boring: white, black text, and red only for STOP.</p></div>
+    </div>
+  </section>
+
+  <section class="gc-sec reveal">
+    <h2>Where it stands</h2>
+    <ol class="tl">
+      <li class="done"><time>~2019</time><b>It begins</b><p>The project starts at MPCR, with the first brake-by-wire designs.</p></li>
+      <li class="done"><time>July 2026</time><b>Revived, on the bench</b><p>Steering and braking under computer control on the bench, over CAN.</p></li>
+      <li class="done"><time>December 2026</time><b>A twin and a simulator</b><p>A digital twin of the campus breezeway, and a simulator that runs the cart's real firmware on a laptop.</p></li>
+      <li class="done"><time>Dec 24, 2026</time><b>Boards on the real cart</b><p>Steering and brake driven from a laptop dashboard on the actual cart.</p></li>
+      <li class="now"><time>Dec 25, 2026 → now</time><b>Parking-lot season</b><p>First sessions in the lot with the phone camera, and click-to-drive navigation working in the simulator.</p></li>
+      <li class="next"><time>next</time><b>The camera takes the wheel</b><p>Measure the real steering on the cart, then the first laps where the camera does the steering, at walking pace, foot over the brake.</p></li>
+    </ol>
+  </section>
+
+  <aside class="side gc-details"><div><h2>Details</h2><dl><div><dt>Role</dt><dd>Project lead</dd></div><div><dt>With</dt><dd>Dr. William Hahn, MPCR Lab, FAU</dd></div><div><dt>Timeline</dt><dd>Started at MPCR around 2019, revived in 2026</dd></div><div><dt>Stack</dt><dd>iPhone camera + GPS, SegFormer vision, Python, CAN, Arduino and Teensy firmware, MetaUrban and Gazebo sims</dd></div></dl></div><div><h2>Elsewhere</h2><ul><li><a href="https://github.com/AnikS22/golf-cart-code" target="_blank" rel="noopener">Code on GitHub ↗</a></li></ul></div></aside>
+
   <nav class="pn" aria-label="More projects"><a href="/projects/authai">← AuthAI</a><a href="/projects/the-ethics-lab">The Ethics Lab →</a></nav>
 </div>
 <footer><div class="wrap"><span>Anik Sahai</span><a href="mailto:aksahai07@gmail.com">aksahai07@gmail.com</a></div></footer>
-<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // videos: play only while on screen (and never autoplay with reduced motion)
+  var vids=document.querySelectorAll('video');
+  if(reduce){vids.forEach(function(v){v.removeAttribute('autoplay');v.controls=true;});}
+  else{var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}else v.pause();});},{rootMargin:'200px'});vids.forEach(function(v){vo.observe(v);});}
+  // fade-up sections
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+  // active step card
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var narrow=matchMedia('(max-width: 900px)').matches;
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting);});},{rootMargin:narrow?'-70% 0px -12% 0px':'-35% 0px -35% 0px'});
+  steps.forEach(function(s){so.observe(s);});
+  // 3D: load when the story gets close
+  var stage=document.getElementById('stage'),loaded=false;
+  var c=document.createElement('canvas');var gl=c.getContext('webgl2')||c.getContext('webgl');
+  if(!gl){stage.querySelector('.wait').textContent='3D needs WebGL, which this browser has turned off.';return;}
+  var lo=new IntersectionObserver(function(es){if(loaded||!es[0].isIntersecting)return;loaded=true;lo.disconnect();
+    import('/anik-folio/golf-cart/cart3d.js?v=5').then(function(m){m.mount(stage,steps);}).catch(function(){stage.querySelector('.wait').textContent='The 3D cart didn\u2019t load. The story still works without it.';});
+  },{rootMargin:'100% 0px'});
+  lo.observe(stage);
+})();
+</script>
 <script src="/anik-folio/socials.js?v=1"></script><script src="topbar.js?v=5"></script><script src="/anik-folio/contact-controls.js"></script><script src="/anik-folio/book-cta.js"></script></body>
 </html>
